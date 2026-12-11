@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotto Kiosk - Claim Your Winnings</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Subtle gold shimmer animation for the prize box */
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .gold-border-glow {
+            box-shadow: 0 4px 20px -2px rgba(212, 175, 55, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 text-slate-800">
+
+    <!-- Main Card Container -->
+    <main class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+        
+        <!-- 1. Clean Header -->
+        <header class="bg-white px-5 py-4 sm:px-8 sm:py-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-2.5">
+                <!-- Green Four-Leaf Clover SVG -->
+                <svg class="w-8 h-8 sm:w-9 sm:h-9 text-green-600 shrink-0" viewBox="0 0 64 64" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M32 30C32 22 24 10 16 14C8 18 18 28 30 30C18 32 8 42 16 48C24 54 32 42 32 34C32 42 40 54 48 48C56 42 46 32 34 30C46 28 56 18 48 14C40 10 32 22 32 30Z"/>
+                    <path d="M32 34C32 44 30 54 26 58" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="text-xl sm:text-2xl font-black tracking-tight leading-none">
+                        <span class="text-blue-900">Lotto</span> <span class="text-red-600 italic">Kiosk</span>
+                    </span>
+                    <div class="h-1 w-full bg-gradient-to-r from-red-600 to-red-400 rounded-full mt-0.5"></div>
+                </div>
+            </div>
+
+            <!-- Official Badge -->
+            <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-600">
+                <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                <span>Official Lotto Kiosk Notification</span>
+            </div>
+        </header>
+
+        <!-- 2. Deep Blue and Gold Hero Banner -->
+        <section class="relative bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 px-6 py-8 sm:px-10 sm:py-10 text-white overflow-hidden">
+            <!-- Decorative Gold Curve at Bottom -->
+            <div class="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-r from-amber-300 via-yellow-500 to-amber-300"></div>
+            
+            <!-- Subtle Background Glow -->
+            <div class="absolute -top-10 -right-10 w-48 h-48 bg-yellow-400/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="text-center sm:text-left">
+                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-blue-950/60 px-3 py-1 rounded-full mb-3 border border-amber-400/30">
+                        Verified Winner
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
+                        <span class="text-white block">Winning</span>
+                        <span class="text-amber-400 block">Notification</span>
+                    </h1>
+                </div>
+
+                <!-- Gold Trophy Icon -->
+                <div class="shrink-0 flex items-center justify-center bg-blue-950/40 p-4 rounded-2xl border border-amber-400/20 shadow-inner">
+                    <svg class="w-20 h-20 sm:w-24 sm:h-24 text-amber-400 drop-shadow-lg" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content & Form -->
+        <div class="p-6 sm:p-10 space-y-7">
+            
+            <!-- Greeting -->
+            <div class="space-y-2 text-center sm:text-left">
+                <h2 class="text-xl font-bold text-slate-900">Dear Valued Customer,</h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    We are pleased to inform you that regarding your recent <strong class="text-slate-800">Lotto Kiosk</strong> entry, your ticket has been approved to claim a total sum of:
+                </p>
+            </div>
+
+            <!-- 3. Prize Summary Box (Cream & Gold) -->
+            <div class="bg-gradient-to-b from-amber-50 to-yellow-50/80 border-2 border-amber-400 rounded-2xl p-6 text-center gold-border-glow">
+                <p class="text-3xl sm:text-5xl font-black text-red-700 tracking-tight">
+                    €800,000.00
+                </p>
+                <p class="text-sm sm:text-base font-extrabold text-blue-950 mt-1.5 tracking-wide">
+                    (EIGHT HUNDRED THOUSAND Euro)
+                </p>
+                <p class="text-xs text-slate-500 mt-2 font-medium">
+                    Available in the cash credit file
+                </p>
+            </div>
+
+            <!-- 4. Interactive Claim Form -->
+            <form id="claimForm" class="space-y-5 pt-2" novalidate>
+                <div class="border-t border-slate-100 pt-5">
+                    <h3 class="text-lg font-bold text-slate-900 mb-1">Complete Your Claim</h3>
+                    <p class="text-xs sm:text-sm text-slate-500 mb-4">Please enter your details accurately to process your payout.</p>
+                </div>
+
+                <!-- Full Name -->
+                <div>
+                    <label for="fullName" class="block text-sm font-semibold text-slate-700 mb-1.5">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="e.g. John Doe"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition text-slate-900 placeholder-slate-400">
+                    <p class="text-xs text-red-600 mt-1 hidden" id="fullNameError">Please enter your full name.</p>
+                </div>
+
+                <!-- Email Address -->
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="e.g. john.doe@example.com"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition text-slate-900 placeholder-slate-400">
+                    <p class="text-xs text-red-600 mt-1 hidden" id="emailError">Please enter a valid email address.</p>
+                </div>
+
+                <!-- Ticket / Reference Number -->
+                <div>
+                    <label for="ticketNumber" class="block text-sm font-semibold text-slate-700 mb-1.5">Ticket / Reference Number</label>
+                    <input type="text" id="ticketNumber" name="ticketNumber" required placeholder="e.g. LK-2026-884920"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition text-slate-900 placeholder-slate-400 uppercase">
+                    <p class="text-xs text-red-600 mt-1 hidden" id="ticketError">Please enter your ticket or reference number.</p>
+                </div>
+
+                <!-- Preferred Payout Method -->
+                <div>
+                    <label for="payoutMethod" class="block text-sm font-semibold text-slate-700 mb-1.5">Preferred Payout Method</label>
+                    <select id="payoutMethod" name="payoutMethod" required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition text-slate-900">
+                        <option value="" disabled selected>Select a payout method...</option>
+                        <option value="Bank Transfer">Direct Bank Transfer (SEPA / IBAN)</option>
+                        <option value="Wire Transfer">International Wire Transfer (SWIFT)</option>
+                        <option value="Certified Check">Certified Cashier's Check</option>
+                    </select>
+                    <p class="text-xs text-red-600 mt-1 hidden" id="payoutError">Please select a preferred payout method.</p>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-2">
+                    <button type="submit"
+                        class="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 active:scale-[0.99] text-white font-bold text-base sm:text-lg py-4 px-6 rounded-xl shadow-lg shadow-red-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Claim Your Winnings</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Footer -->
+            <footer class="border-t border-slate-100 pt-6 text-center sm:text-left text-xs sm:text-sm text-slate-500 space-y-1">
+                <p class="font-bold text-blue-950">Congratulations once again!</p>
+                <p>Sincerely, <strong class="text-slate-700">Lotto Kiosk Support Team</strong></p>
+            </footer>
+        </div>
+    </main>
+
+    <!-- 5. Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-100 transform transition-all">
+            <!-- Success Checkmark -->
+            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Claim Received!</h3>
+            <p class="text-slate-600 text-sm sm:text-base mb-5 leading-relaxed">
+                Thank you, <span id="confirmName" class="font-bold text-slate-800"></span>. Your claim for <strong class="text-red-700">€800,000.00</strong> via <span id="confirmMethod" class="font-semibold text-blue-900"></span> has been received for processing.
+            </p>
+            <div class="bg-slate-50 rounded-xl p-3 mb-6 border border-slate-200 text-xs text-slate-500">
+                Reference: <span id="confirmTicket" class="font-mono font-bold text-slate-700"></span>
+            </div>
+            <button id="closeModalBtn" type="button"
+                class="w-full bg-blue-900 hover:bg-blue-950 text-white font-bold py-3 px-6 rounded-xl transition cursor-pointer">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <!-- Interactive Form Validation & Modal Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('claimForm');
+            const modal = document.getElementById('confirmationModal');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+
+            const fullNameInput = document.getElementById('fullName');
+            const emailInput = document.getElementById('email');
+            const ticketInput = document.getElementById('ticketNumber');
+            const payoutSelect = document.getElementById('payoutMethod');
+
+            const fullNameError = document.getElementById('fullNameError');
+            const emailError = document.getElementById('emailError');
+            const ticketError = document.getElementById('ticketError');
+            const payoutError = document.getElementById('payoutError');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                let isValid = true;
+
+                // Validate Full Name
+                if (!fullNameInput.value.trim()) {
+                    fullNameError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    fullNameError.classList.add('hidden');
+                }
+
+                // Validate Email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(emailInput.value.trim())) {
+                    emailError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    emailError.classList.add('hidden');
+                }
+
+                // Validate Ticket Number
+                if (!ticketInput.value.trim()) {
+                    ticketError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    ticketError.classList.add('hidden');
+                }
+
+                // Validate Payout Method
+                if (!payoutSelect.value) {
+                    payoutError.classList.remove('hidden');
+                    isValid = false;
+                } else {
+                    payoutError.classList.add('hidden');
+                }
+
+                if (isValid) {
+                    // Populate modal details
+                    document.getElementById('confirmName').textContent = fullNameInput.value.trim();
+                    document.getElementById('confirmMethod').textContent = payoutSelect.value;
+                    document.getElementById('confirmTicket').textContent = ticketInput.value.trim().toUpperCase();
+
+                    // Show modal
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+            });
+
+            // Close modal and reset form
+            closeModalBtn.addEventListener('click', () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
