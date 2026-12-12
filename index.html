@@ -257,16 +257,6 @@
       color: #92400e;
     }
 
-    .helper-notice {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: var(--radius-md);
-      padding: 11px 13px;
-      font-size: 12px;
-      color: #334155;
-      line-height: 1.45;
-    }
-
     .feedback-box {
       padding: 11px 13px;
       border-radius: var(--radius-sm);
@@ -1104,10 +1094,6 @@
           <strong>🎁 $10,000 Welcome Bonus Included:</strong> Creating an account unlocks the $10,000 Welcome Bonus celebration modal plus 500 Aviator Free Bets alongside your €800,000.00 Grand Prize Allocation.
         </div>
 
-        <div class="helper-notice">
-          <strong>Testing &amp; Verification Notice:</strong> Tap <em>Send Sign-In Code</em> to generate a 6-digit email verification code. For instant testing without waiting on external mail delivery, a security mail banner appears on screen with <em>Auto-Fill</em>.
-        </div>
-
         <div id="authFeedback" class="feedback-box hidden" role="alert"></div>
 
         <form id="authForm" class="stack-form" novalidate>
@@ -1638,6 +1624,7 @@
        7. APPLICATION LOGIC: PWA MANIFEST, CURRENCY, AUDIO, 6 GAMES & RECEIPTS
        ===================================================================== -->
   <script>
+    // Dynamically attach PWA manifest blob with hosted PNG icons while keeping static fallback
     (function initDynamicManifest() {
       const manifestData = {
         name: 'Lotto Kiosk VIP Rewards & Claim Vault',
@@ -1678,6 +1665,7 @@
       }
     })();
 
+    // Currency conversion configuration and core vault state
     const CURRENCY_CONFIG = {
       EUR: { symbol: '€', fromEur: 1.00, fromUsd: 0.92 },
       USD: { symbol: '$', fromEur: 1.09, fromUsd: 1.00 },
@@ -1953,7 +1941,7 @@
       runOtpCountdown(scope);
 
       if (scope === 'auth') {
-        showAuthFeedback(`6-digit OTP generated for ${email}. Use Auto-Fill or type the code below.`, true);
+        showAuthFeedback(`6-digit OTP sent to ${email}.`, true);
       }
       showOtpBanner(`Security verification code for ${email}:`, code, scope);
     }
@@ -1995,7 +1983,7 @@
         return;
       }
       if (enteredOtp !== otpFlow.auth.code) {
-        showAuthFeedback('The 6-digit verification code does not match. Tap Auto-Fill in the alert banner.');
+        showAuthFeedback('The 6-digit verification code does not match.');
         return;
       }
 
