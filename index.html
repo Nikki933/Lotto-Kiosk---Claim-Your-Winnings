@@ -1,42 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Viewport & mobile PWA configuration for claim.maildesk.website -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="theme-color" content="#080d1a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Lotto Kiosk">
-  <meta name="description" content="Official Lotto Kiosk VIP Rewards & Claim Vault on claim.maildesk.website. Review your €800,000.00 Grand Prize Allocation, $10,000 Welcome Bonus, 500 Aviator Free Bets, and payout options.">
+  <meta name="description" content="Lotto Kiosk VIP claim portal at claim.maildesk.website: $800,000.00 Grand Prize Allocation, $10,000 Welcome Bonus, 500 Aviator Free Bets, six interactive games, and payout receipts.">
 
-  <!-- Open Graph & Twitter Card Link Preview Metadata -->
+  <!-- Open Graph link preview metadata pointing to hosted og-poster.png -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://claim.maildesk.website/">
   <meta property="og:site_name" content="Lotto Kiosk VIP">
-  <meta property="og:title" content="Lotto Kiosk — VIP Rewards & Claim Vault (€800,000.00 Allocation)">
-  <meta property="og:description" content="Verified winner claim portal on claim.maildesk.website: €800,000.00 Grand Prize Allocation, $10,000 Welcome Bonus, 500 Aviator Free Bets, interactive games, and payout receipts.">
+  <meta property="og:title" content="Lotto Kiosk — VIP Claim Vault ($800,000.00 Grand Prize + $10,000 Bonus)">
+  <meta property="og:description" content="Claim your $800,000.00 Grand Prize Allocation, $10,000 Welcome Bonus, and 500 Aviator Free Bets on claim.maildesk.website.">
   <meta property="og:image" content="https://claim.maildesk.website/og-poster.png">
   <meta property="og:image:secure_url" content="https://claim.maildesk.website/og-poster.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Lotto Kiosk VIP — €800,000.00 Grand Prize Allocation and $10,000 Welcome Bonus">
+  <meta property="og:image:alt" content="Lotto Kiosk VIP Claim Vault — $800,000.00 Grand Prize Allocation and $10,000 Welcome Bonus">
 
+  <!-- Twitter / X summary_large_image metadata pointing to hosted og-poster.png -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://claim.maildesk.website/">
-  <meta name="twitter:title" content="Lotto Kiosk — VIP Rewards & Claim Vault (€800,000.00 Allocation)">
-  <meta name="twitter:description" content="Access your €800,000.00 Grand Prize Allocation, $10,000 Welcome Bonus, and 500 Aviator Free Bets at claim.maildesk.website.">
+  <meta name="twitter:title" content="Lotto Kiosk — VIP Claim Vault ($800,000.00 Grand Prize + $10,000 Bonus)">
+  <meta name="twitter:description" content="Claim your $800,000.00 Grand Prize Allocation, $10,000 Welcome Bonus, and 500 Aviator Free Bets on claim.maildesk.website.">
   <meta name="twitter:image" content="https://claim.maildesk.website/og-poster.png">
-  <meta name="twitter:image:alt" content="Lotto Kiosk VIP — €800,000.00 Grand Prize Allocation and $10,000 Welcome Bonus">
+  <meta name="twitter:image:alt" content="Lotto Kiosk VIP Claim Vault — $800,000.00 Grand Prize Allocation and $10,000 Welcome Bonus">
 
-  <!-- Hosted PNG Icons & Apple Touch Icon -->
+  <!-- Hosted PNG favicon and iOS Apple Touch Icon -->
   <link rel="icon" type="image/png" sizes="512x512" href="https://claim.maildesk.website/icon-512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="https://claim.maildesk.website/apple-touch-icon.png">
 
-  <!-- Dynamic PWA Manifest Link (Populated via Blob URL in Script with Hosted PNG Fallback) -->
+  <!-- Dynamic PWA manifest link updated at runtime via Blob URL with static fallback -->
   <link id="dynamicManifestLink" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Lotto%20Kiosk%20VIP%22%2C%22short_name%22%3A%22Lotto%20Kiosk%22%2C%22start_url%22%3A%22https%3A%2F%2Fclaim.maildesk.website%2F%22%2C%22scope%22%3A%22%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23080d1a%22%2C%22theme_color%22%3A%22%23080d1a%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22https%3A%2F%2Fclaim.maildesk.website%2Fapple-touch-icon.png%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image%2Fpng%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fclaim.maildesk.website%2Ficon-512.png%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%2C%7B%22src%22%3A%22https%3A%2F%2Fclaim.maildesk.website%2Ficon-512.png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
 
-  <title>Lotto Kiosk — VIP Rewards &amp; Claim Vault</title>
+  <title>Lotto Kiosk — VIP Claim Vault</title>
 
   <style>
     /* =====================================================================
@@ -1091,7 +1093,7 @@
         </div>
 
         <div id="signupBonusNotice" class="welcome-callout hidden">
-          <strong>🎁 $10,000 Welcome Bonus Included:</strong> Creating an account unlocks the $10,000 Welcome Bonus celebration modal plus 500 Aviator Free Bets alongside your €800,000.00 Grand Prize Allocation.
+          <strong>🎁 $10,000 Welcome Bonus Included:</strong> Creating an account unlocks the $10,000 Welcome Bonus celebration modal plus 500 Aviator Free Bets alongside your $800,000.00 Grand Prize Allocation.
         </div>
 
         <div id="authFeedback" class="feedback-box hidden" role="alert"></div>
@@ -1115,8 +1117,8 @@
           <div id="currencyFieldWrap" class="input-block hidden">
             <label for="authPreferredCurrency" class="input-label">Preferred Currency</label>
             <select id="authPreferredCurrency" class="field-control">
-              <option value="EUR">EUR (€) — Euro</option>
               <option value="USD">USD ($) — US Dollar</option>
+              <option value="EUR">EUR (€) — Euro</option>
               <option value="GBP">GBP (£) — British Pound</option>
               <option value="CAD">CAD (CA$) — Canadian Dollar</option>
             </select>
@@ -1180,8 +1182,8 @@
 
         <div class="header-controls">
           <select id="currencySelector" class="currency-select" aria-label="Select Currency" onchange="handleCurrencyChange(this.value)">
-            <option value="EUR">EUR (€)</option>
             <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
             <option value="GBP">GBP (£)</option>
             <option value="CAD">CAD (CA$)</option>
           </select>
@@ -1207,7 +1209,7 @@
         <div class="guide-step">
           <span class="step-badge">STEP 1</span>
           <div class="step-heading">Review Your Reserved Funds</div>
-          <p class="step-copy">Your Grand Prize Allocation (€800,000.00) is tracked separately from your Welcome Bonus &amp; Arcade Winnings so every balance stays clear.</p>
+          <p class="step-copy">Your Grand Prize Allocation ($800,000.00) is tracked separately from your Welcome Bonus &amp; Arcade Winnings so every balance stays clear.</p>
         </div>
         <div class="guide-step">
           <span class="step-badge">STEP 2</span>
@@ -1225,7 +1227,7 @@
       <div class="escrow-banner">
         <div class="escrow-meta">
           <span class="verified-dot-text"><span class="verified-dot"></span> Escrow Custody Verified</span>
-          <span class="draw-ref-pill">Draw Ref: #LK-2026-800K-EU</span>
+          <span class="draw-ref-pill">Draw Ref: #LK-2026-800K-VIP</span>
           <span id="memberGreetingText" style="font-weight:700; color:#ffffff;">Winner: Verified Member</span>
         </div>
         <button type="button" class="pill-btn pill-btn-slate" onclick="openAuditModal()">
@@ -1247,8 +1249,8 @@
         <div class="allocation-grid">
           <div class="allocation-card grand">
             <div class="allocation-label">Grand Prize Allocation</div>
-            <div id="grandPrizeAmountDisplay" class="allocation-amount gold tabular-nums">€800,000.00</div>
-            <p id="grandPrizeCaption" class="allocation-note">Main draw allocation of €800,000.00 reserved for your winner claim.</p>
+            <div id="grandPrizeAmountDisplay" class="allocation-amount gold tabular-nums">$800,000.00</div>
+            <p id="grandPrizeCaption" class="allocation-note">Main draw allocation of $800,000.00 reserved for your winner claim.</p>
           </div>
 
           <div class="allocation-card">
@@ -1441,7 +1443,7 @@
         <div class="payout-history-list">
           <div class="payout-history-item">
             <div><strong>H. Lindholm</strong> • Ref #LK-2026-791A</div>
-            <div style="font-weight:800; color:#065f46;" class="tabular-nums">€450,000.00 • SETTLED</div>
+            <div style="font-weight:800; color:#065f46;" class="tabular-nums">$450,000.00 • SETTLED</div>
           </div>
           <div class="payout-history-item">
             <div><strong>R. Alverez</strong> • Ref #LK-2026-795B</div>
@@ -1449,7 +1451,7 @@
           </div>
           <div class="payout-history-item">
             <div><strong>K. Sterling</strong> • Ref #LK-2026-799C</div>
-            <div style="font-weight:800; color:#065f46;" class="tabular-nums">£510,000.00 • SETTLED</div>
+            <div style="font-weight:800; color:#065f46;" class="tabular-nums">$510,000.00 • SETTLED</div>
           </div>
         </div>
       </section>
@@ -1472,13 +1474,13 @@
       </div>
       <div class="overlay-body">
         <p style="font-size:13px; color:var(--text-slate);">
-          Your account has been credited with the <strong>$10,000 Welcome Bonus</strong> and <strong>500 Aviator Free Bets</strong>, while your <strong>€800,000.00 Grand Prize Allocation</strong> remains reserved for claim.
+          Your account has been credited with the <strong>$10,000 Welcome Bonus</strong> and <strong>500 Aviator Free Bets</strong>, while your <strong>$800,000.00 Grand Prize Allocation</strong> remains reserved for claim.
         </p>
         <div style="background:#fffbeb; border:1px solid #f59e0b; border-radius:14px; padding:14px;">
           <div style="font-size:11px; font-weight:800; color:#92400e;">WELCOME &amp; BONUS BALANCE</div>
           <div id="modalWelcomeBonusVal" style="font-size:24px; font-weight:900; color:#080d1a; margin-top:2px;" class="tabular-nums">$10,000.00</div>
           <div style="font-size:12px; font-weight:700; color:#065f46; margin-top:3px;">
-            Grand Prize Reserved: <span id="modalGrandPrizeVal">€800,000.00</span>
+            Grand Prize Reserved: <span id="modalGrandPrizeVal">$800,000.00</span>
           </div>
         </div>
         <button type="button" class="btn-gold-cta" onclick="closeWelcomeModal()">
@@ -1508,7 +1510,7 @@
           <div class="input-block">
             <label for="payoutMethodSelect" class="input-label">Payout Method</label>
             <select id="payoutMethodSelect" class="field-control">
-              <option value="Bank Transfer (IBAN / Wire / SEPA)">Bank Transfer (IBAN / Wire / SEPA)</option>
+              <option value="Bank Transfer (ACH / Wire / IBAN)">Bank Transfer (ACH / Wire / IBAN)</option>
               <option value="Debit / Bank Card Payout">Debit / Bank Card Payout</option>
               <option value="PayPal Transfer">PayPal Transfer</option>
               <option value="Crypto Wallet (USDC / BTC / ETH)">Crypto Wallet (USDC / BTC / ETH)</option>
@@ -1516,7 +1518,7 @@
           </div>
 
           <div class="input-block">
-            <label for="payoutAmountInput" class="input-label">Withdrawal Amount (<span id="withdrawCurrencyCode">EUR</span>)</label>
+            <label for="payoutAmountInput" class="input-label">Withdrawal Amount (<span id="withdrawCurrencyCode">USD</span>)</label>
             <input type="number" id="payoutAmountInput" class="field-control tabular-nums" min="1" step="0.01" placeholder="e.g. 2500.00">
             <span id="withdrawAvailableHint" style="font-size:11px; color:#64748b;"></span>
           </div>
@@ -1586,9 +1588,9 @@
         <button type="button" aria-label="Close Audit Modal" onclick="closeAuditModal()" style="color:#cbd5e1; font-size:18px; font-weight:800;">✕</button>
       </div>
       <div class="overlay-body" style="font-size:12px; color:#334155; line-height:1.6;">
-        <div><strong>Draw Reference:</strong> #LK-2026-800K-EU</div>
+        <div><strong>Draw Reference:</strong> #LK-2026-800K-VIP</div>
         <div><strong>Custody Status:</strong> Escrow Custody Verified</div>
-        <div><strong>Grand Prize Allocation:</strong> €800,000.00 EUR</div>
+        <div><strong>Grand Prize Allocation:</strong> $800,000.00 USD</div>
         <div><strong>Welcome Package:</strong> $10,000 Welcome Bonus + 500 Aviator Free Bets</div>
         <div><strong>Hosted Domain:</strong> https://claim.maildesk.website/</div>
         <div><strong>Audit Digest:</strong><br><code style="font-size:10px; word-break:break-all; color:#080d1a;">9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</code></div>
@@ -1624,7 +1626,7 @@
        7. APPLICATION LOGIC: PWA MANIFEST, CURRENCY, AUDIO, 6 GAMES & RECEIPTS
        ===================================================================== -->
   <script>
-    // Dynamically attach PWA manifest blob with hosted PNG icons while keeping static fallback
+    // Attach dynamic PWA manifest blob pointing to hosted PNG icons with static fallback
     (function initDynamicManifest() {
       const manifestData = {
         name: 'Lotto Kiosk VIP Rewards & Claim Vault',
@@ -1661,56 +1663,50 @@
         const linkEl = document.getElementById('dynamicManifestLink');
         if (linkEl) linkEl.href = blobUrl;
       } catch (err) {
-        // Fallback data URI already set in <link> tag
+        // Fallback data URI already present in <link> element
       }
     })();
 
-    // Currency conversion configuration and core vault state
+    // Currency conversion rates and primary vault balances ($800,000.00 Grand Prize + $10,000.00 Bonus)
     const CURRENCY_CONFIG = {
-      EUR: { symbol: '€', fromEur: 1.00, fromUsd: 0.92 },
-      USD: { symbol: '$', fromEur: 1.09, fromUsd: 1.00 },
-      GBP: { symbol: '£', fromEur: 0.85, fromUsd: 0.78 },
-      CAD: { symbol: 'CA$', fromEur: 1.48, fromUsd: 1.36 }
+      USD: { symbol: '$', fromUsd: 1.00 },
+      EUR: { symbol: '€', fromUsd: 0.92 },
+      GBP: { symbol: '£', fromUsd: 0.78 },
+      CAD: { symbol: 'CA$', fromUsd: 1.36 }
     };
 
-    const GRAND_PRIZE_EUR = 800000.00;
+    const GRAND_PRIZE_USD = 800000.00;
     const ROUND_STAKE_USD = 100.00;
 
-    let activeCurrency = 'EUR';
+    let activeCurrency = 'USD';
     let authMode = 'signin';
     let activeUser = null;
     let bonusBalanceUSD = 10000.00;
     let freeBetsRemaining = 500;
     let latestReceiptText = '';
 
-    function formatMoneyFromEUR(eurVal, code = activeCurrency) {
-      const cfg = CURRENCY_CONFIG[code] || CURRENCY_CONFIG.EUR;
-      const converted = eurVal * cfg.fromEur;
-      return cfg.symbol + converted.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
     function formatMoneyFromUSD(usdVal, code = activeCurrency) {
-      const cfg = CURRENCY_CONFIG[code] || CURRENCY_CONFIG.EUR;
+      const cfg = CURRENCY_CONFIG[code] || CURRENCY_CONFIG.USD;
       const converted = usdVal * cfg.fromUsd;
       return cfg.symbol + converted.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function getTotalAvailableInActiveCurrency() {
-      const cfg = CURRENCY_CONFIG[activeCurrency] || CURRENCY_CONFIG.EUR;
-      return +(GRAND_PRIZE_EUR * cfg.fromEur + bonusBalanceUSD * cfg.fromUsd).toFixed(2);
+      const cfg = CURRENCY_CONFIG[activeCurrency] || CURRENCY_CONFIG.USD;
+      return +((GRAND_PRIZE_USD + bonusBalanceUSD) * cfg.fromUsd).toFixed(2);
     }
 
     function refreshBalancesUI() {
-      const grandStr = formatMoneyFromEUR(GRAND_PRIZE_EUR);
+      const grandStr = formatMoneyFromUSD(GRAND_PRIZE_USD);
       const bonusStr = formatMoneyFromUSD(bonusBalanceUSD);
       const welcomeStr = formatMoneyFromUSD(10000);
       const roundCostStr = formatMoneyFromUSD(ROUND_STAKE_USD);
-      const cfg = CURRENCY_CONFIG[activeCurrency] || CURRENCY_CONFIG.EUR;
+      const cfg = CURRENCY_CONFIG[activeCurrency] || CURRENCY_CONFIG.USD;
 
       document.getElementById('grandPrizeAmountDisplay').textContent = grandStr;
-      document.getElementById('grandPrizeCaption').textContent = activeCurrency === 'EUR'
-        ? 'Main draw allocation of €800,000.00 reserved for your winner claim.'
-        : `Main draw allocation of €800,000.00 (approx. ${grandStr} in ${activeCurrency}).`;
+      document.getElementById('grandPrizeCaption').textContent = activeCurrency === 'USD'
+        ? 'Main draw allocation of $800,000.00 reserved for your winner claim.'
+        : `Main draw allocation of $800,000.00 (approx. ${grandStr} in ${activeCurrency}).`;
 
       document.getElementById('bonusBalanceAmountDisplay').textContent = bonusStr;
       document.getElementById('bonusBalanceCaption').textContent =
@@ -1768,7 +1764,7 @@
           osc.start();
           osc.stop(this.ctx.currentTime + duration);
         } catch (err) {
-          // Ignore audio restrictions if browser blocks autoplay
+          // Ignore audio context restriction if browser blocks unprompted audio
         }
       },
       click() {
@@ -1993,7 +1989,7 @@
 
       const chosenCurr = isNewRegistration
         ? document.getElementById('authPreferredCurrency').value
-        : ((savedSession && savedSession.currency) || 'EUR');
+        : ((savedSession && savedSession.currency) || 'USD');
 
       const displayName = fullName || (savedSession && savedSession.name) || email.split('@')[0];
 
@@ -2032,7 +2028,7 @@
     function openWelcomeModal() {
       AudioEngine.win();
       document.getElementById('modalWelcomeBonusVal').textContent = formatMoneyFromUSD(10000);
-      document.getElementById('modalGrandPrizeVal').textContent = formatMoneyFromEUR(GRAND_PRIZE_EUR);
+      document.getElementById('modalGrandPrizeVal').textContent = formatMoneyFromUSD(GRAND_PRIZE_USD);
       document.getElementById('welcomeBonusModal').classList.remove('hidden');
     }
 
@@ -2360,7 +2356,7 @@
       errBox.classList.add('hidden');
       AudioEngine.win();
 
-      const cfg = CURRENCY_CONFIG[activeCurrency] || CURRENCY_CONFIG.EUR;
+      const cfg = CURRENCY_CONFIG[activeCurrency] || CURRENCY_CONFIG.USD;
       const formattedPayout = `${cfg.symbol}${amountVal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
       const receiptId = 'LK-PAY-' + Math.floor(100000 + Math.random() * 900000);
       const winnerName = (activeUser && activeUser.name) || 'Verified Winner';
@@ -2371,7 +2367,7 @@
         'LOTTO KIOSK — OFFICIAL PAYOUT RECEIPT',
         '=======================================',
         `Receipt Number  : ${receiptId}`,
-        `Draw Reference  : #LK-2026-800K-EU`,
+        `Draw Reference  : #LK-2026-800K-VIP`,
         `Portal Domain   : https://claim.maildesk.website/`,
         `Winner Name     : ${winnerName}`,
         `Winner Email    : ${winnerEmail}`,
@@ -2384,7 +2380,7 @@
 
       document.getElementById('receiptDetailsCard').innerHTML = `
         <div><strong>Receipt ID:</strong> ${receiptId}</div>
-        <div><strong>Draw Reference:</strong> #LK-2026-800K-EU</div>
+        <div><strong>Draw Reference:</strong> #LK-2026-800K-VIP</div>
         <div><strong>Winner:</strong> ${winnerName} (${winnerEmail})</div>
         <div><strong>Payout Method:</strong> ${method}</div>
         <div><strong>Destination:</strong> ${dest}</div>
