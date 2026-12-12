@@ -501,12 +501,12 @@
             background: #0C1428;
             border: 1px solid rgba(212, 175, 55, 0.35);
             border-radius: 16px;
-            padding: 12px 16px;
+            padding: 14px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
             color: #E2E8F0;
             font-size: 12px;
         }
@@ -516,6 +516,44 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 10px;
+        }
+
+        .how-it-works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .step-box {
+            background: #0C1428;
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 16px;
+            padding: 14px 16px;
+            color: #E2E8F0;
+        }
+
+        .step-num {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            color: #060B19;
+            background: #F3E5AB;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .step-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 4px;
+        }
+
+        .step-desc {
+            font-size: 12px;
+            color: #CBD5E1;
+            line-height: 1.45;
         }
 
         .ref-chip {
@@ -1140,9 +1178,9 @@
                         <option value="EUR">EUR (€)</option>
                         <option value="USD">USD ($)</option>
                         <option value="GBP">GBP (£)</option>
-                        <option value="NGN">NGN (₦)</option>
                         <option value="CAD">CAD (C$)</option>
                         <option value="AUD">AUD (A$)</option>
+                        <option value="NGN">NGN (₦)</option>
                         <option value="ZAR">ZAR (R)</option>
                         <option value="INR">INR (₹)</option>
                         <option value="JPY">JPY (¥)</option>
@@ -1164,45 +1202,67 @@
         </header>
 
         <main class="portal-container">
-            <!-- Escrow Custody & Audit Status Bar -->
+            <!-- 3-Step Plain-Language Guide: How Your Claim Works -->
+            <section class="how-it-works-grid" aria-label="How Your Claim Works">
+                <div class="step-box">
+                    <span class="step-num">STEP 1</span>
+                    <div class="step-title">Prize Reserved &amp; Verified (#LK-2026-800K-EU)</div>
+                    <p class="step-desc">Your grand prize allocation and welcome bonus are set aside and ready for your claim.</p>
+                </div>
+                <div class="step-box">
+                    <span class="step-num">STEP 2</span>
+                    <div class="step-title">Play &amp; Collect Bonus Rewards</div>
+                    <p class="step-desc">Use your 500 free Aviator rounds or bonus balance in any game below to build extra winnings.</p>
+                </div>
+                <div class="step-box">
+                    <span class="step-num">STEP 3</span>
+                    <div class="step-title">Withdraw Funds via Bank Transfer, Card, or Crypto</div>
+                    <p class="step-desc">Submit your claim details and verify with a 6-digit email code to request your payout.</p>
+                </div>
+            </section>
+
+            <!-- Account & Verification Card in Plain Everyday Words -->
             <div class="escrow-bar">
                 <div class="escrow-left">
-                    <span class="status-emerald"><span class="status-dot"></span> Escrow Custody Verified</span>
-                    <span class="ref-chip">Draw Ref: #LK-2026-800K-EU</span>
-                    <span id="welcomeOwnerLabel" style="color:#CBD5E1; font-weight:600;">Account Owner: Verified Winner</span>
+                    <span class="status-emerald"><span class="status-dot"></span> ID &amp; Email Verified — Ready to Claim</span>
+                    <span class="ref-chip">Reference #LK-2026-800K-EU</span>
+                    <span id="welcomeOwnerLabel" style="color:#FFFFFF; font-weight:700;">Account Holder: Verified Winner</span>
                 </div>
                 <button type="button" class="nav-btn nav-btn-dark" onclick="openAuditModal()">
-                    🛡️ Audit Certificate
+                    🛡️ View Draw Audit Certificate
                 </button>
             </div>
 
-            <!-- Hero Prize & Bonus Balance Card -->
+            <!-- Hero Welcome Banner & Unambiguous Balance Cards -->
             <section class="hero-card">
                 <div class="hero-top">
                     <div>
-                        <div class="hero-kicker">Official Winning Notification • Verified Custody</div>
-                        <h1 class="hero-heading">Welcome to Your VIP Rewards &amp; Claim Vault</h1>
+                        <div class="hero-kicker">Winner Account Summary</div>
+                        <h1 class="hero-heading">Your Prize &amp; Bonus Account Is Ready</h1>
+                        <p class="metric-sub" style="margin-top:6px; font-size:13px; color:#E2E8F0;">
+                            Your grand prize allocation and welcome bonus are safely held for claim and withdrawal. Switch your currency above anytime to see converted totals.
+                        </p>
                     </div>
-                    <span class="active-pill" style="padding:6px 12px;">KYC &amp; 2FA CLEARED</span>
+                    <span class="active-pill" style="padding:6px 12px;">READY TO CLAIM</span>
                 </div>
 
                 <div class="balance-grid">
                     <div class="metric-box gold-highlight">
-                        <div class="metric-label">Official Grand Prize Allocation</div>
+                        <div class="metric-label">Grand Prize Held for You</div>
                         <div id="grandPrizeDisplay" class="metric-value gold-text tabular-nums">€800,000.00</div>
-                        <div class="metric-sub">Base Allocation: €800,000.00 EUR</div>
+                        <div id="grandPrizeSubNote" class="metric-sub">Official €800,000.00 EUR prize allocation — safely reserved for your claim.</div>
                     </div>
 
                     <div class="metric-box">
-                        <div class="metric-label">Welcome Bonus &amp; Arcade Winnings</div>
+                        <div class="metric-label">Welcome Bonus &amp; Game Winnings</div>
                         <div id="bonusBalanceDisplay" class="metric-value emerald-text tabular-nums">$10,000.00</div>
-                        <div class="metric-sub">Includes $10,000 Welcome Bonus</div>
+                        <div id="bonusSubNote" class="metric-sub">Includes your $10,000.00 Welcome Bonus plus any wins from playing games.</div>
                     </div>
 
                     <div class="metric-box">
-                        <div class="metric-label">Aviator Free Bets Remaining</div>
-                        <div id="freeBetsDisplay" class="metric-value tabular-nums">500 FREE BETS</div>
-                        <div class="metric-sub">Playable in Aviator Crash below</div>
+                        <div class="metric-label">Free Aviator Rounds</div>
+                        <div id="freeBetsDisplay" class="metric-value tabular-nums">500 Free Rounds</div>
+                        <div class="metric-sub">Use these free rounds in Aviator Crash below without spending your cash balance.</div>
                     </div>
                 </div>
 
@@ -1211,19 +1271,65 @@
                         💸 Withdraw Funds Now
                     </button>
                     <button type="button" class="btn-red-lg" onclick="scrollToClaimForm()">
-                        🏆 Proceed to Official €800,000 Claim
+                        🏆 Fill Out Winnings Claim Form
                     </button>
                 </div>
             </section>
 
-            <!-- Interactive 6-Game VIP Arcade -->
+            <!-- Winnings Claim Form (Placed right after account & balance summary) -->
+            <section id="claimFormSection" class="section-card">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">🏆 Winnings Claim Form</h2>
+                        <p class="section-subtitle">Enter your name, contact details, and where you want your money sent so we can prepare your payout.</p>
+                    </div>
+                    <span class="active-pill">REF #LK-2026-800K-EU</span>
+                </div>
+
+                <form id="officialClaimForm" class="form-stack">
+                    <div class="form-grid-2">
+                        <div class="field-group">
+                            <label for="claimFullName" class="field-label">Your Full Name (As on Bank or ID)</label>
+                            <input type="text" id="claimFullName" class="text-input" required placeholder="Enter your full name">
+                        </div>
+                        <div class="field-group">
+                            <label for="claimEmail" class="field-label">Your Email Address (For Payout Updates)</label>
+                            <input type="email" id="claimEmail" class="text-input" required placeholder="winner@gmail.com">
+                        </div>
+                        <div class="field-group">
+                            <label for="claimPhone" class="field-label">Mobile Phone Number</label>
+                            <input type="tel" id="claimPhone" class="text-input" required placeholder="+1 (555) 234-5678">
+                        </div>
+                        <div class="field-group">
+                            <label for="claimMethod" class="field-label">How Would You Like to Receive Funds?</label>
+                            <select id="claimMethod" class="select-input">
+                                <option value="Bank Transfer (IBAN / Wire / SEPA)">Bank Transfer (IBAN / Wire / SEPA)</option>
+                                <option value="Debit / Bank Card Payout">Debit / Bank Card Payout</option>
+                                <option value="Crypto Wallet (USDT / BTC)">Crypto Wallet (USDT / BTC)</option>
+                                <option value="PayPal Transfer">PayPal Transfer</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="claimAccountDetails" class="field-label">Bank Account / Card / Crypto Wallet Details</label>
+                        <input type="text" id="claimAccountDetails" class="text-input" required placeholder="Enter your IBAN, account number, card reference, or wallet address">
+                    </div>
+
+                    <button type="submit" class="btn-red-lg" style="width:100%; font-size:15px;">
+                        Save Claim Details &amp; Continue to Withdrawal
+                    </button>
+                </form>
+            </section>
+
+            <!-- Interactive 6-Game Arcade with Plain Play Instructions -->
             <section class="section-card">
                 <div class="section-header">
                     <div>
-                        <h2 class="section-title">🎰 VIP Bonus Arcade (Play &amp; Multiply Your Balance)</h2>
-                        <p class="section-subtitle">Use your 500 Aviator Free Bets or $10,000 Welcome Bonus across 6 instant-payout games.</p>
+                        <h2 class="section-title">🎰 Bonus Games (Optional — Play for Extra Wins)</h2>
+                        <p class="section-subtitle">Pick any of the 6 games below. Wins go straight into your Welcome Bonus &amp; Game Winnings balance.</p>
                     </div>
-                    <span class="ref-chip" style="background:#0C1428; color:#F3E5AB;">Audio FX Enabled</span>
+                    <span class="ref-chip" style="background:#0C1428; color:#F3E5AB;">Sound Effects On</span>
                 </div>
 
                 <!-- 6 Game Tabs -->
@@ -1231,39 +1337,42 @@
                     <button type="button" class="game-select-btn active" id="gTab-aviator" onclick="selectGame('aviator')">
                         <span class="game-select-icon">✈️</span>
                         <span class="game-select-name">Aviator Crash</span>
-                        <span class="game-select-tag">500 Free Bets</span>
+                        <span class="game-select-tag">500 Free Rounds</span>
                     </button>
                     <button type="button" class="game-select-btn" id="gTab-wheel" onclick="selectGame('wheel')">
                         <span class="game-select-icon">🎡</span>
                         <span class="game-select-name">Lucky Spin Wheel</span>
-                        <span class="game-select-tag">Up to 10x Win</span>
+                        <span class="game-select-tag">Spin for Prize Multiplier</span>
                     </button>
                     <button type="button" class="game-select-btn" id="gTab-vaults" onclick="selectGame('vaults')">
                         <span class="game-select-icon">🔐</span>
                         <span class="game-select-name">Mystery Vaults</span>
-                        <span class="game-select-tag">6 Gold Boxes</span>
+                        <span class="game-select-tag">Pick 1 of 6 Boxes</span>
                     </button>
                     <button type="button" class="game-select-btn" id="gTab-dice" onclick="selectGame('dice')">
                         <span class="game-select-icon">🎲</span>
                         <span class="game-select-name">Royal Dice Hi-Lo</span>
-                        <span class="game-select-tag">2.2x Instant</span>
+                        <span class="game-select-tag">Pick Low or High</span>
                     </button>
                     <button type="button" class="game-select-btn" id="gTab-mines" onclick="selectGame('mines')">
                         <span class="game-select-icon">💎</span>
                         <span class="game-select-name">Diamond Mines</span>
-                        <span class="game-select-tag">5x5 Gem Grid</span>
+                        <span class="game-select-tag">Find Gems, Skip Bombs</span>
                     </button>
                     <button type="button" class="game-select-btn" id="gTab-scratch" onclick="selectGame('scratch')">
                         <span class="game-select-icon">🎫</span>
                         <span class="game-select-name">Lotto Scratch</span>
-                        <span class="game-select-tag">3-Match Jackpot</span>
+                        <span class="game-select-tag">Match 3 Symbols</span>
                     </button>
                 </div>
 
                 <!-- Game 1: Aviator Crash -->
                 <div id="gamePanel-aviator" class="game-arena">
+                    <p style="font-size:12px; color:#CBD5E1; margin-bottom:12px; text-align:center;">
+                        <strong>How to play:</strong> Start a free round or place a bonus bet, watch the multiplier climb, and tap <strong>Cash Out Now</strong> before the plane flies away.
+                    </p>
                     <div class="aviator-screen">
-                        <div style="font-size:12px; color:#94A3B8; font-weight:700;">LIVE FLIGHT MULTIPLIER</div>
+                        <div style="font-size:12px; color:#94A3B8; font-weight:700;">LIVE MULTIPLIER</div>
                         <div id="aviatorMultText" class="aviator-multiplier tabular-nums">1.00x</div>
                         <svg width="100%" height="90" viewBox="0 0 320 90" preserveAspectRatio="none" style="display:block; margin:0 auto; max-width:420px;">
                             <path id="aviatorCurve" d="M 10 80 Q 10 80 10 80" fill="none" stroke="#34D399" stroke-width="3.5" stroke-linecap="round"/>
@@ -1272,7 +1381,7 @@
                     </div>
                     <div class="game-controls-row">
                         <button type="button" id="aviatorFreeBetBtn" class="game-btn game-btn-gold" onclick="startAviator(true)">
-                            ✈️ Launch Free Bet (1 of 500)
+                            ✈️ Use 1 Free Round
                         </button>
                         <button type="button" id="aviatorCashBtn" class="game-btn game-btn-emerald" onclick="startAviator(false)">
                             💵 Bet <span class="stake-label">$100.00</span>
@@ -1281,61 +1390,76 @@
                             💰 Cash Out Now
                         </button>
                     </div>
-                    <div id="aviatorStatus" class="game-status-banner">Ready for takeoff! Use one of your 500 Aviator Free Bets or bet from your bonus balance.</div>
+                    <div id="aviatorStatus" class="game-status-banner">Tap "Use 1 Free Round" to play for free, or place a bonus bet and cash out before the flight ends.</div>
                 </div>
 
                 <!-- Game 2: Lucky Spin Wheel -->
                 <div id="gamePanel-wheel" class="game-arena hidden">
+                    <p style="font-size:12px; color:#CBD5E1; margin-bottom:10px; text-align:center;">
+                        <strong>How to play:</strong> Tap <strong>Spin Wheel</strong> to land on a prize multiplier and add your win to your bonus balance.
+                    </p>
                     <div style="text-align:center; padding:12px 0;">
-                        <div style="font-size:12px; color:#F3E5AB; font-weight:800; letter-spacing:0.06em;">VIP GOLD PRIZE WHEEL</div>
-                        <div id="wheelPointerDisplay" style="font-size:38px; font-weight:900; margin:16px 0; color:#34D399;">🎡 5.0x MULTIPLIER</div>
+                        <div style="font-size:12px; color:#F3E5AB; font-weight:800; letter-spacing:0.06em;">GOLD PRIZE WHEEL</div>
+                        <div id="wheelPointerDisplay" style="font-size:38px; font-weight:900; margin:16px 0; color:#34D399;">🎡 5.0x WIN</div>
                         <button type="button" id="spinWheelBtn" class="game-btn game-btn-gold" onclick="playSpinWheel()">
-                            🎡 Spin Wheel (<span class="stake-label">$100.00</span> Stake)
+                            🎡 Spin Wheel (<span class="stake-label">$100.00</span> Play)
                         </button>
                     </div>
-                    <div id="wheelStatus" class="game-status-banner">Spin to win 1.5x, 2x, 3x, 5x, or 10x your stake!</div>
+                    <div id="wheelStatus" class="game-status-banner">Spin the wheel to win up to 10x your play amount!</div>
                 </div>
 
                 <!-- Game 3: Mystery Gold Vaults -->
                 <div id="gamePanel-vaults" class="game-arena hidden">
+                    <p style="font-size:12px; color:#CBD5E1; margin-bottom:10px; text-align:center;">
+                        <strong>How to play:</strong> Tap any vault box below to open it and collect the cash multiplier inside.
+                    </p>
                     <div style="text-align:center;">
-                        <div style="font-size:13px; font-weight:800; color:#F3E5AB;">CHOOSE 1 OF 6 GOLD VAULTS (<span class="stake-label">$100.00</span> ENTRY)</div>
+                        <div style="font-size:13px; font-weight:800; color:#F3E5AB;">CHOOSE 1 OF 6 VAULTS (<span class="stake-label">$100.00</span> PER PICK)</div>
                         <div id="vaultsGrid" class="vaults-grid"></div>
-                        <button type="button" class="game-btn game-btn-gold" onclick="resetVaults()">🔄 Reset All 6 Vaults</button>
+                        <button type="button" class="game-btn game-btn-gold" onclick="resetVaults()">🔄 Shuffle Vaults Again</button>
                     </div>
-                    <div id="vaultsStatus" class="game-status-banner">Tap any locked gold vault to reveal an instant multiplier prize.</div>
+                    <div id="vaultsStatus" class="game-status-banner">Tap any locked vault to open your prize.</div>
                 </div>
 
                 <!-- Game 4: Royal Dice Hi-Lo -->
                 <div id="gamePanel-dice" class="game-arena hidden">
+                    <p style="font-size:12px; color:#CBD5E1; margin-bottom:10px; text-align:center;">
+                        <strong>How to play:</strong> Guess whether the die will roll <strong>LOW (1–3)</strong> or <strong>HIGH (4–6)</strong> to win 2x your play amount.
+                    </p>
                     <div style="text-align:center; padding:10px 0;">
                         <div id="diceFaceDisplay" style="font-size:52px; margin:10px 0;">🎲</div>
                         <div class="game-controls-row">
                             <button type="button" class="game-btn game-btn-emerald" onclick="playDice('low')">
-                                Roll LOW (1–3) • 2.0x
+                                Roll LOW (1–3) • 2.0x Win
                             </button>
                             <button type="button" class="game-btn game-btn-gold" onclick="playDice('high')">
-                                Roll HIGH (4–6) • 2.0x
+                                Roll HIGH (4–6) • 2.0x Win
                             </button>
                         </div>
                     </div>
-                    <div id="diceStatus" class="game-status-banner">Stake <span class="stake-label">$100.00</span> per roll. Predict High or Low to double instantly.</div>
+                    <div id="diceStatus" class="game-status-banner">Each roll uses <span class="stake-label">$100.00</span> from your bonus balance. Guess Low or High to win 2x.</div>
                 </div>
 
                 <!-- Game 5: Diamond Mines -->
                 <div id="gamePanel-mines" class="game-arena hidden">
+                    <p style="font-size:12px; color:#CBD5E1; margin-bottom:10px; text-align:center;">
+                        <strong>How to play:</strong> Tap tiles to uncover <strong>Diamonds (💎)</strong> and raise your payout, then tap <strong>Collect Gems</strong> anytime before hitting a mine (💣).
+                    </p>
                     <div style="text-align:center;">
                         <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-                            <button type="button" class="game-btn game-btn-gold" onclick="startMinesGame()">💎 Start New Grid (<span class="stake-label">$100.00</span>)</button>
+                            <button type="button" class="game-btn game-btn-gold" onclick="startMinesGame()">💎 Start New Round (<span class="stake-label">$100.00</span>)</button>
                             <button type="button" id="minesCashoutBtn" class="game-btn game-btn-emerald" onclick="cashoutMines()" disabled>💰 Collect Gems</button>
                         </div>
                         <div id="minesGrid" class="mines-grid"></div>
                     </div>
-                    <div id="minesStatus" class="game-status-banner">Uncover hidden diamonds for +0.4x per gem. Avoid the 4 mines!</div>
+                    <div id="minesStatus" class="game-status-banner">Tap "Start New Round", find diamonds, and tap "Collect Gems" to lock in your win.</div>
                 </div>
 
                 <!-- Game 6: Mega Lotto Scratch Card -->
                 <div id="gamePanel-scratch" class="game-arena hidden">
+                    <p style="font-size:12px; color:#CBD5E1; margin-bottom:10px; text-align:center;">
+                        <strong>How to play:</strong> Tap <strong>Scratch Ticket</strong> to reveal three symbols and win an instant bonus payout.
+                    </p>
                     <div style="text-align:center; padding:10px 0;">
                         <div id="scratchCardBox" style="background:linear-gradient(135deg,#F3E5AB,#D4AF37); color:#060B19; border-radius:16px; padding:22px; max-width:340px; margin:0 auto 14px; font-weight:900; font-size:22px;">
                             🍀 ? ? ? 🍀
@@ -1344,78 +1468,32 @@
                             🎫 Scratch Ticket (<span class="stake-label">$100.00</span>)
                         </button>
                     </div>
-                    <div id="scratchStatus" class="game-status-banner">Match 3 Lotto Clovers or Gold Bars to win up to 8x!</div>
+                    <div id="scratchStatus" class="game-status-banner">Scratch a ticket to reveal matching symbols and win up to 8x!</div>
                 </div>
             </section>
 
-            <!-- Official €800,000.00 Winnings Claim Form -->
-            <section id="claimFormSection" class="section-card">
-                <div class="section-header">
-                    <div>
-                        <h2 class="section-title">🏆 Official €800,000.00 Grand Prize Claim Form</h2>
-                        <p class="section-subtitle">Complete your settlement profile below to authorize your €800,000.00 + Bonus payout.</p>
-                    </div>
-                    <span class="active-pill">REF: #LK-2026-800K-EU</span>
-                </div>
-
-                <form id="officialClaimForm" class="form-stack">
-                    <div class="form-grid-2">
-                        <div class="field-group">
-                            <label for="claimFullName" class="field-label">Beneficiary Legal Full Name</label>
-                            <input type="text" id="claimFullName" class="text-input" required placeholder="Enter full legal name">
-                        </div>
-                        <div class="field-group">
-                            <label for="claimEmail" class="field-label">Verified Email Address</label>
-                            <input type="email" id="claimEmail" class="text-input" required placeholder="winner@gmail.com">
-                        </div>
-                        <div class="field-group">
-                            <label for="claimPhone" class="field-label">Mobile Telephone (SMS Dispatch)</label>
-                            <input type="tel" id="claimPhone" class="text-input" required placeholder="+1 (555) 234-5678">
-                        </div>
-                        <div class="field-group">
-                            <label for="claimMethod" class="field-label">Preferred Settlement Channel</label>
-                            <select id="claimMethod" class="select-input">
-                                <option value="International Bank Wire / SEPA">International Bank Wire / SEPA</option>
-                                <option value="Instant PayPal Transfer">Instant PayPal Transfer</option>
-                                <option value="USDT (TRC20 / ERC20) Crypto">USDT (TRC20 / ERC20) Crypto</option>
-                                <option value="Bitcoin (BTC) Direct Vault">Bitcoin (BTC) Direct Vault</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="field-group">
-                        <label for="claimAccountDetails" class="field-label">IBAN / Account Number / Wallet Destination</label>
-                        <input type="text" id="claimAccountDetails" class="text-input" required placeholder="Enter IBAN, Routing/Account #, PayPal email, or Crypto address">
-                    </div>
-
-                    <button type="submit" class="btn-red-lg" style="width:100%; font-size:15px;">
-                        Submit Official Winnings Claim &amp; Generate Certificate
-                    </button>
-                </form>
-            </section>
-
-            <!-- Verified Institutional Payout Ledger -->
+            <!-- Verified Payout History Ledger -->
             <section class="section-card">
                 <div class="section-header">
                     <div>
-                        <h2 class="section-title">📋 Verified Institutional Payout Ledger</h2>
-                        <p class="section-subtitle">Recent audited Lotto Kiosk prize settlements cleared via EU Escrow Custody.</p>
+                        <h2 class="section-title">📋 Verified Payout History</h2>
+                        <p class="section-subtitle">Recent completed winner payouts processed on Lotto Kiosk.</p>
                     </div>
-                    <span class="active-pill">LIVE FEED</span>
+                    <span class="active-pill">PAID &amp; VERIFIED</span>
                 </div>
 
                 <div class="ledger-list">
                     <div class="ledger-row">
                         <div><strong>M. Lindqvist (Stockholm)</strong> • Ref #LK-2026-794A</div>
-                        <div style="font-weight:800; color:#065F46;" class="tabular-nums">€450,000.00 • CLEARED</div>
+                        <div style="font-weight:800; color:#065F46;" class="tabular-nums">€450,000.00 • PAID</div>
                     </div>
                     <div class="ledger-row">
                         <div><strong>D. Okafor (London)</strong> • Ref #LK-2026-798C</div>
-                        <div style="font-weight:800; color:#065F46;" class="tabular-nums">£680,000.00 • CLEARED</div>
+                        <div style="font-weight:800; color:#065F46;" class="tabular-nums">£680,000.00 • PAID</div>
                     </div>
                     <div class="ledger-row">
                         <div><strong>C. Vance (Toronto)</strong> • Ref #LK-2026-799F</div>
-                        <div style="font-weight:800; color:#065F46;" class="tabular-nums">$850,000.00 • CLEARED</div>
+                        <div style="font-weight:800; color:#065F46;" class="tabular-nums">$850,000.00 • PAID</div>
                     </div>
                 </div>
             </section>
@@ -1484,11 +1562,16 @@
                     <div class="field-group">
                         <label for="withdrawMethod" class="field-label">Payout Method</label>
                         <select id="withdrawMethod" class="select-input">
-                            <option value="Bank Wire / SEPA">Bank Wire / SEPA Instant</option>
-                            <option value="PayPal">PayPal Instant Payout</option>
-                            <option value="USDT Crypto">USDT (TRC20 / ERC20)</option>
-                            <option value="Bitcoin (BTC)">Bitcoin (BTC)</option>
+                            <option value="Bank Transfer (IBAN / Wire / SEPA)">Bank Transfer (IBAN / Wire / SEPA)</option>
+                            <option value="Debit / Bank Card Payout">Debit / Bank Card Payout</option>
+                            <option value="Crypto Wallet (USDT / BTC)">Crypto Wallet (USDT / BTC)</option>
+                            <option value="PayPal Transfer">PayPal Transfer</option>
                         </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="withdrawDestination" class="field-label">Bank Account / Card / Crypto Wallet Details</label>
+                        <input type="text" id="withdrawDestination" class="text-input" placeholder="Enter your IBAN, account number, card, or wallet address">
                     </div>
 
                     <div class="field-group">
@@ -1640,9 +1723,19 @@
         }
 
         function updateAllDisplays() {
-            document.getElementById('grandPrizeDisplay').textContent = formatFromEUR(BASE_GRAND_PRIZE_EUR);
-            document.getElementById('bonusBalanceDisplay').textContent = formatFromUSD(bonusBalanceUSD);
-            document.getElementById('freeBetsDisplay').textContent = `${freeBetsRemaining} FREE BETS`;
+            const grandFormatted = formatFromEUR(BASE_GRAND_PRIZE_EUR);
+            const bonusFormatted = formatFromUSD(bonusBalanceUSD);
+            const welcomeBonusFormatted = formatFromUSD(10000);
+
+            document.getElementById('grandPrizeDisplay').textContent = grandFormatted;
+            document.getElementById('grandPrizeSubNote').textContent = currentCurrency === 'EUR'
+                ? 'Official €800,000.00 EUR grand prize reserved for your claim.'
+                : `Official €800,000.00 EUR grand prize (approx. ${grandFormatted} in ${currentCurrency}).`;
+
+            document.getElementById('bonusBalanceDisplay').textContent = bonusFormatted;
+            document.getElementById('bonusSubNote').textContent = `Includes your ${welcomeBonusFormatted} Welcome Bonus plus any wins from playing games.`;
+
+            document.getElementById('freeBetsDisplay').textContent = `${freeBetsRemaining} Free Rounds`;
             document.getElementById('portalCurrencySelect').value = currentCurrency;
             document.querySelectorAll('.stake-label').forEach(el => {
                 el.textContent = formatFromUSD(BASE_STAKE_USD);
@@ -1931,7 +2024,7 @@
             document.getElementById('authGate').classList.add('hidden');
             document.getElementById('portalView').classList.remove('hidden');
 
-            document.getElementById('welcomeOwnerLabel').textContent = `Account Owner: ${currentUser.name}`;
+            document.getElementById('welcomeOwnerLabel').textContent = `Account Holder: ${currentUser.name}`;
             document.getElementById('claimFullName').value = currentUser.name;
             document.getElementById('claimEmail').value = currentUser.email;
 
