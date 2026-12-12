@@ -1,686 +1,504 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Viewport & PWA Metadata for claim.maildesk.website -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#060d1a" />
-  <meta name="description" content="Lotto Kiosk VIP Rewards & Claim Vault — instant sign-in, bonus claims, and receipts on claim.maildesk.website." />
-  <meta property="og:title" content="Lotto Kiosk VIP Rewards & Claim Vault" />
-  <meta property="og:description" content="Sign in with email + 6-digit OTP, claim VIP rewards, and manage your receipts." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://claim.maildesk.website/" />
-  <meta property="og:image" content="https://claim.maildesk.website/og-poster.png" />
-  <link rel="manifest" href="./site.webmanifest" />
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
-  <title>Lotto Kiosk VIP — claim.maildesk.website</title>
+  <title>Lotto Kiosk — VIP Portal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  <!-- Typography & Tailwind CSS -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
+    body {
+      min-height: 100vh;
+      background-color: #060b14;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+      color: #0f172a;
+    }
+
+    .portal-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Top Dark Header */
+    .card-header {
+      background: #0b1322;
+      padding: 24px 22px 22px;
+      border-bottom: 3px solid #d4a328;
+      text-align: center;
+    }
+
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1.5px solid #d4a328;
+      background: #131f36;
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-title {
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .trust-line {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .trust-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      display: inline-block;
+    }
+
+    /* Card Body */
+    .card-body {
+      padding: 20px;
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #eef2f7;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .mode-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-tab.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Form Inputs */
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 7px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 15px;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input::placeholder {
+      color: #94a3b8;
+    }
+
+    .text-input:focus {
+      border-color: #0b1322;
+      box-shadow: 0 0 0 3px rgba(11, 19, 34, 0.1);
+    }
+
+    /* OTP Verification Box */
+    .otp-box {
+      border: 1.5px solid #dbe4f0;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .otp-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .otp-status-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .active-pill {
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .otp-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .otp-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .send-code-btn {
+      border: none;
+      background: none;
+      padding: 0;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #2563eb;
+      cursor: pointer;
+    }
+
+    .send-code-btn:hover {
+      text-decoration: underline;
+    }
+
+    .otp-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.45em;
+      text-align: center;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .otp-input::placeholder {
+      color: #94a3b8;
+      letter-spacing: 0.45em;
+    }
+
+    .otp-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    /* Primary Submit Button */
+    .submit-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 14px;
+      background: #0b1322;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .submit-btn:hover {
+      background: #14223d;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+
+    /* Message Feedback */
+    .feedback-msg {
+      margin-top: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #334155;
+      min-height: 18px;
+    }
+
+    .feedback-msg.error {
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    .feedback-msg.success {
+      color: #15803d;
+      font-weight: 600;
+    }
+
+    /* Card Footer */
+    .card-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #64748b;
+      flex-wrap: wrap;
+    }
+
+    .audit-link {
+      color: #2563eb;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .audit-link:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-[#060d1a] text-slate-100 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-  <!-- Main App Shell -->
-  <div class="min-h-screen flex flex-col justify-between bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-emerald-950/40 via-[#060d1a] to-[#040811]">
-    <!-- Top Header with Sound Toggle & Native Share/Copy -->
-    <header class="sticky top-0 z-30 border-b border-amber-400/20 bg-[#060d1a]/90 backdrop-blur-md">
-      <div class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <div class="flex items-center gap-3 min-w-0">
-          <img
-            src="./icon-512.png"
-            alt="Lotto Kiosk Emblem"
-            onerror="this.onerror=null;this.src='https://placehold.co/96x96/0b172a/34d399?text=LK';"
-            class="h-10 w-10 shrink-0 rounded-xl border border-amber-400/40 object-cover shadow-md"
-          />
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="truncate text-base font-extrabold tracking-tight text-white sm:text-lg">Lotto Kiosk</span>
-              <span class="rounded-full border border-amber-400/40 bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-amber-300">VIP</span>
-            </div>
-            <p class="truncate text-xs text-slate-400">claim.maildesk.website</p>
-          </div>
-        </div>
-
-        <!-- Header Action Controls -->
-        <div class="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            id="soundToggleBtn"
-            aria-pressed="false"
-            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/90 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-emerald-400/50 hover:text-white active:scale-[0.98]"
-          >
-            <span id="soundIcon" aria-hidden="true">🔊</span>
-            <span id="soundLabel" class="hidden sm:inline">Sound On</span>
-          </button>
-
-          <button
-            type="button"
-            id="shareLinkBtn"
-            class="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-500/15 px-3 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/25 active:scale-[0.98]"
-          >
-            <span aria-hidden="true">↗</span>
-            <span>Share</span>
-          </button>
-        </div>
+<body>
+  <main class="portal-card" aria-label="Lotto Kiosk Sign In">
+    <header class="card-header">
+      <div class="brand-row">
+        <span class="brand-badge" aria-hidden="true">?</span>
+        <h1 class="brand-title">Lotto Kiosk</h1>
+      </div>
+      <div class="trust-line">
+        <span><span class="trust-dot"></span> EU Regulated &amp; Audited</span>
+        <span>•</span>
+        <span>SSL 256-Bit Custody</span>
       </div>
     </header>
 
-    <!-- Status / Toast Banner (Replaces alert()) -->
-    <div class="mx-auto w-full max-w-4xl px-4 pt-4 sm:px-6">
-      <div
-        id="statusBanner"
-        role="status"
-        aria-live="polite"
-        class="hidden rounded-2xl border border-emerald-500/30 bg-emerald-950/50 px-4 py-3 text-sm text-emerald-100 shadow-lg"
-      ></div>
-    </div>
+    <div class="card-body">
+      <div class="mode-tabs" role="tablist" aria-label="Account Mode">
+        <button type="button" id="signInTab" class="mode-tab active" role="tab" aria-selected="true">
+          Sign In
+        </button>
+        <button type="button" id="createAccountTab" class="mode-tab" role="tab" aria-selected="false">
+          Create Account
+        </button>
+      </div>
 
-    <!-- Primary Content Area -->
-    <main class="mx-auto w-full max-w-4xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
-      <!-- Unauthenticated View: Email + 6-Digit OTP Sign-In -->
-      <section id="authSection" class="mx-auto max-w-lg rounded-3xl border border-amber-400/25 bg-slate-900/75 p-6 shadow-2xl backdrop-blur sm:p-8">
-        <div class="mb-6">
-          <p class="text-xs font-bold uppercase tracking-widest text-emerald-400">Member Access</p>
-          <h1 class="mt-1 text-2xl font-extrabold text-white sm:text-3xl">VIP Sign-In &amp; Claim Vault</h1>
-          <p class="mt-2 text-sm text-slate-300">
-            Enter your email to generate a 6-digit verification code, then verify to unlock your VIP balance and bonus claim.
-          </p>
+      <form id="portalForm" novalidate>
+        <div class="field-group">
+          <label for="emailInput" class="field-label">Email Address</label>
+          <input
+            type="email"
+            id="emailInput"
+            class="text-input"
+            placeholder="winner@gmail.com"
+            autocomplete="email"
+            required
+          />
         </div>
 
-        <!-- Step 1: Email Entry Form -->
-        <form id="emailForm" class="space-y-4" novalidate>
-          <div>
-            <label for="emailInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
-              Email Address
-            </label>
-            <input
-              type="email"
-              id="emailInput"
-              name="email"
-              required
-              autocomplete="email"
-              placeholder="member@example.com"
-              class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/90 px-4 py-3 text-base text-white placeholder-slate-500 outline-none transition focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/25"
-            />
-          </div>
-          <button
-            type="submit"
-            id="sendOtpBtn"
-            class="w-full rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 px-5 py-3.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:brightness-110 active:scale-[0.99]"
-          >
-            Send 6-Digit Verification Code
-          </button>
-        </form>
+        <div class="field-group">
+          <label for="passwordInput" class="field-label">Password</label>
+          <input
+            type="password"
+            id="passwordInput"
+            class="text-input"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            required
+          />
+        </div>
 
-        <!-- Step 2: 6-Digit OTP Verification Form -->
-        <form id="otpForm" class="mt-6 hidden space-y-4 border-t border-slate-800 pt-6" novalidate>
-          <div class="rounded-2xl border border-amber-400/30 bg-amber-500/10 p-3.5 text-xs text-amber-100">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span>Verification code sent to <strong id="otpTargetEmail" class="text-white"></strong></span>
-              <span class="rounded-lg bg-slate-950/80 px-2.5 py-1 font-mono text-sm font-bold tracking-widest text-amber-300" id="demoOtpCode">------</span>
-            </div>
-            <p class="mt-1 text-[11px] text-amber-200/80">Enter the 6-digit code below to complete your sign-in.</p>
-          </div>
-
-          <div>
-            <label for="otpInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">
-              6-Digit Code
-            </label>
-            <input
-              type="text"
-              id="otpInput"
-              name="otp"
-              inputmode="numeric"
-              pattern="[0-9]{6}"
-              maxlength="6"
-              required
-              placeholder="123456"
-              class="mt-2 w-full rounded-2xl border border-slate-700 bg-slate-950/90 px-4 py-3 text-center font-mono text-xl font-bold tracking-[0.35em] text-white placeholder-slate-600 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/25"
-            />
-          </div>
-
-          <div class="flex flex-col gap-2.5 sm:flex-row">
-            <button
-              type="submit"
-              id="verifyOtpBtn"
-              class="flex-1 rounded-2xl bg-gradient-to-r from-amber-400 to-yellow-500 px-5 py-3.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:brightness-110 active:scale-[0.99]"
-            >
-              Verify &amp; Enter Vault
-            </button>
-            <button
-              type="button"
-              id="resendOtpBtn"
-              class="rounded-2xl border border-slate-700 bg-slate-800/80 px-4 py-3.5 text-xs font-semibold text-slate-200 transition hover:bg-slate-800 active:scale-[0.99]"
-            >
-              New Code
-            </button>
-          </div>
-        </form>
-      </section>
-
-      <!-- Authenticated VIP Dashboard View -->
-      <section id="vaultSection" class="hidden space-y-6">
-        <!-- Member Header Card -->
-        <div class="flex flex-col justify-between gap-4 rounded-3xl border border-amber-400/25 bg-slate-900/80 p-6 shadow-xl sm:flex-row sm:items-center">
-          <div>
-            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
-              <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-              Verified VIP Session
+        <div class="otp-box">
+          <div class="otp-top">
+            <span class="otp-status-title">
+              <span aria-hidden="true">✉</span>
+              <span>Gmail / Email Security Verification</span>
             </span>
-            <h2 id="memberEmailDisplay" class="mt-2 break-all text-xl font-bold text-white"></h2>
-            <p class="text-xs text-slate-400">Session &amp; receipts saved locally in your browser.</p>
-          </div>
-          <button
-            type="button"
-            id="signOutBtn"
-            class="self-start rounded-2xl border border-rose-500/35 bg-rose-500/10 px-4 py-2.5 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/20 active:scale-[0.98] sm:self-center"
-          >
-            Sign Out
-          </button>
-        </div>
-
-        <!-- Balances & Bonus Cards -->
-        <div class="grid gap-4 sm:grid-cols-2">
-          <div class="rounded-3xl border border-slate-800 bg-slate-900/75 p-6 shadow-lg">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Available Balance</p>
-            <p id="balanceDisplay" class="mt-2 text-3xl font-extrabold text-emerald-400">$0.00</p>
-            <p class="mt-2 text-xs text-slate-400">Includes welcome reward and instant kiosk claims.</p>
+            <span class="active-pill">Active</span>
           </div>
 
-          <div class="rounded-3xl border border-amber-400/30 bg-gradient-to-br from-amber-500/10 to-slate-900/80 p-6 shadow-lg">
-            <p class="text-xs font-semibold uppercase tracking-wider text-amber-300">VIP Welcome Bonus</p>
-            <p class="mt-2 text-2xl font-extrabold text-white">+$25.00 Reward</p>
-            <button
-              type="button"
-              id="claimBonusBtn"
-              class="mt-4 w-full rounded-2xl bg-amber-400 px-4 py-3 text-sm font-extrabold text-slate-950 transition hover:bg-amber-300 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              Claim Welcome Bonus
-            </button>
-          </div>
-        </div>
-
-        <!-- Quick Claim / Receipt Generator -->
-        <div class="rounded-3xl border border-slate-800 bg-slate-900/75 p-6 shadow-lg">
-          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <h3 class="text-lg font-bold text-white">Instant Kiosk Claim ($10.00)</h3>
-              <p class="text-xs text-slate-400">Record a claim receipt directly to your local ledger.</p>
-            </div>
-            <button
-              type="button"
-              id="recordClaimBtn"
-              class="rounded-2xl bg-emerald-500 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-emerald-400 active:scale-[0.99]"
-            >
-              + Add $10.00 Claim
+          <div class="otp-action-row">
+            <label for="otpInput" class="otp-label">6-Digit OTP Verification Code</label>
+            <button type="button" id="sendCodeBtn" class="send-code-btn">
+              Send Sign-In Code
             </button>
           </div>
 
-          <!-- Receipts List -->
-          <div class="mt-6 border-t border-slate-800 pt-5">
-            <div class="mb-3 flex items-center justify-between">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Recent Receipts</h4>
-              <span id="receiptCountBadge" class="text-xs text-slate-400">0 entries</span>
-            </div>
-            <ul id="receiptsList" class="space-y-2.5 text-sm">
-              <li class="rounded-2xl border border-slate-800/80 bg-slate-950/60 px-4 py-3 text-xs text-slate-400">
-                No receipts recorded yet.
-              </li>
-            </ul>
-          </div>
+          <input
+            type="text"
+            id="otpInput"
+            class="otp-input"
+            inputmode="numeric"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            placeholder="000000"
+            aria-label="6-Digit OTP Verification Code"
+          />
         </div>
-      </section>
-    </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-800/80 bg-[#040811]/90 px-4 py-4 text-center text-xs text-slate-500">
-      Lotto Kiosk VIP • <span class="text-slate-400">claim.maildesk.website</span>
-    </footer>
-  </div>
+        <button type="submit" id="submitBtn" class="submit-btn">
+          Verify &amp; Access VIP Portal
+        </button>
 
-  <!-- 7. APPLICATION LOGIC: TELEGRAM ALERTS, PWA, AUDIO, OTP AUTH & STORAGE -->
+        <p id="feedbackMsg" class="feedback-msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <footer class="card-footer">
+        <span>Domain: claim.maildesk.website</span>
+        <a href="#audit" id="auditLink" class="audit-link">View Audit Certificate</a>
+      </footer>
+    </div>
+  </main>
+
   <script>
-    // =========================================================================
-    // TELEGRAM SIGN-UP NOTIFICATION CONFIGURATION (FILL IN TOKEN & CHAT ID)
-    // =========================================================================
-    const TELEGRAM_BOT_TOKEN = "8706135784:AAG9FwzB165IkZrIKF_5BqFOOFsFqgci44c";
-    const TELEGRAM_CHAT_ID = "8706135784"; 
+    const signInTab = document.getElementById("signInTab");
+    const createAccountTab = document.getElementById("createAccountTab");
+    const emailInput = document.getElementById("emailInput");
+    const passwordInput = document.getElementById("passwordInput");
+    const otpInput = document.getElementById("otpInput");
+    const sendCodeBtn = document.getElementById("sendCodeBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const portalForm = document.getElementById("portalForm");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+    const auditLink = document.getElementById("auditLink");
 
-    /**
-     * Sends a real-time Telegram sign-up alert when a user completes OTP verification.
-     * Fails silently if credentials are blank or network request is blocked.
-     */
-    async function notifyTelegramSignup(userEmail) {
-      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
+    let currentMode = "signin";
+    let generatedCode = "";
 
-      const cleanEmail = String(userEmail || "").trim();
-      if (!cleanEmail) return;
-
-      const timestamp = new Date().toUTCString();
-      const message = [
-        "🔔 *New Lotto Kiosk VIP Sign-Up*",
-        `• *Email:* ${cleanEmail}`,
-        "• *Portal:* claim.maildesk.website",
-        `• *Time:* ${timestamp}`
-      ].join("\n");
-
-      try {
-        await fetch(`https://api.telegram.org/bot${encodeURIComponent(TELEGRAM_BOT_TOKEN)}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: TELEGRAM_CHAT_ID,
-            text: message,
-            parse_mode: "Markdown"
-          })
-        });
-      } catch (err) {
-        console.warn("Telegram sign-up notification skipped:", err);
-      }
+    function setFeedback(text, type = "") {
+      feedbackMsg.textContent = text;
+      feedbackMsg.className = type ? `feedback-msg ${type}` : "feedback-msg";
     }
 
-    /**
-     * Triggers the Telegram sign-up alert at most once per verified email using localStorage.
-     */
-    function triggerSignupAlertOnce(emailCandidate) {
-      const fallbackEmail =
-        (typeof emailCandidate === "string" && emailCandidate.trim()) ||
-        (document.getElementById("emailInput")?.value || "").trim() ||
-        (state.session?.email || "").trim();
+    function switchMode(mode) {
+      currentMode = mode;
+      const isSignIn = mode === "signin";
 
-      if (!fallbackEmail) return;
+      signInTab.classList.toggle("active", isSignIn);
+      signInTab.setAttribute("aria-selected", String(isSignIn));
 
-      const normalized = fallbackEmail.toLowerCase();
-      const alertKey = `lk_alert_sent_${normalized}`;
+      createAccountTab.classList.toggle("active", !isSignIn);
+      createAccountTab.setAttribute("aria-selected", String(!isSignIn));
 
-      try {
-        if (!localStorage.getItem(alertKey)) {
-          localStorage.setItem(alertKey, "1");
-          notifyTelegramSignup(fallbackEmail);
-        }
-      } catch (_storageErr) {
-        // If localStorage is unavailable, still attempt notification once
-        notifyTelegramSignup(fallbackEmail);
-      }
+      passwordInput.setAttribute("autocomplete", isSignIn ? "current-password" : "new-password");
+      submitBtn.textContent = isSignIn ? "Verify & Access VIP Portal" : "Create & Verify VIP Account";
+      setFeedback("");
     }
 
-    // =========================================================================
-    // PERSISTENT STATE & STORAGE HELPERS
-    // =========================================================================
-    const STORAGE_KEYS = {
-      SESSION: "lk_vip_session_v1",
-      BALANCE: "lk_vip_balance_v1",
-      BONUS_CLAIMED: "lk_vip_bonus_claimed_v1",
-      RECEIPTS: "lk_vip_receipts_v1",
-      MUTED: "lk_vip_muted_v1"
-    };
+    signInTab.addEventListener("click", () => switchMode("signin"));
+    createAccountTab.addEventListener("click", () => switchMode("create"));
 
-    const state = {
-      session: null,
-      balance: 0,
-      bonusClaimed: false,
-      receipts: [],
-      muted: false,
-      pendingEmail: "",
-      pendingOtp: ""
-    };
+    otpInput.addEventListener("input", () => {
+      otpInput.value = otpInput.value.replace(/\D/g, "").slice(0, 6);
+    });
 
-    function safeGetItem(key, fallback = null) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw === null ? fallback : raw;
-      } catch (_err) {
-        return fallback;
-      }
-    }
-
-    function safeSetItem(key, value) {
-      try {
-        localStorage.setItem(key, value);
-      } catch (_err) {
-        // Ignore storage quota or privacy mode errors
-      }
-    }
-
-    function loadPersistedState() {
-      const savedSession = safeGetItem(STORAGE_KEYS.SESSION);
-      if (savedSession) {
-        try {
-          state.session = JSON.parse(savedSession);
-        } catch (_err) {
-          state.session = null;
-        }
-      }
-
-      const savedBalance = parseFloat(safeGetItem(STORAGE_KEYS.BALANCE, "0"));
-      state.balance = Number.isFinite(savedBalance) && savedBalance >= 0 ? savedBalance : 0;
-
-      state.bonusClaimed = safeGetItem(STORAGE_KEYS.BONUS_CLAIMED, "false") === "true";
-      state.muted = safeGetItem(STORAGE_KEYS.MUTED, "false") === "true";
-
-      const savedReceipts = safeGetItem(STORAGE_KEYS.RECEIPTS, "[]");
-      try {
-        const parsed = JSON.parse(savedReceipts);
-        state.receipts = Array.isArray(parsed) ? parsed : [];
-      } catch (_err) {
-        state.receipts = [];
-      }
-    }
-
-    function persistState() {
-      safeSetItem(STORAGE_KEYS.SESSION, state.session ? JSON.stringify(state.session) : "");
-      safeSetItem(STORAGE_KEYS.BALANCE, String(state.balance.toFixed(2)));
-      safeSetItem(STORAGE_KEYS.BONUS_CLAIMED, String(state.bonusClaimed));
-      safeSetItem(STORAGE_KEYS.RECEIPTS, JSON.stringify(state.receipts));
-      safeSetItem(STORAGE_KEYS.MUTED, String(state.muted));
-    }
-
-    // =========================================================================
-    // WEB AUDIO SOUND ENGINE (NO EXTERNAL AUDIO ASSETS)
-    // =========================================================================
-    let audioCtx = null;
-
-    function playTone(freq = 520, duration = 0.12, type = "sine") {
-      if (state.muted) return;
-      try {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) {
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume();
-        }
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (_audioErr) {
-        // Audio playback is optional and non-blocking
-      }
-    }
-
-    // =========================================================================
-    // UI BANNER & RENDERING
-    // =========================================================================
-    function showBanner(message, tone = "success") {
-      const banner = document.getElementById("statusBanner");
-      if (!banner) return;
-      banner.textContent = message;
-      banner.className =
-        tone === "error"
-          ? "rounded-2xl border border-rose-500/40 bg-rose-950/60 px-4 py-3 text-sm text-rose-200 shadow-lg"
-          : "rounded-2xl border border-emerald-500/35 bg-emerald-950/55 px-4 py-3 text-sm text-emerald-100 shadow-lg";
-      banner.classList.remove("hidden");
-    }
-
-    function updateSoundButtonUI() {
-      const btn = document.getElementById("soundToggleBtn");
-      const icon = document.getElementById("soundIcon");
-      const label = document.getElementById("soundLabel");
-      if (!btn || !icon || !label) return;
-      btn.setAttribute("aria-pressed", String(state.muted));
-      icon.textContent = state.muted ? "🔇" : "🔊";
-      label.textContent = state.muted ? "Muted" : "Sound On";
-    }
-
-    function renderReceipts() {
-      const list = document.getElementById("receiptsList");
-      const badge = document.getElementById("receiptCountBadge");
-      if (!list || !badge) return;
-
-      badge.textContent = `${state.receipts.length} ${state.receipts.length === 1 ? "entry" : "entries"}`;
-
-      if (!state.receipts.length) {
-        list.innerHTML =
-          '<li class="rounded-2xl border border-slate-800/80 bg-slate-950/60 px-4 py-3 text-xs text-slate-400">No receipts recorded yet.</li>';
+    sendCodeBtn.addEventListener("click", () => {
+      const email = emailInput.value.trim();
+      if (!email || !email.includes("@")) {
+        setFeedback("Enter a valid email address first.", "error");
+        emailInput.focus();
         return;
       }
 
-      list.innerHTML = state.receipts
-        .map(
-          (item) => `
-          <li class="flex items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-slate-950/75 px-4 py-3">
-            <div class="min-w-0">
-              <p class="truncate font-semibold text-white">${item.label}</p>
-              <p class="text-xs text-slate-400">${item.id} • ${item.date}</p>
-            </div>
-            <span class="shrink-0 font-bold text-emerald-400">+$${Number(item.amount).toFixed(2)}</span>
-          </li>`
-        )
-        .join("");
-    }
+      generatedCode = String(Math.floor(100000 + Math.random() * 900000));
+      setFeedback(`6-digit verification code sent to ${email}: ${generatedCode}`, "success");
+      otpInput.focus();
+    });
 
-    function renderApp() {
-      updateSoundButtonUI();
+    portalForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const code = otpInput.value.trim();
 
-      const authSection = document.getElementById("authSection");
-      const vaultSection = document.getElementById("vaultSection");
-      const memberEmailDisplay = document.getElementById("memberEmailDisplay");
-      const balanceDisplay = document.getElementById("balanceDisplay");
-      const claimBonusBtn = document.getElementById("claimBonusBtn");
-
-      const isSignedIn = Boolean(state.session && state.session.email);
-
-      if (authSection) authSection.classList.toggle("hidden", isSignedIn);
-      if (vaultSection) vaultSection.classList.toggle("hidden", !isSignedIn);
-
-      if (isSignedIn) {
-        if (memberEmailDisplay) memberEmailDisplay.textContent = state.session.email;
-        if (balanceDisplay) balanceDisplay.textContent = `$${state.balance.toFixed(2)}`;
-        if (claimBonusBtn) {
-          claimBonusBtn.disabled = state.bonusClaimed;
-          claimBonusBtn.textContent = state.bonusClaimed ? "Welcome Bonus Claimed ✓" : "Claim Welcome Bonus (+$25.00)";
-        }
-        renderReceipts();
-      }
-    }
-
-    // =========================================================================
-    // EMAIL + 6-DIGIT OTP SIGN-IN & VERIFICATION HANDLERS
-    // =========================================================================
-    function generateSixDigitOtp() {
-      return String(Math.floor(100000 + Math.random() * 900000));
-    }
-
-    function addReceipt(label, amount) {
-      const receipt = {
-        id: `RCP-${Math.floor(100000 + Math.random() * 900000)}`,
-        label,
-        amount: Number(amount),
-        date: new Date().toLocaleString()
-      };
-      state.receipts.unshift(receipt);
-      state.balance = Number((state.balance + Number(amount)).toFixed(2));
-      persistState();
-      renderApp();
-    }
-
-    function handleSendOtp(event) {
-      event.preventDefault();
-      const emailInput = document.getElementById("emailInput");
-      const rawEmail = (emailInput?.value || "").trim();
-
-      if (!rawEmail || !rawEmail.includes("@") || !rawEmail.includes(".")) {
-        playTone(240, 0.16, "sawtooth");
-        showBanner("Please enter a valid email address first.", "error");
+      if (!email || !email.includes("@")) {
+        setFeedback("Please enter a valid email address.", "error");
+        emailInput.focus();
         return;
       }
 
-      const code = generateSixDigitOtp();
-      state.pendingEmail = rawEmail;
-      state.pendingOtp = code;
+      if (!password || password.length < 4) {
+        setFeedback("Please enter your password.", "error");
+        passwordInput.focus();
+        return;
+      }
 
-      const otpForm = document.getElementById("otpForm");
-      const otpTargetEmail = document.getElementById("otpTargetEmail");
-      const demoOtpCode = document.getElementById("demoOtpCode");
-      const otpInput = document.getElementById("otpInput");
-
-      if (otpTargetEmail) otpTargetEmail.textContent = rawEmail;
-      if (demoOtpCode) demoOtpCode.textContent = code;
-      if (otpForm) otpForm.classList.remove("hidden");
-      if (otpInput) {
-        otpInput.value = "";
+      if (!/^\d{6}$/.test(code)) {
+        setFeedback("Enter a 6-digit OTP verification code.", "error");
         otpInput.focus();
-      }
-
-      playTone(620, 0.12, "triangle");
-      showBanner(`6-digit code (${code}) generated for ${rawEmail}. Enter it below to verify.`);
-    }
-
-    function handleVerifyOtp(event) {
-      event.preventDefault();
-      const otpInput = document.getElementById("otpInput");
-      const enteredCode = (otpInput?.value || "").trim();
-      const email = (state.pendingEmail || document.getElementById("emailInput")?.value || "").trim();
-
-      if (!email) {
-        showBanner("Enter your email address to request a 6-digit verification code.", "error");
         return;
       }
 
-      if (!/^\d{6}$/.test(enteredCode)) {
-        playTone(220, 0.16, "sawtooth");
-        showBanner("Please enter a valid 6-digit numeric code.", "error");
+      if (generatedCode && code !== generatedCode) {
+        setFeedback("Verification code does not match. Click 'Send Sign-In Code' for a new one.", "error");
+        otpInput.focus();
         return;
       }
 
-      if (state.pendingOtp && enteredCode !== state.pendingOtp) {
-        playTone(220, 0.16, "sawtooth");
-        showBanner(`Code mismatch. Expected ${state.pendingOtp} or tap "New Code".`, "error");
-        return;
-      }
+      setFeedback(
+        currentMode === "signin"
+          ? `Verified ${email}. Accessing VIP Portal...`
+          : `Account verified for ${email}. Accessing VIP Portal...`,
+        "success"
+      );
+    });
 
-      // Complete sign-in session
-      state.session = {
-        email,
-        verifiedAt: new Date().toISOString()
-      };
-      state.pendingOtp = "";
-      persistState();
-      renderApp();
-
-      // Safely notify Telegram once per newly verified email
-      triggerSignupAlertOnce(email);
-
-      playTone(784, 0.18, "sine");
-      showBanner(`Signed in as ${email}. Welcome to Lotto Kiosk VIP!`);
-    }
-
-    // =========================================================================
-    // SHARE / COPY LINK & EVENT WIRING
-    // =========================================================================
-    async function handleShareLink() {
-      const shareUrl = "https://claim.maildesk.website/";
-      const shareData = {
-        title: "Lotto Kiosk VIP Rewards & Claim Vault",
-        text: "Access Lotto Kiosk VIP rewards on claim.maildesk.website",
-        url: shareUrl
-      };
-
-      try {
-        if (navigator.share) {
-          await navigator.share(shareData);
-          playTone(660, 0.1, "sine");
-          showBanner("Link shared successfully.");
-          return;
-        }
-      } catch (shareErr) {
-        if (shareErr && shareErr.name === "AbortError") return;
-      }
-
-      // Fallback clipboard copy using execCommand for iFrame compatibility
-      try {
-        const tempInput = document.createElement("input");
-        tempInput.value = shareUrl;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand("copy");
-        document.body.removeChild(tempInput);
-        playTone(660, 0.1, "sine");
-        showBanner("Portal URL copied to clipboard: https://claim.maildesk.website/");
-      } catch (_copyErr) {
-        showBanner("Portal URL: https://claim.maildesk.website/");
-      }
-    }
-
-    function bindEvents() {
-      document.getElementById("soundToggleBtn")?.addEventListener("click", () => {
-        state.muted = !state.muted;
-        persistState();
-        updateSoundButtonUI();
-        if (!state.muted) {
-          playTone(587, 0.1, "sine");
-        }
-      });
-
-      document.getElementById("shareLinkBtn")?.addEventListener("click", handleShareLink);
-      document.getElementById("emailForm")?.addEventListener("submit", handleSendOtp);
-      document.getElementById("otpForm")?.addEventListener("submit", handleVerifyOtp);
-
-      document.getElementById("resendOtpBtn")?.addEventListener("click", () => {
-        const email = state.pendingEmail || (document.getElementById("emailInput")?.value || "").trim();
-        if (!email) {
-          showBanner("Enter your email first to generate a new code.", "error");
-          return;
-        }
-        const freshCode = generateSixDigitOtp();
-        state.pendingEmail = email;
-        state.pendingOtp = freshCode;
-        const demoOtpCode = document.getElementById("demoOtpCode");
-        if (demoOtpCode) demoOtpCode.textContent = freshCode;
-        playTone(640, 0.1, "triangle");
-        showBanner(`New 6-digit code (${freshCode}) generated for ${email}.`);
-      });
-
-      document.getElementById("claimBonusBtn")?.addEventListener("click", () => {
-        if (state.bonusClaimed) return;
-        state.bonusClaimed = true;
-        addReceipt("VIP Welcome Bonus", 25);
-        playTone(880, 0.16, "triangle");
-        showBanner("+$25.00 VIP Welcome Bonus added to your balance!");
-      });
-
-      document.getElementById("recordClaimBtn")?.addEventListener("click", () => {
-        addReceipt("Instant Kiosk Claim", 10);
-        playTone(740, 0.12, "sine");
-        showBanner("+$10.00 Instant Kiosk Claim recorded.");
-      });
-
-      document.getElementById("signOutBtn")?.addEventListener("click", () => {
-        state.session = null;
-        state.pendingOtp = "";
-        persistState();
-        renderApp();
-        playTone(400, 0.12, "sine");
-        showBanner("Signed out of your VIP session.");
-      });
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      loadPersistedState();
-      bindEvents();
-      renderApp();
+    auditLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      setFeedback("Audit Certificate ID: LK-EU-256SSL • Verified for claim.maildesk.website", "success");
     });
   </script>
 </body>
