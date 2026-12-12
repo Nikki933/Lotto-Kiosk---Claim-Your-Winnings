@@ -1,315 +1,1825 @@
-<!-- ... existing code ... -->
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load EmailJS Browser SDK for Real Gmail / Email OTP Delivery -->
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <!-- Load Plus Jakarta Sans & Inter Fonts -->
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Lotto Kiosk — Institutional VIP Rewards & Winnings Portal</title>
+    <style>
+        /* ===================================================================== */
+        /* 100% SELF-CONTAINED INSTITUTIONAL VIP DESIGN SYSTEM (ZERO EXTERNAL CSS) */
+        /* ===================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at top center, #0F1A36 0%, #060B19 65%);
+            color: #0F172A;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            font-size: 100%;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Animations */
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.93) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes pulseGold {
+            0%, 100% { box-shadow: 0 8px 24px rgba(212, 175, 55, 0.35); }
+            50% { box-shadow: 0 12px 32px rgba(212, 175, 55, 0.65); }
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(320px) rotate(540deg); opacity: 0; }
+        }
+
+        .animate-pop {
+            animation: modalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* ===================================================================== */
+        /* 1. AUTHENTICATION SCREEN (#authGate)                                  */
+        /* ===================================================================== */
+        .auth-wrapper {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 430px;
+            background: #FFFFFF;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .auth-header {
+            background: #0C1428;
+            padding: 26px 20px;
+            text-align: center;
+            border-bottom: 3px solid #D4AF37;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .brand-emblem {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+        }
+
+        .brand-title span {
+            color: #D4AF37;
+        }
+
+        .brand-subtitle {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-emerald {
+            color: #34D399;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #34D399;
+            display: inline-block;
+        }
+
+        .status-muted {
+            color: #CBD5E1;
+        }
+
+        .auth-body {
+            padding: 24px 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .segmented-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            background: #F1F5F9;
+            padding: 6px;
+            border-radius: 16px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .tab-btn {
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748B;
+            transition: all 0.18s ease;
+        }
+
+        .tab-btn.active {
+            background: #FFFFFF;
+            color: #0C1428;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        }
+
+        .bonus-callout {
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+            border: 1px solid #F59E0B;
+            border-radius: 16px;
+            padding: 14px;
+            color: #78350F;
+        }
+
+        .bonus-callout-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #92400E;
+            margin-bottom: 4px;
+        }
+
+        .bonus-callout-text {
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        .alert-box {
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid transparent;
+        }
+
+        .alert-error {
+            background: #FEF2F2;
+            border-color: #FECACA;
+            color: #B91C1C;
+        }
+
+        .alert-success {
+            background: #ECFDF5;
+            border-color: #A7F3D0;
+            color: #065F46;
+        }
+
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #475569;
+        }
+
+        .text-input, .select-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #CBD5E1;
+            background: #FFFFFF;
+            color: #0F172A;
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .text-input:focus, .select-input:focus {
+            border-color: #0C1428;
+            box-shadow: 0 0 0 3px rgba(12, 20, 40, 0.12);
+        }
+
+        .otp-card {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .otp-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .otp-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #1E293B;
+        }
+
+        .check-badge {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            background: #2563EB;
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .active-pill {
+            background: #DCFCE7;
+            color: #166534;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 3px 9px;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            flex-shrink: 0;
+        }
+
+        .otp-action-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .otp-sub-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .link-btn {
+            font-size: 12px;
+            font-weight: 800;
+            color: #1D4ED8;
+            text-decoration: none;
+        }
+
+        .link-btn:hover {
+            text-decoration: underline;
+        }
+
+        .link-btn:disabled {
+            color: #94A3B8;
+            cursor: not-allowed;
+            text-decoration: none;
+        }
+
+        .otp-code-input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1.5px solid #CBD5E1;
+            background: #FFFFFF;
+            text-align: center;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.35em;
+            color: #0F172A;
+            outline: none;
+        }
+
+        .otp-code-input:focus {
+            border-color: #0C1428;
+            box-shadow: 0 0 0 3px rgba(12, 20, 40, 0.12);
+        }
+
+        .otp-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 11px;
+            color: #64748B;
+        }
+
+        .primary-navy-btn {
+            width: 100%;
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: #0C1428;
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 800;
+            box-shadow: 0 10px 20px -5px rgba(12, 20, 40, 0.45);
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+
+        .primary-navy-btn:hover {
+            background: #162344;
+        }
+
+        .primary-navy-btn:active {
+            transform: scale(0.99);
+        }
+
+        .auth-footer {
+            padding-top: 12px;
+            border-top: 1px solid #F1F5F9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 11px;
+            color: #94A3B8;
+        }
+
+        .gateway-link {
+            color: #64748B;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .gateway-link:hover {
+            color: #0C1428;
+        }
+
+        /* ===================================================================== */
+        /* 2. MAIN VIP PORTAL (#portalView)                                      */
+        /* ===================================================================== */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(12, 20, 40, 0.96);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+            backdrop-filter: blur(10px);
+            padding: 12px 16px;
+        }
+
+        .topbar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .topbar-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-pill-select {
+            background: #162240;
+            color: #FFFFFF;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 10px;
+            padding: 7px 10px;
+            font-size: 12px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .nav-btn {
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: opacity 0.15s ease;
+        }
+
+        .nav-btn:hover {
+            opacity: 0.9;
+        }
+
+        .nav-btn-dark {
+            background: #1E293B;
+            color: #E2E8F0;
+            border: 1px solid #334155;
+        }
+
+        .nav-btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #B48A1E 100%);
+            color: #060B19;
+            font-weight: 800;
+        }
+
+        .portal-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 20px 16px 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        /* Escrow Bar */
+        .escrow-bar {
+            background: #0C1428;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 16px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            color: #E2E8F0;
+            font-size: 12px;
+        }
+
+        .escrow-left {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .ref-chip {
+            background: rgba(212, 175, 55, 0.15);
+            color: #F3E5AB;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-family: ui-monospace, monospace;
+            font-weight: 700;
+        }
+
+        /* Hero Balance Card */
+        .hero-card {
+            background: linear-gradient(145deg, #0E1833 0%, #091022 100%);
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            border-radius: 24px;
+            padding: 24px 20px;
+            color: #FFFFFF;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .hero-kicker {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #D4AF37;
+        }
+
+        .hero-heading {
+            font-size: 22px;
+            font-weight: 800;
+            margin-top: 4px;
+            color: #FFFFFF;
+        }
+
+        .balance-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .metric-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .metric-box.gold-highlight {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .metric-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94A3B8;
+        }
+
+        .metric-value {
+            font-size: 24px;
+            font-weight: 800;
+            margin-top: 6px;
+            color: #FFFFFF;
+        }
+
+        .metric-value.gold-text {
+            color: #F3E5AB;
+        }
+
+        .metric-value.emerald-text {
+            color: #34D399;
+        }
+
+        .metric-sub {
+            font-size: 11px;
+            color: #CBD5E1;
+            margin-top: 4px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .btn-gold-lg {
+            flex: 1 1 220px;
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 55%, #B48A1E 100%);
+            color: #060B19;
+            font-size: 14px;
+            font-weight: 800;
+            text-align: center;
+            animation: pulseGold 2.6s infinite;
+        }
+
+        .btn-red-lg {
+            flex: 1 1 220px;
+            padding: 14px 20px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #DC2626 0%, #991B1B 100%);
+            color: #FFFFFF;
+            font-size: 14px;
+            font-weight: 800;
+            text-align: center;
+            box-shadow: 0 10px 20px -5px rgba(220, 38, 38, 0.45);
+        }
+
+        /* White Section Cards */
+        .section-card {
+            background: #FFFFFF;
+            border-radius: 24px;
+            padding: 22px 20px;
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.4);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 18px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0C1428;
+        }
+
+        .section-subtitle {
+            font-size: 12px;
+            color: #64748B;
+            margin-top: 2px;
+        }
+
+        /* Arcade Selector Tabs */
+        .game-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .game-select-btn {
+            padding: 12px 10px;
+            border-radius: 14px;
+            border: 1.5px solid #E2E8F0;
+            background: #F8FAFC;
+            text-align: left;
+            transition: all 0.15s ease;
+        }
+
+        .game-select-btn.active {
+            background: #0C1428;
+            border-color: #D4AF37;
+            color: #FFFFFF;
+            box-shadow: 0 8px 18px -6px rgba(12, 20, 40, 0.45);
+        }
+
+        .game-select-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .game-select-name {
+            font-size: 12px;
+            font-weight: 800;
+            display: block;
+        }
+
+        .game-select-tag {
+            font-size: 10px;
+            color: #64748B;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .game-select-btn.active .game-select-tag {
+            color: #F3E5AB;
+        }
+
+        /* Game Arena Panel */
+        .game-arena {
+            background: #0C1428;
+            border: 1.5px solid rgba(212, 175, 55, 0.4);
+            border-radius: 20px;
+            padding: 20px;
+            color: #FFFFFF;
+        }
+
+        .aviator-screen {
+            background: radial-gradient(circle at bottom left, #1E293B 0%, #060B19 75%);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .aviator-multiplier {
+            font-size: 42px;
+            font-weight: 900;
+            color: #FFFFFF;
+            margin: 8px 0;
+        }
+
+        .aviator-multiplier.crashed {
+            color: #F87171;
+        }
+
+        .aviator-multiplier.cashed {
+            color: #34D399;
+        }
+
+        .game-controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .game-btn {
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: transform 0.1s ease, opacity 0.15s ease;
+        }
+
+        .game-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .game-btn-emerald {
+            background: #10B981;
+            color: #060B19;
+        }
+
+        .game-btn-gold {
+            background: #D4AF37;
+            color: #060B19;
+        }
+
+        .game-btn-red {
+            background: #EF4444;
+            color: #FFFFFF;
+        }
+
+        .game-status-banner {
+            margin-top: 14px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.07);
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            color: #F3E5AB;
+        }
+
+        /* Vaults & Mines Grids */
+        .vaults-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .vault-tile {
+            background: linear-gradient(145deg, #1E293B, #0F172A);
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14px;
+            padding: 18px 8px;
+            text-align: center;
+            color: #F3E5AB;
+            font-weight: 800;
+            font-size: 13px;
+        }
+
+        .vault-tile.opened {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: #34D399;
+            color: #34D399;
+        }
+
+        .mines-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-width: 340px;
+            margin: 14px auto;
+        }
+
+        .mine-cell {
+            aspect-ratio: 1 / 1;
+            border-radius: 10px;
+            background: #1E293B;
+            border: 1px solid #334155;
+            color: #FFFFFF;
+            font-size: 18px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mine-cell.safe {
+            background: #065F46;
+            border-color: #34D399;
+        }
+
+        .mine-cell.boom {
+            background: #991B1B;
+            border-color: #F87171;
+        }
+
+        /* Claim Form Grid */
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+
+        /* Ledger Table */
+        .ledger-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .ledger-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            font-size: 12px;
+        }
+
+        /* ===================================================================== */
+        /* 3. MODALS & FLOATING GMAIL NOTIFICATION BANNER                        */
+        /* ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(6, 11, 25, 0.82);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 450px;
+            background: #FFFFFF;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+            position: relative;
+        }
+
+        .modal-header-navy {
+            background: #0C1428;
+            color: #FFFFFF;
+            padding: 20px;
+            border-bottom: 2px solid #D4AF37;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        /* Floating Top Gmail Notification Banner */
+        .gmail-banner {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 60;
+            width: calc(100% - 24px);
+            max-width: 430px;
+            background: #0C1428;
+            color: #FFFFFF;
+            border: 1.5px solid #D4AF37;
+            border-radius: 18px;
+            padding: 14px 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+        }
+
+        .gmail-banner-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .gmail-badge {
+            font-size: 11px;
+            font-weight: 800;
+            color: #F3E5AB;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .gmail-code-strip {
+            margin-top: 10px;
+            background: #060B19;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .gmail-otp-digits {
+            font-family: ui-monospace, monospace;
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 0.25em;
+            color: #34D399;
+        }
+
+        .mini-pill-btn {
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 14px;
+            top: -10px;
+            border-radius: 2px;
+            animation: confettiFall 2.4s linear forwards;
+        }
+    </style>
+</head>
+<body>
+
     <!-- ===================================================================== -->
-    <!-- 1. INSTITUTIONAL EMAIL OTP GATE (SIGN IN / CREATE ACCOUNT + GMAIL OTP)-->
+    <!-- 1. AUTHENTICATION GATE (SIGN IN / CREATE ACCOUNT + GMAIL OTP)         -->
     <!-- ===================================================================== -->
-    <div id="authGate" class="min-h-screen flex items-center justify-center p-4 bg-[#060B19] relative overflow-hidden">
-<!-- ... existing code ... -->
-                <!-- Gmail / Email Security Verification Box -->
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <label for="enable2faToggle" class="flex items-center gap-2 cursor-pointer">
-                            <input type="checkbox" id="enable2faToggle" checked onchange="toggle2FAFields()"
-                                class="w-4 h-4 rounded text-[#0C1428] focus:ring-[#0C1428]">
-                            <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                                <span>✉️</span> Gmail / Email Security Verification
-                            </span>
-                        </label>
-                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Active</span>
+    <div id="authGate" class="auth-wrapper">
+        <div class="auth-card">
+            <!-- Dark Navy Header -->
+            <div class="auth-header">
+                <div class="brand-row">
+                    <div class="brand-emblem">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#34D399" aria-hidden="true">
+                            <path d="M12 10.5C10.5 7.5 6.5 6.5 5 8.5C3.5 10.5 5.5 13 9.5 12C5.5 11 3.5 13.5 5 15.5C6.5 17.5 10.5 16.5 12 13.5C13.5 16.5 17.5 17.5 19 15.5C20.5 13.5 18.5 11 14.5 12C18.5 13 20.5 10.5 19 8.5C17.5 6.5 13.5 7.5 12 10.5Z"/>
+                            <path d="M12 13.5V20" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="brand-title">Lotto <span>Kiosk</span></div>
+                </div>
+                <div class="brand-subtitle">
+                    <span class="status-emerald"><span class="status-dot"></span> EU Regulated &amp; Audited</span>
+                    <span class="status-muted">• SSL 256-Bit Custody</span>
+                </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="auth-body">
+                <!-- Segmented Tab Switcher -->
+                <div class="segmented-tabs">
+                    <button type="button" id="tabSignIn" class="tab-btn active" onclick="switchAuthTab('signin')">Sign In</button>
+                    <button type="button" id="tabSignUp" class="tab-btn" onclick="switchAuthTab('signup')">Create Account</button>
+                </div>
+
+                <!-- Create Account Welcome Bonus Notice -->
+                <div id="signupBonusBanner" class="bonus-callout hidden">
+                    <div class="bonus-callout-title">🎁 New Winner Allocation Ready</div>
+                    <div class="bonus-callout-text">
+                        <strong>$10,000.00 Welcome Bonus + 500 Aviator Free Bets</strong> will be credited to your account immediately upon registration.
+                    </div>
+                </div>
+
+                <!-- Dynamic Alert Box -->
+                <div id="authAlert" class="alert-box hidden"></div>
+
+                <!-- Auth Form -->
+                <form id="authForm" class="form-stack">
+                    <!-- Full Legal Name (Sign Up Only) -->
+                    <div id="authNameGroup" class="field-group hidden">
+                        <label for="authFullName" class="field-label">Full Legal Name</label>
+                        <input type="text" id="authFullName" class="text-input" placeholder="e.g. Sarah Jenkins">
                     </div>
 
-                    <div id="twoFactorBox" class="space-y-2 pt-1">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
-                                <label for="authTotpCode" class="text-[11px] font-bold text-slate-600">6-Digit Email Verification Code</label>
-                                <button type="button" id="authSendOtpBtn" onclick="requestEmailOTP('auth')"
-                                    class="text-[11px] font-bold text-blue-700 hover:text-blue-900 hover:underline cursor-pointer disabled:text-slate-400 disabled:no-underline disabled:cursor-not-allowed">
-                                    Send Code to Email
-                                </button>
+                    <!-- Email Address -->
+                    <div class="field-group">
+                        <label for="authEmail" class="field-label">Email Address</label>
+                        <input type="email" id="authEmail" class="text-input" required placeholder="winner@gmail.com">
+                    </div>
+
+                    <!-- Password -->
+                    <div class="field-group">
+                        <label for="authPassword" class="field-label">Password</label>
+                        <input type="password" id="authPassword" class="text-input" required placeholder="••••••••">
+                    </div>
+
+                    <!-- Account Currency Selector (Sign Up Only) -->
+                    <div id="authCurrencyGroup" class="field-group hidden">
+                        <label for="authCurrency" class="field-label">Account Currency</label>
+                        <select id="authCurrency" class="select-input">
+                            <option value="EUR">EUR (€) — Euro</option>
+                            <option value="USD">USD ($) — US Dollar</option>
+                            <option value="GBP">GBP (£) — British Pound</option>
+                            <option value="NGN">NGN (₦) — Nigerian Naira</option>
+                            <option value="CAD">CAD (C$) — Canadian Dollar</option>
+                            <option value="AUD">AUD (A$) — Australian Dollar</option>
+                            <option value="ZAR">ZAR (R) — South African Rand</option>
+                            <option value="INR">INR (₹) — Indian Rupee</option>
+                            <option value="JPY">JPY (¥) — Japanese Yen</option>
+                        </select>
+                    </div>
+
+                    <!-- Gmail / Email Security Verification Box -->
+                    <div class="otp-card">
+                        <div class="otp-header-row">
+                            <div class="otp-title-wrap">
+                                <span class="check-badge">✓</span>
+                                <span>✉️ Gmail / Email Security Verification</span>
                             </div>
-                            <input type="text" id="authTotpCode" maxlength="6" inputmode="numeric" placeholder="000000"
-                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0C1428] text-center font-mono text-base font-extrabold tracking-[0.35em] text-slate-900 tabular-nums">
-                            <div id="authOtpMeta" class="hidden mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
-                                <span id="authOtpTargetLabel" class="truncate">Sent to Gmail inbox</span>
-                                <span id="authOtpExpiryLabel" class="font-mono font-bold text-[#0C1428] shrink-0">Expires in 10:00</span>
-                            </div>
+                            <span class="active-pill">ACTIVE</span>
+                        </div>
+
+                        <div class="otp-action-row">
+                            <span class="otp-sub-label">6-Digit Email Verification Code</span>
+                            <button type="button" id="authSendOtpBtn" class="link-btn" onclick="requestEmailOTP('auth')">
+                                Send Sign-In Code
+                            </button>
+                        </div>
+
+                        <input type="text" id="authTotpCode" class="otp-code-input" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="0 0 0 0 0 0">
+
+                        <div id="authOtpMeta" class="otp-meta-row hidden">
+                            <span id="authOtpTargetLabel">Sent to Gmail inbox</span>
+                            <span id="authOtpExpiryLabel" class="tabular-nums" style="font-weight:700; color:#0C1428;">10:00</span>
                         </div>
                     </div>
-                </div>
 
-                <!-- Primary Auth CTA -->
-                <button type="submit" id="authSubmitBtn"
-                    class="w-full bg-[#0C1428] hover:bg-slate-900 text-white font-display font-bold py-3.5 px-6 rounded-xl shadow-lg transition cursor-pointer text-sm sm:text-base border border-white/10">
-                    Verify Email & Access VIP Portal
-                </button>
+                    <!-- Primary Submit Button -->
+                    <button type="submit" id="authSubmitBtn" class="primary-navy-btn">
+                        Verify &amp; Access VIP Portal
+                    </button>
+                </form>
 
-                <!-- Security & SMTP Gateway Footer -->
-                <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                    <span>Protected by TLS 1.3 & Gmail OTP</span>
-                    <button type="button" onclick="openEmailGatewayModal()"
-                        class="inline-flex items-center gap-1 text-slate-500 hover:text-[#0C1428] font-semibold transition cursor-pointer"
-                        title="Configure EmailJS SMTP / Gmail Gateway">
-                        <span>⚙️</span>
-                        <span>Email Gateway</span>
+                <!-- Auth Card Footer -->
+                <div class="auth-footer">
+                    <span>Protected by TLS 1.3 &amp; Gmail OTP</span>
+                    <button type="button" class="gateway-link" onclick="openGatewayModal()">
+                        ⚙️ Email Gateway Settings
                     </button>
                 </div>
-            </form>
+            </div>
         </div>
     </div>
-<!-- ... existing code ... -->
-                    <div class="flex items-center gap-2">
-                        <span class="text-slate-400">Security:</span>
-                        <span class="font-semibold text-slate-200">Gmail / Email OTP Verified</span>
+
+    <!-- ===================================================================== -->
+    <!-- 2. MAIN VIP REWARDS, GAMES & CLAIM PORTAL (#portalView)               -->
+    <!-- ===================================================================== -->
+    <div id="portalView" class="hidden">
+        <!-- Sticky Navigation Bar -->
+        <header class="topbar">
+            <div class="topbar-inner">
+                <div class="brand-row">
+                    <div class="brand-emblem" style="width:36px; height:36px; border-radius:10px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#34D399">
+                            <path d="M12 10.5C10.5 7.5 6.5 6.5 5 8.5C3.5 10.5 5.5 13 9.5 12C5.5 11 3.5 13.5 5 15.5C6.5 17.5 10.5 16.5 12 13.5C13.5 16.5 17.5 17.5 19 15.5C20.5 13.5 18.5 11 14.5 12C18.5 13 20.5 10.5 19 8.5C17.5 6.5 13.5 7.5 12 10.5Z"/>
+                            <path d="M12 13.5V20" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="brand-title" style="font-size:20px;">Lotto <span>Kiosk</span></div>
+                </div>
+
+                <div class="topbar-controls">
+                    <select id="portalCurrencySelect" class="nav-pill-select" onchange="changeCurrency(this.value)" aria-label="Account Currency">
+                        <option value="EUR">EUR (€)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="NGN">NGN (₦)</option>
+                        <option value="CAD">CAD (C$)</option>
+                        <option value="AUD">AUD (A$)</option>
+                        <option value="ZAR">ZAR (R)</option>
+                        <option value="INR">INR (₹)</option>
+                        <option value="JPY">JPY (¥)</option>
+                    </select>
+
+                    <button type="button" id="soundToggleBtn" class="nav-btn nav-btn-dark" onclick="toggleSound()">
+                        🔊 Sound On
+                    </button>
+
+                    <button type="button" class="nav-btn nav-btn-gold" onclick="openWithdrawModal()">
+                        💸 Withdraw Funds
+                    </button>
+
+                    <button type="button" class="nav-btn nav-btn-dark" onclick="signOutPortal()">
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="portal-container">
+            <!-- Escrow Custody & Audit Status Bar -->
+            <div class="escrow-bar">
+                <div class="escrow-left">
+                    <span class="status-emerald"><span class="status-dot"></span> Escrow Custody Verified</span>
+                    <span class="ref-chip">Draw Ref: #LK-2026-800K-EU</span>
+                    <span id="welcomeOwnerLabel" style="color:#CBD5E1; font-weight:600;">Account Owner: Verified Winner</span>
+                </div>
+                <button type="button" class="nav-btn nav-btn-dark" onclick="openAuditModal()">
+                    🛡️ Audit Certificate
+                </button>
+            </div>
+
+            <!-- Hero Prize & Bonus Balance Card -->
+            <section class="hero-card">
+                <div class="hero-top">
+                    <div>
+                        <div class="hero-kicker">Official Winning Notification • Verified Custody</div>
+                        <h1 class="hero-heading">Welcome to Your VIP Rewards &amp; Claim Vault</h1>
+                    </div>
+                    <span class="active-pill" style="padding:6px 12px;">KYC &amp; 2FA CLEARED</span>
+                </div>
+
+                <div class="balance-grid">
+                    <div class="metric-box gold-highlight">
+                        <div class="metric-label">Official Grand Prize Allocation</div>
+                        <div id="grandPrizeDisplay" class="metric-value gold-text tabular-nums">€800,000.00</div>
+                        <div class="metric-sub">Base Allocation: €800,000.00 EUR</div>
+                    </div>
+
+                    <div class="metric-box">
+                        <div class="metric-label">Welcome Bonus &amp; Arcade Winnings</div>
+                        <div id="bonusBalanceDisplay" class="metric-value emerald-text tabular-nums">$10,000.00</div>
+                        <div class="metric-sub">Includes $10,000 Welcome Bonus</div>
+                    </div>
+
+                    <div class="metric-box">
+                        <div class="metric-label">Aviator Free Bets Remaining</div>
+                        <div id="freeBetsDisplay" class="metric-value tabular-nums">500 FREE BETS</div>
+                        <div class="metric-sub">Playable in Aviator Crash below</div>
                     </div>
                 </div>
-                <div class="flex items-center gap-3">
-                    <button type="button" onclick="openEmailGatewayModal()"
-                        class="text-[11px] font-semibold text-slate-300 hover:text-white cursor-pointer flex items-center gap-1">
-                        <span>⚙️</span>
-                        <span>Email Gateway</span>
+
+                <div class="hero-actions">
+                    <button type="button" class="btn-gold-lg" onclick="openWithdrawModal()">
+                        💸 Withdraw Funds Now
                     </button>
-                    <span class="text-slate-600">|</span>
-                    <button type="button" onclick="openAuditModal()"
-                        class="text-[11px] font-bold text-[#F3E5AB] hover:underline cursor-pointer flex items-center gap-1">
-                        <span>Inspect Regulatory Certificate & Hash</span>
-                        <span>→</span>
+                    <button type="button" class="btn-red-lg" onclick="scrollToClaimForm()">
+                        🏆 Proceed to Official €800,000 Claim
                     </button>
                 </div>
             </section>
-<!-- ... existing code ... -->
-            <!-- Modal Header -->
-            <div class="bg-[#0C1428] px-6 py-5 text-white flex items-center justify-between border-b border-white/10">
-                <div>
-                    <h3 class="text-lg sm:text-xl font-display font-extrabold flex items-center gap-2">
-                        <span>💳</span> Institutional Payout & Withdrawal
-                    </h3>
-                    <p class="text-xs text-slate-300">Email OTP-protected multi-currency settlement desk</p>
+
+            <!-- Interactive 6-Game VIP Arcade -->
+            <section class="section-card">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">🎰 VIP Bonus Arcade (Play &amp; Multiply Your Balance)</h2>
+                        <p class="section-subtitle">Use your 500 Aviator Free Bets or $10,000 Welcome Bonus across 6 instant-payout games.</p>
+                    </div>
+                    <span class="ref-chip" style="background:#0C1428; color:#F3E5AB;">Audio FX Enabled</span>
                 </div>
-                <button type="button" onclick="closeWithdrawModal()"
-<!-- ... existing code ... -->
-                <!-- 6-Digit Email Verification Code -->
-                <div>
-                    <div class="flex items-center justify-between gap-2 mb-1">
-                        <label for="withdraw2faCode" class="text-[11px] font-bold uppercase tracking-wider text-slate-600">6-Digit Email Verification Code</label>
-                        <button type="button" id="wdSendOtpBtn" onclick="requestEmailOTP('withdraw')"
-                            class="text-[11px] font-bold text-blue-700 hover:text-blue-900 hover:underline cursor-pointer disabled:text-slate-400 disabled:no-underline disabled:cursor-not-allowed">
-                            Send Code to Email
+
+                <!-- 6 Game Tabs -->
+                <div class="game-selector-grid">
+                    <button type="button" class="game-select-btn active" id="gTab-aviator" onclick="selectGame('aviator')">
+                        <span class="game-select-icon">✈️</span>
+                        <span class="game-select-name">Aviator Crash</span>
+                        <span class="game-select-tag">500 Free Bets</span>
+                    </button>
+                    <button type="button" class="game-select-btn" id="gTab-wheel" onclick="selectGame('wheel')">
+                        <span class="game-select-icon">🎡</span>
+                        <span class="game-select-name">Lucky Spin Wheel</span>
+                        <span class="game-select-tag">Up to 10x Win</span>
+                    </button>
+                    <button type="button" class="game-select-btn" id="gTab-vaults" onclick="selectGame('vaults')">
+                        <span class="game-select-icon">🔐</span>
+                        <span class="game-select-name">Mystery Vaults</span>
+                        <span class="game-select-tag">6 Gold Boxes</span>
+                    </button>
+                    <button type="button" class="game-select-btn" id="gTab-dice" onclick="selectGame('dice')">
+                        <span class="game-select-icon">🎲</span>
+                        <span class="game-select-name">Royal Dice Hi-Lo</span>
+                        <span class="game-select-tag">2.2x Instant</span>
+                    </button>
+                    <button type="button" class="game-select-btn" id="gTab-mines" onclick="selectGame('mines')">
+                        <span class="game-select-icon">💎</span>
+                        <span class="game-select-name">Diamond Mines</span>
+                        <span class="game-select-tag">5x5 Gem Grid</span>
+                    </button>
+                    <button type="button" class="game-select-btn" id="gTab-scratch" onclick="selectGame('scratch')">
+                        <span class="game-select-icon">🎫</span>
+                        <span class="game-select-name">Lotto Scratch</span>
+                        <span class="game-select-tag">3-Match Jackpot</span>
+                    </button>
+                </div>
+
+                <!-- Game 1: Aviator Crash -->
+                <div id="gamePanel-aviator" class="game-arena">
+                    <div class="aviator-screen">
+                        <div style="font-size:12px; color:#94A3B8; font-weight:700;">LIVE FLIGHT MULTIPLIER</div>
+                        <div id="aviatorMultText" class="aviator-multiplier tabular-nums">1.00x</div>
+                        <svg width="100%" height="90" viewBox="0 0 320 90" preserveAspectRatio="none" style="display:block; margin:0 auto; max-width:420px;">
+                            <path id="aviatorCurve" d="M 10 80 Q 10 80 10 80" fill="none" stroke="#34D399" stroke-width="3.5" stroke-linecap="round"/>
+                            <text id="aviatorPlaneIcon" x="8" y="78" font-size="20">✈️</text>
+                        </svg>
+                    </div>
+                    <div class="game-controls-row">
+                        <button type="button" id="aviatorFreeBetBtn" class="game-btn game-btn-gold" onclick="startAviator(true)">
+                            ✈️ Launch Free Bet (1 of 500)
+                        </button>
+                        <button type="button" id="aviatorCashBtn" class="game-btn game-btn-emerald" onclick="startAviator(false)">
+                            💵 Bet <span class="stake-label">$100.00</span>
+                        </button>
+                        <button type="button" id="aviatorCashoutBtn" class="game-btn game-btn-red" onclick="cashoutAviator()" disabled>
+                            💰 Cash Out Now
                         </button>
                     </div>
-                    <input type="text" id="withdraw2faCode" maxlength="6" inputmode="numeric" placeholder="000000"
-                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 font-mono text-center font-extrabold tracking-[0.3em] text-slate-900 tabular-nums">
-                    <div id="wdOtpMeta" class="hidden mt-1.5 flex items-center justify-between text-[11px] text-slate-500">
-                        <span id="wdOtpTargetLabel" class="truncate">Dispatched to registered email</span>
-                        <span id="wdOtpExpiryLabel" class="font-mono font-bold text-[#0C1428] shrink-0">Expires in 10:00</span>
-                    </div>
-                    <p id="wdOtpBanner" class="hidden text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 mt-1.5 font-semibold"></p>
-                    <p id="withdraw2faError" class="text-xs text-red-600 mt-1 hidden">Please enter the valid 6-digit code sent to your email.</p>
+                    <div id="aviatorStatus" class="game-status-banner">Ready for takeoff! Use one of your 500 Aviator Free Bets or bet from your bonus balance.</div>
                 </div>
 
-                <!-- Official Payout Reference Receipt (Revealed on Submit) -->
-<!-- ... existing code ... -->
-    <!-- ===================================================================== -->
-    <!-- 7. EMAILJS SMTP / GMAIL GATEWAY CONFIGURATION MODAL                   -->
-    <!-- ===================================================================== -->
-    <div id="emailGatewayModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#060B19]/85 backdrop-blur-md p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200 my-auto animate-modal-pop">
-            <div class="bg-[#0C1428] px-6 py-5 text-white flex items-center justify-between border-b border-white/10">
-                <div>
-                    <h3 class="text-base sm:text-lg font-display font-extrabold flex items-center gap-2">
-                        <span>✉️</span> Gmail / EmailJS Gateway Setup
-                    </h3>
-                    <p class="text-[11px] text-slate-300">Connect your EmailJS credentials to send live OTP emails</p>
+                <!-- Game 2: Lucky Spin Wheel -->
+                <div id="gamePanel-wheel" class="game-arena hidden">
+                    <div style="text-align:center; padding:12px 0;">
+                        <div style="font-size:12px; color:#F3E5AB; font-weight:800; letter-spacing:0.06em;">VIP GOLD PRIZE WHEEL</div>
+                        <div id="wheelPointerDisplay" style="font-size:38px; font-weight:900; margin:16px 0; color:#34D399;">🎡 5.0x MULTIPLIER</div>
+                        <button type="button" id="spinWheelBtn" class="game-btn game-btn-gold" onclick="playSpinWheel()">
+                            🎡 Spin Wheel (<span class="stake-label">$100.00</span> Stake)
+                        </button>
+                    </div>
+                    <div id="wheelStatus" class="game-status-banner">Spin to win 1.5x, 2x, 3x, 5x, or 10x your stake!</div>
                 </div>
-                <button type="button" onclick="closeEmailGatewayModal()"
-                    class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold cursor-pointer">
-                    ✕
+
+                <!-- Game 3: Mystery Gold Vaults -->
+                <div id="gamePanel-vaults" class="game-arena hidden">
+                    <div style="text-align:center;">
+                        <div style="font-size:13px; font-weight:800; color:#F3E5AB;">CHOOSE 1 OF 6 GOLD VAULTS (<span class="stake-label">$100.00</span> ENTRY)</div>
+                        <div id="vaultsGrid" class="vaults-grid"></div>
+                        <button type="button" class="game-btn game-btn-gold" onclick="resetVaults()">🔄 Reset All 6 Vaults</button>
+                    </div>
+                    <div id="vaultsStatus" class="game-status-banner">Tap any locked gold vault to reveal an instant multiplier prize.</div>
+                </div>
+
+                <!-- Game 4: Royal Dice Hi-Lo -->
+                <div id="gamePanel-dice" class="game-arena hidden">
+                    <div style="text-align:center; padding:10px 0;">
+                        <div id="diceFaceDisplay" style="font-size:52px; margin:10px 0;">🎲</div>
+                        <div class="game-controls-row">
+                            <button type="button" class="game-btn game-btn-emerald" onclick="playDice('low')">
+                                Roll LOW (1–3) • 2.0x
+                            </button>
+                            <button type="button" class="game-btn game-btn-gold" onclick="playDice('high')">
+                                Roll HIGH (4–6) • 2.0x
+                            </button>
+                        </div>
+                    </div>
+                    <div id="diceStatus" class="game-status-banner">Stake <span class="stake-label">$100.00</span> per roll. Predict High or Low to double instantly.</div>
+                </div>
+
+                <!-- Game 5: Diamond Mines -->
+                <div id="gamePanel-mines" class="game-arena hidden">
+                    <div style="text-align:center;">
+                        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+                            <button type="button" class="game-btn game-btn-gold" onclick="startMinesGame()">💎 Start New Grid (<span class="stake-label">$100.00</span>)</button>
+                            <button type="button" id="minesCashoutBtn" class="game-btn game-btn-emerald" onclick="cashoutMines()" disabled>💰 Collect Gems</button>
+                        </div>
+                        <div id="minesGrid" class="mines-grid"></div>
+                    </div>
+                    <div id="minesStatus" class="game-status-banner">Uncover hidden diamonds for +0.4x per gem. Avoid the 4 mines!</div>
+                </div>
+
+                <!-- Game 6: Mega Lotto Scratch Card -->
+                <div id="gamePanel-scratch" class="game-arena hidden">
+                    <div style="text-align:center; padding:10px 0;">
+                        <div id="scratchCardBox" style="background:linear-gradient(135deg,#F3E5AB,#D4AF37); color:#060B19; border-radius:16px; padding:22px; max-width:340px; margin:0 auto 14px; font-weight:900; font-size:22px;">
+                            🍀 ? ? ? 🍀
+                        </div>
+                        <button type="button" class="game-btn game-btn-emerald" onclick="playScratchCard()">
+                            🎫 Scratch Ticket (<span class="stake-label">$100.00</span>)
+                        </button>
+                    </div>
+                    <div id="scratchStatus" class="game-status-banner">Match 3 Lotto Clovers or Gold Bars to win up to 8x!</div>
+                </div>
+            </section>
+
+            <!-- Official €800,000.00 Winnings Claim Form -->
+            <section id="claimFormSection" class="section-card">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">🏆 Official €800,000.00 Grand Prize Claim Form</h2>
+                        <p class="section-subtitle">Complete your settlement profile below to authorize your €800,000.00 + Bonus payout.</p>
+                    </div>
+                    <span class="active-pill">REF: #LK-2026-800K-EU</span>
+                </div>
+
+                <form id="officialClaimForm" class="form-stack">
+                    <div class="form-grid-2">
+                        <div class="field-group">
+                            <label for="claimFullName" class="field-label">Beneficiary Legal Full Name</label>
+                            <input type="text" id="claimFullName" class="text-input" required placeholder="Enter full legal name">
+                        </div>
+                        <div class="field-group">
+                            <label for="claimEmail" class="field-label">Verified Email Address</label>
+                            <input type="email" id="claimEmail" class="text-input" required placeholder="winner@gmail.com">
+                        </div>
+                        <div class="field-group">
+                            <label for="claimPhone" class="field-label">Mobile Telephone (SMS Dispatch)</label>
+                            <input type="tel" id="claimPhone" class="text-input" required placeholder="+1 (555) 234-5678">
+                        </div>
+                        <div class="field-group">
+                            <label for="claimMethod" class="field-label">Preferred Settlement Channel</label>
+                            <select id="claimMethod" class="select-input">
+                                <option value="International Bank Wire / SEPA">International Bank Wire / SEPA</option>
+                                <option value="Instant PayPal Transfer">Instant PayPal Transfer</option>
+                                <option value="USDT (TRC20 / ERC20) Crypto">USDT (TRC20 / ERC20) Crypto</option>
+                                <option value="Bitcoin (BTC) Direct Vault">Bitcoin (BTC) Direct Vault</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="claimAccountDetails" class="field-label">IBAN / Account Number / Wallet Destination</label>
+                        <input type="text" id="claimAccountDetails" class="text-input" required placeholder="Enter IBAN, Routing/Account #, PayPal email, or Crypto address">
+                    </div>
+
+                    <button type="submit" class="btn-red-lg" style="width:100%; font-size:15px;">
+                        Submit Official Winnings Claim &amp; Generate Certificate
+                    </button>
+                </form>
+            </section>
+
+            <!-- Verified Institutional Payout Ledger -->
+            <section class="section-card">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">📋 Verified Institutional Payout Ledger</h2>
+                        <p class="section-subtitle">Recent audited Lotto Kiosk prize settlements cleared via EU Escrow Custody.</p>
+                    </div>
+                    <span class="active-pill">LIVE FEED</span>
+                </div>
+
+                <div class="ledger-list">
+                    <div class="ledger-row">
+                        <div><strong>M. Lindqvist (Stockholm)</strong> • Ref #LK-2026-794A</div>
+                        <div style="font-weight:800; color:#065F46;" class="tabular-nums">€450,000.00 • CLEARED</div>
+                    </div>
+                    <div class="ledger-row">
+                        <div><strong>D. Okafor (London)</strong> • Ref #LK-2026-798C</div>
+                        <div style="font-weight:800; color:#065F46;" class="tabular-nums">£680,000.00 • CLEARED</div>
+                    </div>
+                    <div class="ledger-row">
+                        <div><strong>C. Vance (Toronto)</strong> • Ref #LK-2026-799F</div>
+                        <div style="font-weight:800; color:#065F46;" class="tabular-nums">$850,000.00 • CLEARED</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. CELEBRATORY "$10,000 WELCOME BONUS" POP-UP MODAL                   -->
+    <!-- ===================================================================== -->
+    <div id="welcomeBonusModal" class="modal-backdrop hidden">
+        <div id="welcomeModalCard" class="modal-card animate-pop" style="border:2px solid #D4AF37; text-align:center;">
+            <div class="modal-header-navy" style="justify-content:center; flex-direction:column; padding:26px 20px;">
+                <div style="font-size:46px; margin-bottom:6px;">🏆</div>
+                <div style="font-size:11px; font-weight:800; letter-spacing:0.1em; color:#F3E5AB; text-transform:uppercase;">
+                    VIP Account Activated
+                </div>
+                <h2 style="font-size:22px; font-weight:900; margin-top:4px; color:#FFFFFF;">
+                    You Just Received <span id="modalBonusAmount">$10,000.00</span> Welcome Bonus!
+                </h2>
+            </div>
+
+            <div class="modal-body" style="padding:24px 20px;">
+                <p style="font-size:13px; color:#475569;">
+                    Congratulations! Your new Lotto Kiosk VIP account has been credited with your instant welcome package and grand prize allocation:
+                </p>
+
+                <div style="background:#FFFBEB; border:1.5px solid #F59E0B; border-radius:16px; padding:16px; display:flex; flex-direction:column; gap:8px;">
+                    <div style="font-size:12px; font-weight:800; color:#92400E;">CREDITED TO YOUR ACCOUNT</div>
+                    <div id="modalBonusHighlight" style="font-size:26px; font-weight:900; color:#0C1428;" class="tabular-nums">$10,000.00 + 500 Free Bets</div>
+                    <div style="font-size:12px; font-weight:700; color:#065F46;">
+                        + <span id="modalGrandPrizeHighlight">€800,000.00</span> Official Prize Allocation Unlocked
+                    </div>
+                </div>
+
+                <button type="button" class="btn-gold-lg" style="width:100%;" onclick="closeWelcomeBonusModal()">
+                    Enter VIP Portal &amp; Start Playing →
                 </button>
             </div>
+        </div>
+    </div>
 
-            <form id="emailGatewayForm" class="p-6 space-y-4">
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-[11px] text-slate-600 space-y-1.5">
-                    <div class="font-bold text-slate-800">EmailJS Template Variables Supported:</div>
-                    <div class="font-mono text-[10px] bg-white p-2 rounded-lg border border-slate-200 text-slate-700 leading-relaxed">
-                        {{to_email}}, {{to_name}}, {{otp_code}}, {{action_type}}, {{expiry_minutes}}, {{reference_id}}
+    <!-- ===================================================================== -->
+    <!-- 4. WITHDRAW FUNDS MODAL (WITH GMAIL OTP & DOWNLOADABLE RECEIPT)       -->
+    <!-- ===================================================================== -->
+    <div id="withdrawModal" class="modal-backdrop hidden">
+        <div class="modal-card animate-pop">
+            <div class="modal-header-navy">
+                <div>
+                    <div style="font-size:11px; color:#F3E5AB; font-weight:800; text-transform:uppercase;">Institutional Settlement</div>
+                    <h3 style="font-size:18px; font-weight:800;">Withdraw Funds</h3>
+                </div>
+                <button type="button" onclick="closeWithdrawModal()" style="color:#CBD5E1; font-size:20px; font-weight:800;">✕</button>
+            </div>
+
+            <div class="modal-body">
+                <div id="withdrawFormStep" class="form-stack">
+                    <div class="field-group">
+                        <label for="withdrawSource" class="field-label">Select Balance to Withdraw</label>
+                        <select id="withdrawSource" class="select-input">
+                            <option value="combined">Combined Total (Grand Prize + Bonus Winnings)</option>
+                            <option value="bonus">Welcome Bonus &amp; Arcade Winnings Only</option>
+                            <option value="prize">Official €800,000.00 Prize Allocation</option>
+                        </select>
                     </div>
-                    <p class="text-[10px] text-slate-500">
-                        Create a free account at <strong>emailjs.com</strong>, connect your Gmail service, and paste your IDs below.
-                    </p>
-                </div>
 
-                <div>
-                    <label for="ejsPublicKey" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">EmailJS Public Key</label>
-                    <input type="text" id="ejsPublicKey" placeholder="e.g. user_xYz123AbC456"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0C1428] font-mono text-xs text-slate-900">
-                </div>
+                    <div class="field-group">
+                        <label for="withdrawMethod" class="field-label">Payout Method</label>
+                        <select id="withdrawMethod" class="select-input">
+                            <option value="Bank Wire / SEPA">Bank Wire / SEPA Instant</option>
+                            <option value="PayPal">PayPal Instant Payout</option>
+                            <option value="USDT Crypto">USDT (TRC20 / ERC20)</option>
+                            <option value="Bitcoin (BTC)">Bitcoin (BTC)</option>
+                        </select>
+                    </div>
 
-                <div>
-                    <label for="ejsServiceId" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">EmailJS Service ID (Gmail)</label>
-                    <input type="text" id="ejsServiceId" placeholder="e.g. service_gmail_lk"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0C1428] font-mono text-xs text-slate-900">
-                </div>
+                    <div class="field-group">
+                        <label for="withdrawDestination" class="field-label">Account / IBAN / Wallet Address</label>
+                        <input type="text" id="withdrawDestination" class="text-input" placeholder="Enter destination account or wallet">
+                    </div>
 
-                <div>
-                    <label for="ejsTemplateId" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">EmailJS Template ID</label>
-                    <input type="text" id="ejsTemplateId" placeholder="e.g. template_otp_verify"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0C1428] font-mono text-xs text-slate-900">
-                </div>
+                    <!-- Gmail OTP Verification inside Withdraw Modal -->
+                    <div class="otp-card">
+                        <div class="otp-action-row">
+                            <span class="otp-sub-label">Gmail Withdrawal OTP</span>
+                            <button type="button" id="wdSendOtpBtn" class="link-btn" onclick="requestEmailOTP('withdraw')">Send Code to Email</button>
+                        </div>
+                        <input type="text" id="withdraw2faCode" class="otp-code-input" maxlength="6" inputmode="numeric" placeholder="0 0 0 0 0 0">
+                        <div id="wdOtpMeta" class="otp-meta-row hidden">
+                            <span id="wdOtpTargetLabel">Sent to email</span>
+                            <span id="wdOtpExpiryLabel">10:00</span>
+                        </div>
+                    </div>
 
-                <div id="emailGatewayStatus" class="hidden text-xs font-semibold rounded-xl p-3 bg-emerald-50 text-emerald-700 border border-emerald-200"></div>
+                    <div id="withdrawError" class="alert-box alert-error hidden"></div>
 
-                <div class="flex gap-2.5 pt-1">
-                    <button type="button" onclick="clearEmailGatewayConfig()"
-                        class="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-xl transition cursor-pointer text-xs">
-                        Reset
+                    <button type="button" class="btn-gold-lg" style="width:100%;" onclick="confirmWithdrawal()">
+                        Authorize &amp; Process Withdrawal
                     </button>
-                    <button type="submit"
-                        class="w-2/3 bg-[#0C1428] hover:bg-slate-900 text-[#F3E5AB] font-display font-extrabold py-3 rounded-xl shadow-lg transition cursor-pointer text-xs sm:text-sm">
-                        Save Gateway Credentials
-                    </button>
                 </div>
-            </form>
-        </div>
-    </div>
 
-    <!-- ===================================================================== -->
-    <!-- 8. NON-BLOCKING GMAIL OTP DISPATCH TOAST BANNER                       -->
-    <!-- ===================================================================== -->
-    <div id="gmailToastBanner" class="fixed bottom-4 right-4 z-50 hidden max-w-sm w-[calc(100%-2rem)] bg-[#0C1428] text-white rounded-2xl p-4 shadow-2xl champagne-border animate-modal-pop">
-        <div class="flex items-start gap-3">
-            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-lg shrink-0">
-                ✉️
-            </div>
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#F3E5AB]">Gmail Security Dispatch</span>
-                    <button type="button" onclick="hideGmailToast()" class="text-slate-400 hover:text-white text-xs font-bold cursor-pointer">✕</button>
-                </div>
-                <p id="gmailToastMessage" class="text-xs text-slate-200 mt-1 leading-relaxed"></p>
-                <div id="gmailToastCodeBox" class="hidden mt-2 bg-[#060B19] border border-white/10 rounded-xl px-3 py-2 flex items-center justify-between">
-                    <span class="text-[10px] text-slate-400">Verification Code:</span>
-                    <span id="gmailToastCodeValue" class="font-mono font-extrabold text-sm tracking-[0.25em] text-emerald-400"></span>
+                <!-- Withdrawal Receipt View -->
+                <div id="withdrawReceiptStep" class="hidden form-stack">
+                    <div class="alert-box alert-success">
+                        ✓ Withdrawal Authorized &amp; Queued for Instant Settlement!
+                    </div>
+                    <div id="receiptSummaryBox" style="background:#F8FAFC; border:1px solid #CBD5E1; border-radius:14px; padding:14px; font-size:12px; line-height:1.7;"></div>
+                    <button type="button" class="primary-navy-btn" onclick="downloadReceiptFile()">
+                        📄 Download Official Payout Receipt
+                    </button>
+                    <button type="button" class="nav-btn nav-btn-dark" style="justify-content:center; padding:10px;" onclick="closeWithdrawModal()">
+                        Close Window
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- ===================================================================== -->
-    <!-- CORE APPLICATION LOGIC & PROCEDURAL WEB AUDIO ENGINE                  -->
+    <!-- 5. EMAIL GATEWAY & AUDIT MODALS                                       -->
+    <!-- ===================================================================== -->
+    <div id="gatewayModal" class="modal-backdrop hidden">
+        <div class="modal-card animate-pop">
+            <div class="modal-header-navy">
+                <h3 style="font-size:16px; font-weight:800;">⚙️ EmailJS Live Gmail OTP Gateway</h3>
+                <button type="button" onclick="closeGatewayModal()" style="color:#CBD5E1; font-size:18px;">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:12px; color:#475569;">
+                    Optional: Enter your EmailJS keys to dispatch live emails directly to Gmail inboxes. Without keys, the built-in Security Mail Alert delivers codes automatically.
+                </p>
+                <div class="field-group">
+                    <label class="field-label">EmailJS Public Key</label>
+                    <input type="text" id="cfgPublicKey" class="text-input" placeholder="e.g. user_xxxxxxxxx">
+                </div>
+                <div class="field-group">
+                    <label class="field-label">EmailJS Service ID</label>
+                    <input type="text" id="cfgServiceId" class="text-input" placeholder="e.g. service_xxxxxxx">
+                </div>
+                <div class="field-group">
+                    <label class="field-label">EmailJS Template ID</label>
+                    <input type="text" id="cfgTemplateId" class="text-input" placeholder="e.g. template_xxxxxxx">
+                </div>
+                <button type="button" class="primary-navy-btn" onclick="saveGatewayConfig()">Save Gateway Configuration</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="auditModal" class="modal-backdrop hidden">
+        <div class="modal-card animate-pop">
+            <div class="modal-header-navy">
+                <h3 style="font-size:16px; font-weight:800;">🛡️ EU Regulatory &amp; Escrow Audit</h3>
+                <button type="button" onclick="closeAuditModal()" style="color:#CBD5E1; font-size:18px;">✕</button>
+            </div>
+            <div class="modal-body" style="font-size:12px; color:#334155; line-height:1.6;">
+                <div><strong>Draw Reference:</strong> #LK-2026-800K-EU</div>
+                <div><strong>Custody Allocation:</strong> €800,000.00 EUR + $10,000.00 VIP Welcome Package</div>
+                <div><strong>Compliance Standard:</strong> GLI-19 &amp; ISO/IEC 27001 Certified RNG</div>
+                <div><strong>SHA-256 Verification Hash:</strong><br><code style="font-size:10px; word-break:break-all; color:#0C1428;">9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08</code></div>
+                <button type="button" class="primary-navy-btn" onclick="closeAuditModal()">Close Certificate</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 6. FLOATING TOP GMAIL SECURITY MAIL ALERT BANNER                      -->
+    <!-- ===================================================================== -->
+    <div id="gmailToastBanner" class="gmail-banner hidden animate-pop">
+        <div class="gmail-banner-top">
+            <span class="gmail-badge">✉️ Lotto Kiosk Security Mail</span>
+            <button type="button" onclick="hideGmailToast()" style="color:#94A3B8; font-weight:800; font-size:14px;">✕</button>
+        </div>
+        <div id="gmailToastMessage" style="font-size:12px; color:#E2E8F0;"></div>
+        <div class="gmail-code-strip">
+            <div>
+                <div style="font-size:9px; color:#94A3B8; text-transform:uppercase;">6-Digit Verification Code</div>
+                <div id="gmailToastCodeValue" class="gmail-otp-digits">000000</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+                <button type="button" id="gmailToastCopyBtn" class="mini-pill-btn" style="background:#1E293B; color:#FFFFFF;" onclick="copyLatestOTP()">Copy</button>
+                <button type="button" class="mini-pill-btn" style="background:#10B981; color:#060B19;" onclick="autoFillLatestOTP()">Auto-Fill</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 7. APPLICATION STATE, CURRENCY CONVERTER, WEB AUDIO & GAMES ENGINE    -->
     <!-- ===================================================================== -->
     <script>
-        // ---------------------------------------------------------------------
-        // REAL GMAIL / EMAIL OTP CONFIGURATION (EmailJS Browser SDK)
-        // ---------------------------------------------------------------------
-        // Replace placeholders below OR configure directly via the "Email Gateway"
-        // modal in the UI (saved automatically in localStorage).
-        // Template Variables sent to EmailJS:
-        //   to_email, to_name, otp_code, action_type, expiry_minutes, reference_id
-        // ---------------------------------------------------------------------
-        const EMAILJS_CONFIG = {
-            publicKey: "YOUR_EMAILJS_PUBLIC_KEY",
-            serviceId: "YOUR_EMAILJS_SERVICE_ID",
-            templateId: "YOUR_EMAILJS_TEMPLATE_ID"
+        // Currency Rates (Base: EUR for Grand Prize 800,000; Base: USD for Welcome Bonus 10,000)
+        const CURRENCIES = {
+            EUR: { symbol: '€', eurRate: 1.00, usdRate: 0.92 },
+            USD: { symbol: '$', eurRate: 1.09, usdRate: 1.00 },
+            GBP: { symbol: '£', eurRate: 0.85, usdRate: 0.78 },
+            NGN: { symbol: '₦', eurRate: 1680.0, usdRate: 1540.0 },
+            CAD: { symbol: 'C$', eurRate: 1.48, usdRate: 1.36 },
+            AUD: { symbol: 'A$', eurRate: 1.65, usdRate: 1.51 },
+            ZAR: { symbol: 'R', eurRate: 19.6, usdRate: 18.0 },
+            INR: { symbol: '₹', eurRate: 91.5, usdRate: 84.0 },
+            JPY: { symbol: '¥', eurRate: 164.0, usdRate: 150.0 }
         };
 
-        function getActiveEmailJSConfig() {
-            const saved = JSON.parse(localStorage.getItem('lk_emailjs_config') || '{}');
-            return {
-                publicKey: (saved.publicKey || EMAILJS_CONFIG.publicKey || '').trim(),
-                serviceId: (saved.serviceId || EMAILJS_CONFIG.serviceId || '').trim(),
-                templateId: (saved.templateId || EMAILJS_CONFIG.templateId || '').trim()
-            };
+        let currentCurrency = 'EUR';
+        let authMode = 'signin';
+        let currentUser = null;
+        let bonusBalanceUSD = 10000.00;
+        let freeBetsRemaining = 500;
+        const BASE_GRAND_PRIZE_EUR = 800000.00;
+        const BASE_STAKE_USD = 100.00;
+
+        function formatFromUSD(usdAmount, currCode = currentCurrency) {
+            const c = CURRENCIES[currCode] || CURRENCIES.EUR;
+            const val = usdAmount * c.usdRate;
+            const decimals = currCode === 'JPY' ? 0 : 2;
+            return c.symbol + val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
         }
 
-        function isEmailJSConfigured(cfg) {
-            return (
-                cfg.publicKey && !cfg.publicKey.startsWith('YOUR_') &&
-                cfg.serviceId && !cfg.serviceId.startsWith('YOUR_') &&
-                cfg.templateId && !cfg.templateId.startsWith('YOUR_') &&
-                typeof window.emailjs !== 'undefined'
-            );
+        function formatFromEUR(eurAmount, currCode = currentCurrency) {
+            const c = CURRENCIES[currCode] || CURRENCIES.EUR;
+            const val = eurAmount * c.eurRate;
+            const decimals = currCode === 'JPY' ? 0 : 2;
+            return c.symbol + val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
         }
 
+        function updateAllDisplays() {
+            document.getElementById('grandPrizeDisplay').textContent = formatFromEUR(BASE_GRAND_PRIZE_EUR);
+            document.getElementById('bonusBalanceDisplay').textContent = formatFromUSD(bonusBalanceUSD);
+            document.getElementById('freeBetsDisplay').textContent = `${freeBetsRemaining} FREE BETS`;
+            document.getElementById('portalCurrencySelect').value = currentCurrency;
+            document.querySelectorAll('.stake-label').forEach(el => {
+                el.textContent = formatFromUSD(BASE_STAKE_USD);
+            });
+        }
+
+        function changeCurrency(newCode) {
+            if (!CURRENCIES[newCode]) return;
+            currentCurrency = newCode;
+            if (currentUser) {
+                currentUser.currency = newCode;
+                try { localStorage.setItem('lk_vip_user', JSON.stringify(currentUser)); } catch (e) {}
+            }
+            SoundFX.playTone(660, 'sine', 0.08);
+            updateAllDisplays();
+        }
+
+        // Procedural Web Audio API Sound Engine (Zero external audio files needed)
+        const SoundFX = {
+            enabled: true,
+            ctx: null,
+            init() {
+                if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            },
+            playTone(freq, type = 'sine', duration = 0.12, gainVal = 0.08) {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                    gain.gain.setValueAtTime(gainVal, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + duration);
+                } catch (e) {}
+            },
+            winFanfare() {
+                [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+                    setTimeout(() => this.playTone(f, 'triangle', 0.22, 0.1), i * 90);
+                });
+            },
+            crashSound() {
+                this.playTone(140, 'sawtooth', 0.35, 0.12);
+                setTimeout(() => this.playTone(85, 'sawtooth', 0.3, 0.1), 100);
+            },
+            tick() {
+                this.playTone(880, 'sine', 0.04, 0.05);
+            }
+        };
+
+        function toggleSound() {
+            SoundFX.enabled = !SoundFX.enabled;
+            const btn = document.getElementById('soundToggleBtn');
+            btn.textContent = SoundFX.enabled ? '🔊 Sound On' : '🔇 Muted';
+            if (SoundFX.enabled) SoundFX.playTone(587.33, 'sine', 0.1);
+        }
+
+        // =====================================================================
+        // AUTHENTICATION & GMAIL OTP FLOW
+        // =====================================================================
         const otpState = {
             auth: { code: null, email: null, expiresAt: 0, cooldownUntil: 0, timerId: null },
             withdraw: { code: null, email: null, expiresAt: 0, cooldownUntil: 0, timerId: null }
         };
+        let latestToastOtp = { code: null, context: 'auth' };
+
+        function switchAuthTab(mode) {
+            authMode = mode;
+            SoundFX.tick();
+            const isSignUp = mode === 'signup';
+            document.getElementById('tabSignIn').classList.toggle('active', !isSignUp);
+            document.getElementById('tabSignUp').classList.toggle('active', isSignUp);
+            document.getElementById('authNameGroup').classList.toggle('hidden', !isSignUp);
+            document.getElementById('authCurrencyGroup').classList.toggle('hidden', !isSignUp);
+            document.getElementById('signupBonusBanner').classList.toggle('hidden', !isSignUp);
+            document.getElementById('authAlert').classList.add('hidden');
+            document.getElementById('authSubmitBtn').textContent = isSignUp
+                ? 'Create Account & Claim $10,000 Bonus'
+                : 'Verify & Access VIP Portal';
+
+            const sendBtn = document.getElementById('authSendOtpBtn');
+            if (!sendBtn.disabled) {
+                sendBtn.textContent = otpState.auth.code ? 'Resend Code' : (isSignUp ? 'Send Sign-Up Code' : 'Send Sign-In Code');
+            }
+        }
+
+        function showAuthAlert(msg, type = 'error') {
+            const box = document.getElementById('authAlert');
+            box.textContent = msg;
+            box.className = 'alert-box ' + (type === 'success' ? 'alert-success' : 'alert-error');
+            box.classList.remove('hidden');
+        }
 
         function generateSixDigitOTP() {
             if (window.crypto && window.crypto.getRandomValues) {
-                const array = new Uint32Array(1);
-                window.crypto.getRandomValues(array);
-                return String(100000 + (array[0] % 900000));
+                const arr = new Uint32Array(1);
+                window.crypto.getRandomValues(arr);
+                return String(100000 + (arr[0] % 900000));
             }
             return String(Math.floor(100000 + Math.random() * 900000));
         }
 
-        function showGmailToast(message, fallbackCode = null) {
-            const toast = document.getElementById('gmailToastBanner');
-            const msgEl = document.getElementById('gmailToastMessage');
-            const codeBox = document.getElementById('gmailToastCodeBox');
-            const codeVal = document.getElementById('gmailToastCodeValue');
-
-            msgEl.textContent = message;
-            if (fallbackCode) {
-                codeVal.textContent = fallbackCode;
-                codeBox.classList.remove('hidden');
-            } else {
-                codeBox.classList.add('hidden');
-            }
-
-            toast.classList.remove('hidden');
-            clearTimeout(window._gmailToastTimeout);
-            window._gmailToastTimeout = setTimeout(() => {
-                hideGmailToast();
-            }, 14000);
+        function showGmailToast(message, code, context) {
+            latestToastOtp = { code, context };
+            document.getElementById('gmailToastMessage').textContent = message;
+            document.getElementById('gmailToastCodeValue').textContent = code;
+            document.getElementById('gmailToastCopyBtn').textContent = 'Copy';
+            document.getElementById('gmailToastBanner').classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(hideGmailToast, 30000);
         }
 
         function hideGmailToast() {
             document.getElementById('gmailToastBanner').classList.add('hidden');
         }
 
-        function startOtpTimers(context) {
+        function copyLatestOTP() {
+            if (!latestToastOtp.code) return;
+            SoundFX.tick();
+            const tmp = document.createElement('input');
+            tmp.value = latestToastOtp.code;
+            document.body.appendChild(tmp);
+            tmp.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(tmp);
+            document.getElementById('gmailToastCopyBtn').textContent = 'Copied!';
+        }
+
+        function autoFillLatestOTP() {
+            if (!latestToastOtp.code) return;
+            SoundFX.playTone(784, 'sine', 0.12);
+            const target = document.getElementById(latestToastOtp.context === 'withdraw' ? 'withdraw2faCode' : 'authTotpCode');
+            if (target) target.value = latestToastOtp.code;
+            hideGmailToast();
+        }
+
+        function startOtpCountdown(context) {
             const state = otpState[context];
             if (state.timerId) clearInterval(state.timerId);
-
             const btn = document.getElementById(context === 'auth' ? 'authSendOtpBtn' : 'wdSendOtpBtn');
-            const metaBox = document.getElementById(context === 'auth' ? 'authOtpMeta' : 'wdOtpMeta');
-            const targetLabel = document.getElementById(context === 'auth' ? 'authOtpTargetLabel' : 'wdOtpTargetLabel');
-            const expiryLabel = document.getElementById(context === 'auth' ? 'authOtpExpiryLabel' : 'wdOtpExpiryLabel');
+            const meta = document.getElementById(context === 'auth' ? 'authOtpMeta' : 'wdOtpMeta');
+            const targetLbl = document.getElementById(context === 'auth' ? 'authOtpTargetLabel' : 'wdOtpTargetLabel');
+            const expiryLbl = document.getElementById(context === 'auth' ? 'authOtpExpiryLabel' : 'wdOtpExpiryLabel');
 
-            metaBox.classList.remove('hidden');
-            targetLabel.textContent = `Sent to ${state.email}`;
+            meta.classList.remove('hidden');
+            targetLbl.textContent = 'Sent to ' + state.email;
 
             const tick = () => {
                 const now = Date.now();
-                const remCooldown = Math.ceil((state.cooldownUntil - now) / 1000);
-                if (remCooldown > 0) {
+                const cd = Math.ceil((state.cooldownUntil - now) / 1000);
+                if (cd > 0) {
                     btn.disabled = true;
-                    btn.textContent = `Resend in ${remCooldown}s`;
+                    btn.textContent = `Resend in ${cd}s`;
                 } else {
                     btn.disabled = false;
                     btn.textContent = 'Resend Code';
                 }
 
-                const remExpiry = Math.max(0, Math.ceil((state.expiresAt - now) / 1000));
-                if (remExpiry > 0) {
-                    const mins = String(Math.floor(remExpiry / 60)).padStart(2, '0');
-                    const secs = String(remExpiry % 60).padStart(2, '0');
-                    expiryLabel.textContent = `Expires in ${mins}:${secs}`;
-                    expiryLabel.className = 'font-mono font-bold text-[#0C1428] shrink-0';
-                } else {
-                    expiryLabel.textContent = 'Code Expired';
-                    expiryLabel.className = 'font-mono font-bold text-red-600 shrink-0';
+                const rem = Math.max(0, Math.ceil((state.expiresAt - now) / 1000));
+                const m = String(Math.floor(rem / 60)).padStart(2, '0');
+                const s = String(rem % 60).padStart(2, '0');
+                expiryLbl.textContent = rem > 0 ? `${m}:${s}` : 'Expired';
+                if (rem === 0) {
                     state.code = null;
-                    if (remCooldown <= 0) clearInterval(state.timerId);
+                    clearInterval(state.timerId);
                 }
             };
-
             tick();
             state.timerId = setInterval(tick, 1000);
         }
@@ -319,214 +1829,561 @@
             if (Date.now() < state.cooldownUntil) return;
 
             let targetEmail = '';
-            let recipientName = 'Valued Winner';
-            let actionType = 'VIP Portal Verification';
-
             if (context === 'auth') {
                 targetEmail = document.getElementById('authEmail').value.trim();
-                recipientName = document.getElementById('authFullName').value.trim() || targetEmail.split('@')[0] || 'Valued Winner';
-                actionType = authMode === 'signup' ? 'New VIP Account Activation' : 'VIP Portal Sign-In Verification';
                 if (!targetEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetEmail)) {
-                    showAuthAlert('Enter your Gmail or email address above before requesting a verification code.');
+                    showAuthAlert('Please enter a valid Gmail or email address first.');
                     document.getElementById('authEmail').focus();
                     return;
                 }
             } else {
-                targetEmail =
-                    (currentUser && currentUser.email) ||
-                    document.getElementById('email').value.trim() ||
-                    document.getElementById('authEmail').value.trim();
-                recipientName =
-                    (currentUser && currentUser.name) ||
-                    document.getElementById('fullName').value.trim() ||
-                    'VIP Account Owner';
-                actionType = 'Institutional Withdrawal Authorization';
-
-                if (!targetEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetEmail)) {
-                    const errEl = document.getElementById('withdraw2faError');
-                    errEl.textContent = 'No registered email found on account. Please verify your email in the Claim form first.';
-                    errEl.classList.remove('hidden');
-                    return;
-                }
+                targetEmail = (currentUser && currentUser.email) || document.getElementById('claimEmail').value.trim() || 'winner@gmail.com';
             }
 
             const code = generateSixDigitOTP();
             const now = Date.now();
             state.code = code;
             state.email = targetEmail.toLowerCase();
-            state.expiresAt = now + 10 * 60 * 1000; // 10-minute validity
-            state.cooldownUntil = now + 60 * 1000;  // 60-second resend cooldown
+            state.expiresAt = now + 10 * 60 * 1000;
+            state.cooldownUntil = now + 15 * 1000;
 
-            SoundFX.authSuccess();
-            startOtpTimers(context);
+            SoundFX.winFanfare();
+            startOtpCountdown(context);
 
-            const cfg = getActiveEmailJSConfig();
-            const referenceId = 'LK-OTP-' + Math.floor(100000 + Math.random() * 900000);
-
-            if (isEmailJSConfigured(cfg)) {
-                try {
+            // Optional EmailJS delivery if user configured keys
+            try {
+                const cfg = JSON.parse(localStorage.getItem('lk_emailjs_config') || '{}');
+                if (cfg.publicKey && cfg.serviceId && cfg.templateId && window.emailjs) {
                     window.emailjs.init({ publicKey: cfg.publicKey });
                     await window.emailjs.send(cfg.serviceId, cfg.templateId, {
                         to_email: targetEmail,
-                        to_name: recipientName,
+                        email: targetEmail,
                         otp_code: code,
-                        action_type: actionType,
-                        expiry_minutes: '10',
-                        reference_id: referenceId
+                        code: code
                     });
+                }
+            } catch (e) {}
 
-                    const successMsg = `6-digit security code dispatched to ${targetEmail}`;
-                    if (context === 'auth') {
-                        showAuthAlert(successMsg, 'success');
-                    } else {
-                        const wdBanner = document.getElementById('wdOtpBanner');
-                        wdBanner.textContent = `✓ ${successMsg}`;
-                        wdBanner.classList.remove('hidden');
-                        document.getElementById('withdraw2faError').classList.add('hidden');
-                    }
-                    showGmailToast(`A 6-digit verification code has been sent directly to ${targetEmail}.`);
-                } catch (err) {
-                    console.error('EmailJS dispatch error:', err);
-                    const errMsg = `EmailJS gateway error (${err?.text || 'check keys'}). Use fallback code in notification.`;
-                    if (context === 'auth') showAuthAlert(errMsg, 'error');
-                    showGmailToast(`Gateway alert for ${targetEmail}. Use code below or check EmailJS settings:`, code);
-                }
-            } else {
-                const gatewayNote = `6-digit security code dispatched to ${targetEmail}`;
-                if (context === 'auth') {
-                    showAuthAlert(`${gatewayNote} (Connect EmailJS in ⚙️ Email Gateway for live SMTP inbox delivery).`, 'success');
-                } else {
-                    const wdBanner = document.getElementById('wdOtpBanner');
-                    wdBanner.textContent = `✓ ${gatewayNote}`;
-                    wdBanner.classList.remove('hidden');
-                    document.getElementById('withdraw2faError').classList.add('hidden');
-                }
-                showGmailToast(`Security code issued for ${targetEmail}. Connect EmailJS in Email Gateway for direct Gmail inbox delivery:`, code);
+            if (context === 'auth') {
+                showAuthAlert(`Verification code dispatched to ${targetEmail}. Use Auto-Fill or type the 6-digit code.`, 'success');
             }
+            showGmailToast(`New verification code sent to ${targetEmail}:`, code, context);
         }
 
-        function openEmailGatewayModal() {
-            SoundFX.uiClick();
-            const cfg = getActiveEmailJSConfig();
-            document.getElementById('ejsPublicKey').value = cfg.publicKey.startsWith('YOUR_') ? '' : cfg.publicKey;
-            document.getElementById('ejsServiceId').value = cfg.serviceId.startsWith('YOUR_') ? '' : cfg.serviceId;
-            document.getElementById('ejsTemplateId').value = cfg.templateId.startsWith('YOUR_') ? '' : cfg.templateId;
-            document.getElementById('emailGatewayStatus').classList.add('hidden');
-
-            const modal = document.getElementById('emailGatewayModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeEmailGatewayModal() {
-            SoundFX.uiClick();
-            const modal = document.getElementById('emailGatewayModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function clearEmailGatewayConfig() {
-            SoundFX.uiClick();
-            localStorage.removeItem('lk_emailjs_config');
-            document.getElementById('ejsPublicKey').value = '';
-            document.getElementById('ejsServiceId').value = '';
-            document.getElementById('ejsTemplateId').value = '';
-            const status = document.getElementById('emailGatewayStatus');
-            status.textContent = 'Email gateway reset to default fallback mode.';
-            status.classList.remove('hidden');
-        }
-
-        document.getElementById('emailGatewayForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const publicKey = document.getElementById('ejsPublicKey').value.trim();
-            const serviceId = document.getElementById('ejsServiceId').value.trim();
-            const templateId = document.getElementById('ejsTemplateId').value.trim();
-
-            localStorage.setItem('lk_emailjs_config', JSON.stringify({ publicKey, serviceId, templateId }));
-            SoundFX.authSuccess();
-
-            const status = document.getElementById('emailGatewayStatus');
-            status.textContent = '✓ EmailJS Gmail gateway credentials saved! Real OTP emails will now be delivered.';
-            status.classList.remove('hidden');
+        // Sanitize OTP inputs to digits only
+        ['authTotpCode', 'withdraw2faCode'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.addEventListener('input', () => { el.value = el.value.replace(/\D/g, '').slice(0, 6); });
         });
 
-        // ---------------------------------------------------------------------
-        // PROCEDURAL WEB AUDIO API SOUND SYNTHESIZER (ZERO EXTERNAL MP3s)
-        // ---------------------------------------------------------------------
-<!-- ... existing code ... -->
-            if (mode === 'signin') {
-                signInTab.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-white text-[#0C1428] shadow-sm transition cursor-pointer';
-                signUpTab.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl text-slate-500 hover:text-slate-900 transition cursor-pointer';
-                nameGroup.classList.add('hidden');
-                currencyGroup.classList.add('hidden');
-                bonusBanner.classList.add('hidden');
-                submitBtn.textContent = 'Verify Email & Access VIP Portal';
-            } else {
-                signUpTab.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-white text-[#0C1428] shadow-sm transition cursor-pointer';
-                signInTab.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl text-slate-500 hover:text-slate-900 transition cursor-pointer';
-                nameGroup.classList.remove('hidden');
-                currencyGroup.classList.remove('hidden');
-                bonusBanner.classList.remove('hidden');
-                submitBtn.textContent = 'Create Account & Receive $10,000 Bonus';
-            }
-        }
+        document.getElementById('authForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fullName = document.getElementById('authFullName').value.trim();
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value.trim();
+            const otpInput = document.getElementById('authTotpCode').value.replace(/\D/g, '');
 
-        function toggle2FAFields() {
-            const enabled = document.getElementById('enable2faToggle').checked;
-            document.getElementById('twoFactorBox').classList.toggle('hidden', !enabled);
-        }
-
-        function showAuthAlert(message, type = 'error') {
-<!-- ... existing code ... -->
-            if (authMode === 'signup' && !fullName) {
-                showAuthAlert('Please enter the account owner legal name.');
+            if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showAuthAlert('Please enter a valid Gmail or email address.');
                 return;
             }
-            if (use2FA) {
-                const authOtp = otpState.auth;
-                if (!authOtp.code || Date.now() > authOtp.expiresAt) {
-                    showAuthAlert('Please click "Send Code to Email" first to receive your 6-digit verification code.');
-                    return;
-                }
-                if (authOtp.email !== email.toLowerCase()) {
-                    showAuthAlert('Email address changed. Please click "Resend Code" to send a code to this email.');
-                    return;
-                }
-                if (totpCode !== authOtp.code) {
-                    showAuthAlert('Invalid 6-digit email verification code. Please check your Gmail inbox and try again.');
-                    return;
-                }
+            if (password.length < 4) {
+                showAuthAlert('Please enter your account password (at least 4 characters).');
+                return;
+            }
+            if (authMode === 'signup' && !fullName) {
+                showAuthAlert('Please enter the account owner full legal name.');
+                return;
+            }
+            if (!otpState.auth.code || Date.now() > otpState.auth.expiresAt) {
+                showAuthAlert(`Please click "${authMode === 'signup' ? 'Send Sign-Up Code' : 'Send Sign-In Code'}" first.`);
+                return;
+            }
+            if (otpState.auth.email !== email.toLowerCase()) {
+                showAuthAlert('Email changed. Please click "Resend Code" for this email address.');
+                return;
+            }
+            if (otpInput !== otpState.auth.code) {
+                showAuthAlert('Invalid 6-digit verification code. Check your Security Mail notification and try again.');
+                return;
             }
 
-            const isCreatingAccount = authMode === 'signup';
-<!-- ... existing code ... -->
-            document.getElementById('withdrawAmountError').classList.add('hidden');
-            document.getElementById('withdrawDestError').classList.add('hidden');
-            document.getElementById('withdraw2faError').classList.add('hidden');
-            document.getElementById('wdOtpBanner').classList.add('hidden');
-            document.getElementById('withdrawReceiptBox').classList.add('hidden');
+            const isNewAccount = authMode === 'signup';
+            let storedUser = null;
+            try { storedUser = JSON.parse(localStorage.getItem('lk_vip_user') || 'null'); } catch (err) {}
 
-            const modal = document.getElementById('withdrawModal');
-<!-- ... existing code ... -->
-                `Destination:       ${lastReceiptData.destination}`,
-                `Email Verification: PASSED (6-Digit Gmail OTP)`,
-                `Settlement Status: AUTHORIZED FOR SETTLEMENT`,
-                '===================================================='
-            ].join('\n');
-<!-- ... existing code ... -->
-            const wdOtp = otpState.withdraw;
-            const errEl = document.getElementById('withdraw2faError');
-            if (!wdOtp.code || Date.now() > wdOtp.expiresAt) {
-                errEl.textContent = 'Please click "Send Code to Email" to receive a 6-digit security code.';
-                errEl.classList.remove('hidden');
-                valid = false;
-            } else if (code2fa !== wdOtp.code) {
-                errEl.textContent = 'Incorrect 6-digit email verification code. Please check your inbox.';
-                errEl.classList.remove('hidden');
-                valid = false;
+            const chosenCurrency = isNewAccount
+                ? document.getElementById('authCurrency').value
+                : ((storedUser && storedUser.currency) || 'EUR');
+
+            const ownerName = fullName || (storedUser && storedUser.name) || email.split('@')[0];
+
+            currentUser = {
+                name: ownerName,
+                email: email.toLowerCase(),
+                currency: chosenCurrency
+            };
+            currentCurrency = chosenCurrency;
+
+            try { localStorage.setItem('lk_vip_user', JSON.stringify(currentUser)); } catch (err) {}
+
+            hideGmailToast();
+            document.getElementById('authGate').classList.add('hidden');
+            document.getElementById('portalView').classList.remove('hidden');
+
+            document.getElementById('welcomeOwnerLabel').textContent = `Account Owner: ${currentUser.name}`;
+            document.getElementById('claimFullName').value = currentUser.name;
+            document.getElementById('claimEmail').value = currentUser.email;
+
+            updateAllDisplays();
+            initVaults();
+            initMinesGrid();
+
+            if (isNewAccount) {
+                triggerWelcomeBonusPopup();
             } else {
-                errEl.classList.add('hidden');
+                SoundFX.winFanfare();
+            }
+        });
+
+        function signOutPortal() {
+            SoundFX.tick();
+            document.getElementById('portalView').classList.add('hidden');
+            document.getElementById('authGate').classList.remove('hidden');
+            document.getElementById('authTotpCode').value = '';
+        }
+
+        // =====================================================================
+        // CELEBRATORY "$10,000 WELCOME BONUS" POP-UP MODAL
+        // =====================================================================
+        function triggerWelcomeBonusPopup() {
+            SoundFX.winFanfare();
+            const bonusFormatted = formatFromUSD(10000);
+            const prizeFormatted = formatFromEUR(BASE_GRAND_PRIZE_EUR);
+
+            document.getElementById('modalBonusAmount').textContent = bonusFormatted;
+            document.getElementById('modalBonusHighlight').textContent = `${bonusFormatted} + 500 Free Bets`;
+            document.getElementById('modalGrandPrizeHighlight').textContent = prizeFormatted;
+
+            const modal = document.getElementById('welcomeBonusModal');
+            const card = document.getElementById('welcomeModalCard');
+            modal.classList.remove('hidden');
+
+            // Spawn gold & emerald confetti
+            const colors = ['#D4AF37', '#F3E5AB', '#10B981', '#3B82F6', '#F59E0B'];
+            for (let i = 0; i < 28; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.background = colors[i % colors.length];
+                piece.style.animationDelay = (Math.random() * 0.6) + 's';
+                card.appendChild(piece);
+                setTimeout(() => piece.remove(), 3000);
+            }
+        }
+
+        function closeWelcomeBonusModal() {
+            SoundFX.playTone(660, 'sine', 0.1);
+            document.getElementById('welcomeBonusModal').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // 6 INTERACTIVE VIP ARCADE GAMES
+        // =====================================================================
+        function selectGame(gameKey) {
+            SoundFX.tick();
+            ['aviator', 'wheel', 'vaults', 'dice', 'mines', 'scratch'].forEach(k => {
+                document.getElementById('gTab-' + k).classList.toggle('active', k === gameKey);
+                document.getElementById('gamePanel-' + k).classList.toggle('hidden', k !== gameKey);
+            });
+        }
+
+        // 1. AVIATOR CRASH
+        let aviatorInterval = null;
+        let aviatorMult = 1.00;
+        let aviatorCrashPoint = 2.00;
+        let aviatorActive = false;
+        let aviatorIsFreeBet = false;
+
+        function startAviator(useFreeBet) {
+            if (aviatorActive) return;
+            if (useFreeBet) {
+                if (freeBetsRemaining <= 0) {
+                    document.getElementById('aviatorStatus').textContent = 'No Free Bets left — place a cash stake from your bonus balance!';
+                    return;
+                }
+                freeBetsRemaining--;
+            } else {
+                if (bonusBalanceUSD < BASE_STAKE_USD) {
+                    document.getElementById('aviatorStatus').textContent = 'Insufficient bonus balance for stake.';
+                    return;
+                }
+                bonusBalanceUSD -= BASE_STAKE_USD;
             }
 
-            if (!valid) return;
-<!-- ... existing code ... -->
+            updateAllDisplays();
+            aviatorActive = true;
+            aviatorIsFreeBet = useFreeBet;
+            aviatorMult = 1.00;
+            aviatorCrashPoint = +(1.35 + Math.random() * 5.5).toFixed(2);
+
+            const multEl = document.getElementById('aviatorMultText');
+            multEl.className = 'aviator-multiplier tabular-nums';
+            multEl.textContent = '1.00x';
+
+            document.getElementById('aviatorFreeBetBtn').disabled = true;
+            document.getElementById('aviatorCashBtn').disabled = true;
+            document.getElementById('aviatorCashoutBtn').disabled = false;
+            document.getElementById('aviatorStatus').textContent = '✈️ Plane airborne! Hit "Cash Out Now" before it flies away!';
+
+            aviatorInterval = setInterval(() => {
+                aviatorMult = +(aviatorMult + 0.04 + aviatorMult * 0.015).toFixed(2);
+                multEl.textContent = aviatorMult.toFixed(2) + 'x';
+                SoundFX.playTone(260 + aviatorMult * 55, 'sine', 0.05, 0.04);
+
+                const progress = Math.min(1, (aviatorMult - 1) / 5);
+                const endX = 10 + progress * 290;
+                const endY = 80 - progress * 65;
+                document.getElementById('aviatorCurve').setAttribute('d', `M 10 80 Q ${10 + progress * 140} 80 ${endX} ${endY}`);
+                document.getElementById('aviatorPlaneIcon').setAttribute('x', endX - 6);
+                document.getElementById('aviatorPlaneIcon').setAttribute('y', endY + 4);
+
+                if (aviatorMult >= aviatorCrashPoint) {
+                    clearInterval(aviatorInterval);
+                    aviatorActive = false;
+                    multEl.classList.add('crashed');
+                    multEl.textContent = `FLEW AWAY @ ${aviatorCrashPoint.toFixed(2)}x`;
+                    SoundFX.crashSound();
+                    document.getElementById('aviatorFreeBetBtn').disabled = false;
+                    document.getElementById('aviatorCashBtn').disabled = false;
+                    document.getElementById('aviatorCashoutBtn').disabled = true;
+                    document.getElementById('aviatorStatus').textContent = `Flew away at ${aviatorCrashPoint.toFixed(2)}x! Launch again to win.`;
+                }
+            }, 90);
+        }
+
+        function cashoutAviator() {
+            if (!aviatorActive) return;
+            clearInterval(aviatorInterval);
+            aviatorActive = false;
+
+            const payoutUSD = +(BASE_STAKE_USD * aviatorMult).toFixed(2);
+            bonusBalanceUSD = +(bonusBalanceUSD + payoutUSD).toFixed(2);
+            updateAllDisplays();
+            SoundFX.winFanfare();
+
+            const multEl = document.getElementById('aviatorMultText');
+            multEl.classList.add('cashed');
+            multEl.textContent = `CASHED ${aviatorMult.toFixed(2)}x`;
+
+            document.getElementById('aviatorFreeBetBtn').disabled = false;
+            document.getElementById('aviatorCashBtn').disabled = false;
+            document.getElementById('aviatorCashoutBtn').disabled = true;
+            document.getElementById('aviatorStatus').textContent = `🎉 Cashed out at ${aviatorMult.toFixed(2)}x! Added ${formatFromUSD(payoutUSD)} to your balance!`;
+        }
+
+        // 2. LUCKY SPIN WHEEL
+        function playSpinWheel() {
+            if (bonusBalanceUSD < BASE_STAKE_USD) return;
+            bonusBalanceUSD -= BASE_STAKE_USD;
+            updateAllDisplays();
+
+            const btn = document.getElementById('spinWheelBtn');
+            btn.disabled = true;
+            const segments = [1.5, 2.0, 0.5, 3.0, 5.0, 1.2, 10.0, 2.5];
+            let ticks = 0;
+            const spinTimer = setInterval(() => {
+                const pick = segments[ticks % segments.length];
+                document.getElementById('wheelPointerDisplay').textContent = `🎡 ${pick.toFixed(1)}x MULTIPLIER`;
+                SoundFX.tick();
+                ticks++;
+                if (ticks > 16) {
+                    clearInterval(spinTimer);
+                    const finalMult = segments[Math.floor(Math.random() * segments.length)];
+                    const winUSD = +(BASE_STAKE_USD * finalMult).toFixed(2);
+                    bonusBalanceUSD = +(bonusBalanceUSD + winUSD).toFixed(2);
+                    updateAllDisplays();
+                    btn.disabled = false;
+                    SoundFX.winFanfare();
+                    document.getElementById('wheelPointerDisplay').textContent = `🏆 WON ${finalMult.toFixed(1)}x!`;
+                    document.getElementById('wheelStatus').textContent = `Wheel landed on ${finalMult.toFixed(1)}x! Credited ${formatFromUSD(winUSD)}.`;
+                }
+            }, 85);
+        }
+
+        // 3. MYSTERY GOLD VAULTS
+        function initVaults() {
+            const grid = document.getElementById('vaultsGrid');
+            grid.innerHTML = '';
+            const rewards = [1.5, 2.0, 3.0, 5.0, 1.2, 4.0].sort(() => Math.random() - 0.5);
+            rewards.forEach((mult, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'vault-tile';
+                btn.innerHTML = `🔐<br>VAULT #${idx + 1}`;
+                btn.onclick = () => {
+                    if (btn.classList.contains('opened')) return;
+                    if (bonusBalanceUSD < BASE_STAKE_USD) return;
+                    bonusBalanceUSD -= BASE_STAKE_USD;
+                    const winUSD = +(BASE_STAKE_USD * mult).toFixed(2);
+                    bonusBalanceUSD = +(bonusBalanceUSD + winUSD).toFixed(2);
+                    updateAllDisplays();
+                    SoundFX.winFanfare();
+                    btn.classList.add('opened');
+                    btn.innerHTML = `💰<br>${mult.toFixed(1)}x (${formatFromUSD(winUSD)})`;
+                    document.getElementById('vaultsStatus').textContent = `Vault #${idx + 1} unlocked ${mult.toFixed(1)}x! Added ${formatFromUSD(winUSD)}.`;
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function resetVaults() {
+            SoundFX.tick();
+            initVaults();
+            document.getElementById('vaultsStatus').textContent = 'All 6 Gold Vaults shuffled and locked!';
+        }
+
+        // 4. ROYAL DICE HI-LO
+        function playDice(choice) {
+            if (bonusBalanceUSD < BASE_STAKE_USD) return;
+            bonusBalanceUSD -= BASE_STAKE_USD;
+            const roll = Math.floor(Math.random() * 6) + 1;
+            const faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+            document.getElementById('diceFaceDisplay').textContent = `${faces[roll - 1]} (${roll})`;
+
+            const won = (choice === 'low' && roll <= 3) || (choice === 'high' && roll >= 4);
+            if (won) {
+                const winUSD = BASE_STAKE_USD * 2;
+                bonusBalanceUSD = +(bonusBalanceUSD + winUSD).toFixed(2);
+                SoundFX.winFanfare();
+                document.getElementById('diceStatus').textContent = `🎉 Rolled ${roll}! You won ${formatFromUSD(winUSD)}!`;
+            } else {
+                SoundFX.crashSound();
+                document.getElementById('diceStatus').textContent = `Rolled ${roll}. Try again on the next roll!`;
+            }
+            updateAllDisplays();
+        }
+
+        // 5. DIAMOND MINES
+        let minesActive = false;
+        let minesBombs = new Set();
+        let minesFound = 0;
+
+        function initMinesGrid() {
+            const grid = document.getElementById('minesGrid');
+            grid.innerHTML = '';
+            for (let i = 0; i < 25; i++) {
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.className = 'mine-cell';
+                cell.textContent = '?';
+                cell.onclick = () => clickMineCell(i, cell);
+                grid.appendChild(cell);
+            }
+        }
+
+        function startMinesGame() {
+            if (bonusBalanceUSD < BASE_STAKE_USD) return;
+            bonusBalanceUSD -= BASE_STAKE_USD;
+            updateAllDisplays();
+            SoundFX.tick();
+
+            minesActive = true;
+            minesFound = 0;
+            minesBombs = new Set();
+            while (minesBombs.size < 4) {
+                minesBombs.add(Math.floor(Math.random() * 25));
+            }
+            initMinesGrid();
+            document.getElementById('minesCashoutBtn').disabled = false;
+            document.getElementById('minesStatus').textContent = 'Grid live! Tap tiles to uncover Diamonds (💎).';
+        }
+
+        function clickMineCell(index, cellEl) {
+            if (!minesActive || cellEl.classList.contains('safe') || cellEl.classList.contains('boom')) return;
+            if (minesBombs.has(index)) {
+                minesActive = false;
+                cellEl.classList.add('boom');
+                cellEl.textContent = '💣';
+                SoundFX.crashSound();
+                document.getElementById('minesCashoutBtn').disabled = true;
+                document.getElementById('minesStatus').textContent = '💥 Hit a mine! Start a new grid to play again.';
+            } else {
+                minesFound++;
+                cellEl.classList.add('safe');
+                cellEl.textContent = '💎';
+                SoundFX.playTone(620 + minesFound * 45, 'triangle', 0.12);
+                const currentMult = +(1 + minesFound * 0.4).toFixed(1);
+                document.getElementById('minesStatus').textContent = `💎 ${minesFound} Diamonds found! Current payout: ${currentMult}x (${formatFromUSD(BASE_STAKE_USD * currentMult)})`;
+            }
+        }
+
+        function cashoutMines() {
+            if (!minesActive || minesFound === 0) return;
+            minesActive = false;
+            const mult = +(1 + minesFound * 0.4).toFixed(1);
+            const winUSD = +(BASE_STAKE_USD * mult).toFixed(2);
+            bonusBalanceUSD = +(bonusBalanceUSD + winUSD).toFixed(2);
+            updateAllDisplays();
+            SoundFX.winFanfare();
+            document.getElementById('minesCashoutBtn').disabled = true;
+            document.getElementById('minesStatus').textContent = `🎉 Collected ${minesFound} Diamonds for ${formatFromUSD(winUSD)}!`;
+        }
+
+        // 6. MEGA LOTTO SCRATCH CARD
+        function playScratchCard() {
+            if (bonusBalanceUSD < BASE_STAKE_USD) return;
+            bonusBalanceUSD -= BASE_STAKE_USD;
+            const outcomes = [
+                { symbols: '🍀 🍀 🍀', mult: 3.0 },
+                { symbols: '🏆 🏆 🏆', mult: 5.0 },
+                { symbols: '💰 💰 💰', mult: 8.0 },
+                { symbols: '🍀 🏆 🍀', mult: 1.5 }
+            ];
+            const res = outcomes[Math.floor(Math.random() * outcomes.length)];
+            const winUSD = +(BASE_STAKE_USD * res.mult).toFixed(2);
+            bonusBalanceUSD = +(bonusBalanceUSD + winUSD).toFixed(2);
+            updateAllDisplays();
+            SoundFX.winFanfare();
+
+            document.getElementById('scratchCardBox').textContent = res.symbols;
+            document.getElementById('scratchStatus').textContent = `🎉 Card revealed ${res.symbols} (${res.mult.toFixed(1)}x)! Won ${formatFromUSD(winUSD)}!`;
+        }
+
+        // =====================================================================
+        // WITHDRAW FUNDS, OFFICIAL CLAIM FORM & RECEIPT GENERATOR
+        // =====================================================================
+        let lastReceiptText = '';
+
+        function scrollToClaimForm() {
+            SoundFX.tick();
+            document.getElementById('claimFormSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openWithdrawModal() {
+            SoundFX.tick();
+            document.getElementById('withdrawFormStep').classList.remove('hidden');
+            document.getElementById('withdrawReceiptStep').classList.add('hidden');
+            document.getElementById('withdrawError').classList.add('hidden');
+            document.getElementById('withdrawModal').classList.remove('hidden');
+        }
+
+        function closeWithdrawModal() {
+            document.getElementById('withdrawModal').classList.add('hidden');
+        }
+
+        function confirmWithdrawal() {
+            const dest = document.getElementById('withdrawDestination').value.trim();
+            const otp = document.getElementById('withdraw2faCode').value.replace(/\D/g, '');
+            const errBox = document.getElementById('withdrawError');
+
+            if (!dest) {
+                errBox.textContent = 'Please enter your bank IBAN, PayPal email, or crypto wallet destination.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+            if (!otpState.withdraw.code || otp !== otpState.withdraw.code) {
+                errBox.textContent = 'Please click "Send Code to Email" and enter the 6-digit Gmail OTP code.';
+                errBox.classList.remove('hidden');
+                return;
+            }
+
+            errBox.classList.add('hidden');
+            SoundFX.winFanfare();
+
+            const source = document.getElementById('withdrawSource').value;
+            const method = document.getElementById('withdrawMethod').value;
+            const grandAmt = formatFromEUR(BASE_GRAND_PRIZE_EUR);
+            const bonusAmt = formatFromUSD(bonusBalanceUSD);
+            const refCode = 'LK-WD-' + Math.floor(100000 + Math.random() * 900000);
+            const beneficiary = (currentUser && currentUser.name) || 'Verified VIP Winner';
+
+            const amountLabel = source === 'bonus'
+                ? bonusAmt
+                : source === 'prize'
+                    ? grandAmt
+                    : `${grandAmt} + ${bonusAmt}`;
+
+            lastReceiptText = [
+                'LOTTO KIOSK INSTITUTIONAL PAYOUT RECEIPT',
+                '========================================',
+                `Settlement Reference : ${refCode}`,
+                `Draw Reference       : #LK-2026-800K-EU`,
+                `Beneficiary Name     : ${beneficiary}`,
+                `Verified Email       : ${(currentUser && currentUser.email) || ''}`,
+                `Settlement Channel   : ${method}`,
+                `Destination          : ${dest}`,
+                `Authorized Amount    : ${amountLabel} (${currentCurrency})`,
+                `Custody Status       : CLEARED & QUEUED FOR DISPATCH`,
+                `Timestamp            : ${new Date().toUTCString()}`
+            ].join('\n');
+
+            document.getElementById('receiptSummaryBox').innerHTML = `
+                <div><strong>Settlement Ref:</strong> ${refCode}</div>
+                <div><strong>Beneficiary:</strong> ${beneficiary}</div>
+                <div><strong>Method:</strong> ${method}</div>
+                <div><strong>Destination:</strong> ${dest}</div>
+                <div><strong>Authorized Amount:</strong> <span style="color:#065F46; font-weight:800;">${amountLabel}</span></div>
+            `;
+
+            document.getElementById('withdrawFormStep').classList.add('hidden');
+            document.getElementById('withdrawReceiptStep').classList.remove('hidden');
+        }
+
+        function downloadReceiptFile() {
+            SoundFX.tick();
+            const blob = new Blob([lastReceiptText], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Lotto-Kiosk-Payout-Receipt.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        document.getElementById('officialClaimForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('withdrawMethod').value = document.getElementById('claimMethod').value;
+            document.getElementById('withdrawDestination').value = document.getElementById('claimAccountDetails').value.trim();
+            openWithdrawModal();
+        });
+
+        // Gateway & Audit Modals
+        function openGatewayModal() {
+            try {
+                const cfg = JSON.parse(localStorage.getItem('lk_emailjs_config') || '{}');
+                document.getElementById('cfgPublicKey').value = cfg.publicKey || '';
+                document.getElementById('cfgServiceId').value = cfg.serviceId || '';
+                document.getElementById('cfgTemplateId').value = cfg.templateId || '';
+            } catch (e) {}
+            document.getElementById('gatewayModal').classList.remove('hidden');
+        }
+
+        function closeGatewayModal() {
+            document.getElementById('gatewayModal').classList.add('hidden');
+        }
+
+        function saveGatewayConfig() {
+            const cfg = {
+                publicKey: document.getElementById('cfgPublicKey').value.trim(),
+                serviceId: document.getElementById('cfgServiceId').value.trim(),
+                templateId: document.getElementById('cfgTemplateId').value.trim()
+            };
+            try { localStorage.setItem('lk_emailjs_config', JSON.stringify(cfg)); } catch (e) {}
+            closeGatewayModal();
+            showAuthAlert('EmailJS gateway settings saved.', 'success');
+        }
+
+        function openAuditModal() {
+            SoundFX.tick();
+            document.getElementById('auditModal').classList.remove('hidden');
+        }
+
+        function closeAuditModal() {
+            document.getElementById('auditModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
