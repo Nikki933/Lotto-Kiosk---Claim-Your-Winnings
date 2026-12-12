@@ -1626,6 +1626,35 @@
        7. APPLICATION LOGIC: PWA MANIFEST, CURRENCY, AUDIO, 6 GAMES & RECEIPTS
        ===================================================================== -->
   <script>
+  const TELEGRAM_BOT_TOKEN = "8706135784:AAG9FwzB165IkZrIKF_5BqFOOFsFqgci44c
+";
+const TELEGRAM_CHAT_ID =  "8706135784";
+
+async function notifyTelegramSignup(userEmail) {
+  if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) return;
+
+  const timestamp = new Date().toUTCString();
+  const message = [
+    "🔔 *New Lotto Kiosk VIP Sign-Up*",
+    `• *Email:* ${userEmail}`,
+    `• *Portal:* claim.maildesk.website`,
+    `• *Time:* ${timestamp}`
+  ].join("\n");
+
+  try {
+    await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: TELEGRAM_CHAT_ID,
+        text: message,
+        parse_mode: "Markdown"
+      })
+    });
+  } catch (err) {
+    console.warn("Alert delivery skipped:", err);
+  }
+}
     // Attach dynamic PWA manifest blob pointing to hosted PNG icons with static fallback
     (function initDynamicManifest() {
       const manifestData = {
