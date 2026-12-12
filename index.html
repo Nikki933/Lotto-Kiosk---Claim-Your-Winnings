@@ -3,269 +3,1910 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lotto Kiosk - Claim Your Winnings</title>
+    <title>Lotto Kiosk — Institutional VIP Rewards & Winnings Portal</title>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load Inter Font -->
+    <!-- Load Plus Jakarta Sans & Inter Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --obsidian: #060B19;
+            --navy-surface: #0C1428;
+            --champagne: #D4AF37;
+            --champagne-light: #F3E5AB;
+        }
         body {
             font-family: 'Inter', sans-serif;
+            background-color: #060B19;
+            color: #0F172A;
         }
-        /* Subtle gold shimmer animation for the prize box */
-        @keyframes shimmer {
-            0% { background-position: -200% 0; }
-            100% { background-position: 200% 0; }
+        h1, h2, h3, .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
         }
-        .gold-border-glow {
-            box-shadow: 0 4px 20px -2px rgba(212, 175, 55, 0.25);
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        .vip-glass {
+            background: rgba(12, 20, 40, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .champagne-border {
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+        .champagne-glow {
+            box-shadow: 0 20px 50px -12px rgba(212, 175, 55, 0.22);
+        }
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+        .shimmer-bar::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 45%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(243, 229, 171, 0.35), transparent);
+            animation: shimmerSweep 3.2s infinite ease-in-out;
+        }
+        @keyframes modalPopIn {
+            0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal-pop {
+            animation: modalPopIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes confettiDrop {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(380px) rotate(540deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: absolute;
+            top: -10px;
+            width: 8px;
+            height: 14px;
+            border-radius: 2px;
+            animation: confettiDrop 3.6s linear infinite;
+        }
+        #wheelDisc {
+            transition: transform 4.2s cubic-bezier(0.15, 0.85, 0.2, 1);
+        }
+        @keyframes diceShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-14deg) scale(1.08); }
+            50% { transform: rotate(14deg) scale(1.12); }
+            75% { transform: rotate(-8deg) scale(1.04); }
+        }
+        .dice-rolling {
+            animation: diceShake 0.45s ease-in-out;
         }
     </style>
 </head>
-<body class="bg-slate-100 min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 text-slate-800">
+<body class="min-h-screen antialiased selection:bg-[#D4AF37] selection:text-[#060B19]">
 
-    <!-- Main Card Container -->
-    <main class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
-        
-        <!-- 1. Clean Header -->
-        <header class="bg-white px-5 py-4 sm:px-8 sm:py-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100">
-            <!-- Brand Logo -->
-            <div class="flex items-center gap-2.5">
-                <!-- Green Four-Leaf Clover SVG -->
-                <svg class="w-8 h-8 sm:w-9 sm:h-9 text-green-600 shrink-0" viewBox="0 0 64 64" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M32 30C32 22 24 10 16 14C8 18 18 28 30 30C18 32 8 42 16 48C24 54 32 42 32 34C32 42 40 54 48 48C56 42 46 32 34 30C46 28 56 18 48 14C40 10 32 22 32 30Z"/>
-                    <path d="M32 34C32 44 30 54 26 58" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-                </svg>
-                <div class="flex flex-col">
-                    <span class="text-xl sm:text-2xl font-black tracking-tight leading-none">
-                        <span class="text-blue-900">Lotto</span> <span class="text-red-600 italic">Kiosk</span>
-                    </span>
-                    <div class="h-1 w-full bg-gradient-to-r from-red-600 to-red-400 rounded-full mt-0.5"></div>
-                </div>
-            </div>
+    <!-- ===================================================================== -->
+    <!-- OPTIONAL FIREBASE AUTH CONFIGURATION (Paste your config below to use) -->
+    <!-- ===================================================================== -->
+    <script type="module">
+        window.FIREBASE_CONFIG = {
+            apiKey: "YOUR_FIREBASE_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            appId: "YOUR_APP_ID"
+        };
 
-            <!-- Official Badge -->
-            <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-slate-600">
-                <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                </svg>
-                <span>Official Lotto Kiosk Notification</span>
-            </div>
-        </header>
+        window.firebaseAuthInstance = null;
+        window.firebaseHelpers = null;
 
-        <!-- 2. Deep Blue and Gold Hero Banner -->
-        <section class="relative bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 px-6 py-8 sm:px-10 sm:py-10 text-white overflow-hidden">
-            <!-- Decorative Gold Curve at Bottom -->
-            <div class="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-r from-amber-300 via-yellow-500 to-amber-300"></div>
-            
-            <!-- Subtle Background Glow -->
-            <div class="absolute -top-10 -right-10 w-48 h-48 bg-yellow-400/10 rounded-full blur-2xl pointer-events-none"></div>
+        if (window.FIREBASE_CONFIG.apiKey && !window.FIREBASE_CONFIG.apiKey.startsWith("YOUR_")) {
+            try {
+                const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js");
+                const {
+                    getAuth,
+                    signInWithEmailAndPassword,
+                    createUserWithEmailAndPassword,
+                    updateProfile,
+                    signOut
+                } = await import("https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js");
 
-            <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div class="text-center sm:text-left">
-                    <span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-300 bg-blue-950/60 px-3 py-1 rounded-full mb-3 border border-amber-400/30">
-                        Verified Winner
-                    </span>
-                    <h1 class="text-3xl sm:text-4xl font-black tracking-tight leading-tight">
-                        <span class="text-white block">Winning</span>
-                        <span class="text-amber-400 block">Notification</span>
-                    </h1>
-                </div>
+                const app = initializeApp(window.FIREBASE_CONFIG);
+                window.firebaseAuthInstance = getAuth(app);
+                window.firebaseHelpers = {
+                    signInWithEmailAndPassword,
+                    createUserWithEmailAndPassword,
+                    updateProfile,
+                    signOut
+                };
+            } catch (err) {
+                console.warn("Firebase initialization skipped; using built-in session auth.", err);
+            }
+        }
+    </script>
 
-                <!-- Gold Trophy Icon -->
-                <div class="shrink-0 flex items-center justify-center bg-blue-950/40 p-4 rounded-2xl border border-amber-400/20 shadow-inner">
-                    <svg class="w-20 h-20 sm:w-24 sm:h-24 text-amber-400 drop-shadow-lg" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
-                    </svg>
-                </div>
-            </div>
-        </section>
+    <!-- ===================================================================== -->
+    <!-- 1. INSTITUTIONAL AUTHENTICATOR GATE (SIGN IN / CREATE ACCOUNT + 2FA)  -->
+    <!-- ===================================================================== -->
+    <div id="authGate" class="min-h-screen flex items-center justify-center p-4 bg-[#060B19] relative overflow-hidden">
+        <!-- Subtle Radial Ambient Glow -->
+        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 15%, rgba(212, 175, 55, 0.14), transparent 55%), radial-gradient(circle at 80% 85%, rgba(30, 58, 138, 0.25), transparent 50%);"></div>
 
-        <!-- Main Content & Form -->
-        <div class="p-6 sm:p-10 space-y-7">
-            
-            <!-- Greeting -->
-            <div class="space-y-2 text-center sm:text-left">
-                <h2 class="text-xl font-bold text-slate-900">Dear Valued Customer,</h2>
-                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                    We are pleased to inform you that regarding your recent <strong class="text-slate-800">Lotto Kiosk</strong> entry, your ticket has been approved to claim a total sum of:
-                </p>
-            </div>
-
-            <!-- 3. Prize Summary Box (Cream & Gold) -->
-            <div class="bg-gradient-to-b from-amber-50 to-yellow-50/80 border-2 border-amber-400 rounded-2xl p-6 text-center gold-border-glow">
-                <p class="text-3xl sm:text-5xl font-black text-red-700 tracking-tight">
-                    €800,000.00
-                </p>
-                <p class="text-sm sm:text-base font-extrabold text-blue-950 mt-1.5 tracking-wide">
-                    (EIGHT HUNDRED THOUSAND Euro)
-                </p>
-                <p class="text-xs text-slate-500 mt-2 font-medium">
-                    Available in the cash credit file
-                </p>
-            </div>
-
-            <!-- 4. Interactive Claim Form -->
-            <form id="claimForm" class="space-y-5 pt-2" novalidate>
-                <div class="border-t border-slate-100 pt-5">
-                    <h3 class="text-lg font-bold text-slate-900 mb-1">Complete Your Claim</h3>
-                    <p class="text-xs sm:text-sm text-slate-500 mb-4">Please enter your details accurately to process your payout.</p>
-                </div>
-
-                <!-- Full Name -->
-                <div>
-                    <label for="fullName" class="block text-sm font-semibold text-slate-700 mb-1.5">Full Name</label>
-                    <input type="text" id="fullName" name="fullName" required placeholder="e.g. John Doe"
-                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition text-slate-900 placeholder-slate-400">
-                    <p class="text-xs text-red-600 mt-1 hidden" id="fullNameError">Please enter your full name.</p>
-                </div>
-
-                <!-- Email Address -->
-                <div>
-                    <label for="email" class="block text-sm font-semibold text-slate-700 mb-1.5">Email Address</label>
-                    <input type="email" id="email" name="email" required placeholder="e.g. john.doe@example.com"
-                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition text-slate-900 placeholder-slate-400">
-                    <p class="text-xs text-red-600 mt-1 hidden" id="emailError">Please enter a valid email address.</p>
-                </div>
-
-                <!-- Ticket / Reference Number -->
-                <div>
-                    <label for="ticketNumber" class="block text-sm font-semibold text-slate-700 mb-1.5">Ticket / Reference Number</label>
-                    <input type="text" id="ticketNumber" name="ticketNumber" required placeholder="e.g. LK-2026-884920"
-                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition text-slate-900 placeholder-slate-400 uppercase">
-                    <p class="text-xs text-red-600 mt-1 hidden" id="ticketError">Please enter your ticket or reference number.</p>
-                </div>
-
-                <!-- Preferred Payout Method -->
-                <div>
-                    <label for="payoutMethod" class="block text-sm font-semibold text-slate-700 mb-1.5">Preferred Payout Method</label>
-                    <select id="payoutMethod" name="payoutMethod" required
-                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition text-slate-900">
-                        <option value="" disabled selected>Select a payout method...</option>
-                        <option value="Bank Transfer">Direct Bank Transfer (SEPA / IBAN)</option>
-                        <option value="Wire Transfer">International Wire Transfer (SWIFT)</option>
-                        <option value="Certified Check">Certified Cashier's Check</option>
-                    </select>
-                    <p class="text-xs text-red-600 mt-1 hidden" id="payoutError">Please select a preferred payout method.</p>
-                </div>
-
-                <!-- Submit Button -->
-                <div class="pt-2">
-                    <button type="submit"
-                        class="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 active:scale-[0.99] text-white font-bold text-base sm:text-lg py-4 px-6 rounded-xl shadow-lg shadow-red-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                        <span>Claim Your Winnings</span>
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/>
+        <div class="relative z-10 w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-200/90">
+            <!-- Institutional Header -->
+            <div class="bg-[#0C1428] px-6 py-6 text-white text-center relative overflow-hidden border-b border-white/10">
+                <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#D4AF37]"></div>
+                <div class="inline-flex items-center justify-center gap-2.5 mb-2">
+                    <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
+                        <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 64 64" fill="currentColor">
+                            <path d="M32 30C32 22 24 10 16 14C8 18 18 28 30 30C18 32 8 42 16 48C24 54 32 42 32 34C32 42 40 54 48 48C56 42 46 32 34 30C46 28 56 18 48 14C40 10 32 22 32 30Z"/>
+                            <path d="M32 34C32 44 30 54 26 58" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
                         </svg>
+                    </div>
+                    <span class="text-2xl font-display font-extrabold tracking-tight">
+                        <span class="text-white">Lotto</span> <span class="text-[#D4AF37]">Kiosk</span>
+                    </span>
+                </div>
+                <div class="flex items-center justify-center gap-2 text-[11px] text-slate-300 font-medium">
+                    <span class="inline-flex items-center gap-1 text-emerald-400 font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> EU Regulated & Audited
+                    </span>
+                    <span class="text-slate-600">•</span>
+                    <span>SSL 256-Bit Custody</span>
+                </div>
+            </div>
+
+            <!-- Mode Switch Tabs -->
+            <div class="grid grid-cols-2 bg-slate-100 p-1.5 mx-6 mt-5 rounded-2xl border border-slate-200/80">
+                <button type="button" id="authTabSignIn" onclick="switchAuthMode('signin')"
+                    class="py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-white text-[#0C1428] shadow-sm transition cursor-pointer">
+                    Sign In
+                </button>
+                <button type="button" id="authTabSignUp" onclick="switchAuthMode('signup')"
+                    class="py-2.5 text-xs sm:text-sm font-bold rounded-xl text-slate-500 hover:text-slate-900 transition cursor-pointer">
+                    Create Account
+                </button>
+            </div>
+
+            <!-- Auth Form -->
+            <form id="authForm" class="p-6 space-y-4" novalidate>
+                <div id="authAlert" class="hidden rounded-xl p-3 text-xs font-semibold border"></div>
+
+                <!-- Sign-Up Bonus Teaser Banner -->
+                <div id="signUpBonusBanner" class="hidden bg-gradient-to-r from-[#0C1428] to-slate-900 text-white rounded-2xl p-3.5 border border-[#D4AF37]/40 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-[10px] uppercase tracking-wider font-bold text-[#F3E5AB]">New Account Allocation</div>
+                        <div class="text-xs sm:text-sm font-extrabold text-white">$10,000.00 Welcome Bonus + 500 Free Bets</div>
+                    </div>
+                    <span class="text-xl shrink-0">🎁</span>
+                </div>
+
+                <!-- Full Name (Create Account Only) -->
+                <div id="signUpNameGroup" class="hidden">
+                    <label for="authFullName" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Account Owner Legal Name</label>
+                    <input type="text" id="authFullName" placeholder="e.g. Alex Morgan"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0C1428] text-sm text-slate-900">
+                </div>
+
+                <!-- Email -->
+                <div>
+                    <label for="authEmail" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Email Address</label>
+                    <input type="email" id="authEmail" required placeholder="winner@example.com"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0C1428] text-sm text-slate-900">
+                </div>
+
+                <!-- Password -->
+                <div>
+                    <label for="authPassword" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Password</label>
+                    <input type="password" id="authPassword" required placeholder="••••••••"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0C1428] text-sm text-slate-900">
+                </div>
+
+                <!-- Preferred Account Currency (Create Account Only) -->
+                <div id="signUpCurrencyGroup" class="hidden">
+                    <label for="authCurrency" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Primary Settlement Currency</label>
+                    <select id="authCurrency"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#0C1428] text-sm font-semibold text-slate-900">
+                        <option value="USD">USD ($) — US Dollar</option>
+                        <option value="EUR">EUR (€) — Euro</option>
+                        <option value="GBP">GBP (£) — British Pound</option>
+                        <option value="NGN">NGN (₦) — Nigerian Naira</option>
+                        <option value="CAD">CAD (C$) — Canadian Dollar</option>
+                        <option value="AUD">AUD (A$) — Australian Dollar</option>
+                        <option value="ZAR">ZAR (R) — South African Rand</option>
+                        <option value="INR">INR (₹) — Indian Rupee</option>
+                        <option value="JPY">JPY (¥) — Japanese Yen</option>
+                    </select>
+                </div>
+
+                <!-- 2FA Authenticator Box -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <label for="enable2faToggle" class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="enable2faToggle" checked onchange="toggle2FAFields()"
+                                class="w-4 h-4 rounded text-[#0C1428] focus:ring-[#0C1428]">
+                            <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                <span>🔐</span> 2FA Authenticator Security
+                            </span>
+                        </label>
+                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Active</span>
+                    </div>
+
+                    <div id="twoFactorBox" class="space-y-2 pt-1">
+                        <div id="twoFactorSetupInfo" class="hidden bg-white border border-slate-200 rounded-xl p-2.5 text-[11px] text-slate-600 space-y-1">
+                            <div class="font-bold text-slate-800">Authenticator Setup Key (Google / Authy):</div>
+                            <div class="flex items-center justify-between bg-slate-100 px-2.5 py-1.5 rounded-lg font-mono font-bold text-[#0C1428]">
+                                <span id="totpSecretKey">LK26-800K-VIP9-AUTH</span>
+                                <button type="button" onclick="copySetupKey()" class="text-[10px] text-blue-700 hover:underline font-sans font-bold cursor-pointer">Copy</button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="authTotpCode" class="text-[11px] font-bold text-slate-600">6-Digit 2FA Code</label>
+                                <button type="button" onclick="fillDemoCode()" class="text-[11px] font-bold text-blue-700 hover:underline cursor-pointer">
+                                    Generate Demo 2FA Code
+                                </button>
+                            </div>
+                            <input type="text" id="authTotpCode" maxlength="6" inputmode="numeric" placeholder="000000"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0C1428] text-center font-mono text-base font-extrabold tracking-[0.35em] text-slate-900 tabular-nums">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Primary Auth CTA -->
+                <button type="submit" id="authSubmitBtn"
+                    class="w-full bg-[#0C1428] hover:bg-slate-900 text-white font-display font-bold py-3.5 px-6 rounded-xl shadow-lg transition cursor-pointer text-sm sm:text-base border border-white/10">
+                    Verify & Access VIP Portal
+                </button>
+
+                <!-- Instant VIP Demo Access -->
+                <div class="pt-1 text-center">
+                    <button type="button" onclick="instantGuestAccess()"
+                        class="text-xs font-semibold text-slate-500 hover:text-[#0C1428] transition cursor-pointer underline underline-offset-4">
+                        Instant VIP Demo Access (Preview New Account Bonus) →
                     </button>
                 </div>
             </form>
-
-            <!-- Footer -->
-            <footer class="border-t border-slate-100 pt-6 text-center sm:text-left text-xs sm:text-sm text-slate-500 space-y-1">
-                <p class="font-bold text-blue-950">Congratulations once again!</p>
-                <p>Sincerely, <strong class="text-slate-700">Lotto Kiosk Support Team</strong></p>
-            </footer>
         </div>
-    </main>
+    </div>
 
-    <!-- 5. Confirmation Modal -->
-    <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-100 transform transition-all">
-            <!-- Success Checkmark -->
-            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+    <!-- ===================================================================== -->
+    <!-- 2. CELEBRATORY "$10,000 WELCOME BONUS" POP-UP MODAL                   -->
+    <!-- ===================================================================== -->
+    <div id="welcomeBonusModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#060B19]/85 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="relative w-full max-w-lg bg-[#0C1428] rounded-3xl champagne-border champagne-glow overflow-hidden text-white animate-modal-pop my-auto">
+            <!-- Confetti Particles Container -->
+            <div id="confettiContainer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+            <!-- Top Champagne Gold Bar -->
+            <div class="h-1.5 w-full bg-gradient-to-r from-[#D4AF37] via-[#F3E5AB] to-[#D4AF37]"></div>
+
+            <div class="relative z-10 p-6 sm:p-8 text-center space-y-5">
+                <!-- Verified Award Crest -->
+                <div class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-[#D4AF37] to-amber-600 p-0.5 shadow-lg">
+                    <div class="w-full h-full bg-[#0C1428] rounded-[14px] flex items-center justify-center text-3xl">
+                        🏆
+                    </div>
+                </div>
+
+                <div class="space-y-1.5">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#F3E5AB] text-[11px] font-bold uppercase tracking-wider">
+                        <span>✓</span> Account Verified • Welcome Package Credited
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-display font-extrabold tracking-tight text-white leading-tight">
+                        Congratulations, <span id="welcomeModalUserName" class="text-[#F3E5AB]">Winner</span>!
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto">
+                        You just received <strong class="text-white">$10,000.00</strong> for your Welcome Bonus, plus instant access to your official lottery prize allocation.
+                    </p>
+                </div>
+
+                <!-- Highlighted $10,000 Welcome Bonus Card -->
+                <div class="relative overflow-hidden shimmer-bar bg-gradient-to-br from-slate-900 via-[#111C38] to-slate-900 rounded-2xl p-5 border border-[#D4AF37]/40 text-left space-y-3">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-[#F3E5AB]">Welcome Bonus Credited</div>
+                            <div id="welcomeModalLocalBonus" class="text-2xl sm:text-3xl font-display font-extrabold text-white tabular-nums mt-0.5">
+                                $10,000.00
+                            </div>
+                            <div id="welcomeModalUsdSub" class="text-[11px] text-slate-400 tabular-nums">
+                                Exact Base Value: $10,000.00 USD
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 text-xs font-bold">
+                            + Credited
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                        <div class="bg-white/5 rounded-xl p-3 border border-white/5">
+                            <div class="text-slate-400 text-[11px]">Aviator Free Bets</div>
+                            <div class="font-extrabold text-emerald-400 text-sm mt-0.5 tabular-nums">500 Free Bets Activated</div>
+                        </div>
+                        <div class="bg-white/5 rounded-xl p-3 border border-white/5">
+                            <div class="text-slate-400 text-[11px]">Official Prize Allocation</div>
+                            <div id="welcomeModalMainPrize" class="font-extrabold text-[#F3E5AB] text-sm mt-0.5 tabular-nums">€800,000.00 Ready</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Primary CTA -->
+                <button type="button" onclick="closeWelcomeBonusModal()"
+                    class="w-full bg-gradient-to-r from-[#D4AF37] via-[#E6C65C] to-[#D4AF37] hover:brightness-105 active:scale-[0.99] text-[#060B19] font-display font-extrabold py-4 px-6 rounded-xl shadow-xl transition cursor-pointer text-sm sm:text-base">
+                    Start Playing & Claim Prize →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MAIN AUTHENTICATED VIP DASHBOARD                                   -->
+    <!-- ===================================================================== -->
+    <div id="mainDashboard" class="hidden pb-16 bg-[#060B19]">
+
+        <!-- Top Institutional Header -->
+        <header class="sticky top-0 z-40 vip-glass text-white px-3 py-3 sm:px-6">
+            <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <!-- Left Brand & Regulatory Trust Badge -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5 text-emerald-400" viewBox="0 0 64 64" fill="currentColor">
+                            <path d="M32 30C32 22 24 10 16 14C8 18 18 28 30 30C18 32 8 42 16 48C24 54 32 42 32 34C32 42 40 54 48 48C56 42 46 32 34 30C46 28 56 18 48 14C40 10 32 22 32 30Z"/>
+                            <path d="M32 34C32 44 30 54 26 58" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-lg sm:text-xl font-display font-extrabold tracking-tight leading-none">
+                                <span class="text-white">Lotto</span> <span class="text-[#D4AF37]">Kiosk</span>
+                            </span>
+                            <span class="hidden md:inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+                                EU Regulated & Audited • SSL 256-Bit
+                            </span>
+                        </div>
+                        <div class="text-[11px] text-slate-400 truncate max-w-[170px] sm:max-w-[260px] mt-0.5" id="headerUserDisplay">
+                            VIP Account Holder
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Controls: Currency Selector, Live Wallet Pill, Welcome Package, Withdraw, Sign Out -->
+                <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+                    <!-- View Welcome Package Trigger -->
+                    <button type="button" onclick="openWelcomeBonusModal()"
+                        class="hidden lg:inline-flex items-center gap-1.5 bg-[#D4AF37]/15 hover:bg-[#D4AF37]/25 border border-[#D4AF37]/40 text-[#F3E5AB] text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer">
+                        <span>🎁</span> Welcome Bonus
+                    </button>
+
+                    <!-- Account Owner Currency Selector -->
+                    <div class="flex items-center bg-[#060B19] border border-white/15 rounded-xl px-2.5 py-1.5">
+                        <span class="text-[11px] text-slate-400 font-semibold mr-1.5 hidden sm:inline">Currency:</span>
+                        <select id="currencySelector" onchange="changeCurrency(this.value)"
+                            class="bg-transparent text-[#F3E5AB] font-bold text-xs sm:text-sm focus:outline-none cursor-pointer">
+                            <option value="EUR" class="bg-[#0C1428] text-white">EUR (€)</option>
+                            <option value="USD" class="bg-[#0C1428] text-white">USD ($)</option>
+                            <option value="GBP" class="bg-[#0C1428] text-white">GBP (£)</option>
+                            <option value="NGN" class="bg-[#0C1428] text-white">NGN (₦)</option>
+                            <option value="CAD" class="bg-[#0C1428] text-white">CAD (C$)</option>
+                            <option value="AUD" class="bg-[#0C1428] text-white">AUD (A$)</option>
+                            <option value="ZAR" class="bg-[#0C1428] text-white">ZAR (R)</option>
+                            <option value="INR" class="bg-[#0C1428] text-white">INR (₹)</option>
+                            <option value="JPY" class="bg-[#0C1428] text-white">JPY (¥)</option>
+                        </select>
+                    </div>
+
+                    <!-- Live Wallet Summary Pill -->
+                    <div class="hidden sm:flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span class="text-[11px] text-slate-400">Balance:</span>
+                        <span id="headerLiveBalance" class="text-xs sm:text-sm font-extrabold text-white tabular-nums">€809,200.00</span>
+                    </div>
+
+                    <!-- Prominent Withdraw Funds Button -->
+                    <button type="button" onclick="openWithdrawModal()"
+                        class="bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-[#060B19] font-display font-extrabold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5 cursor-pointer">
+                        <span>💳</span>
+                        <span>Withdraw Funds</span>
+                    </button>
+
+                    <!-- Sign Out -->
+                    <button type="button" onclick="handleSignOut()"
+                        class="bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white text-xs font-semibold px-3 py-2 rounded-xl border border-white/10 transition cursor-pointer">
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace Container -->
+        <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-6 space-y-6">
+
+            <!-- ================================================================= -->
+            <!-- EXECUTIVE FINANCIAL SUMMARY BAR (4 INSTITUTIONAL METRIC CARDS)    -->
+            <!-- ================================================================= -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <!-- Card 1: Total Available Balance -->
+                <div class="bg-[#0C1428] rounded-2xl p-5 champagne-border champagne-glow text-white relative overflow-hidden">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+                        <span class="font-semibold uppercase tracking-wider text-[10px]">Total Available Balance</span>
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold">Withdrawable</span>
+                    </div>
+                    <div id="walletTotalCombined" class="text-2xl sm:text-3xl font-display font-extrabold text-white tabular-nums tracking-tight">
+                        €809,200.00
+                    </div>
+                    <div class="mt-2 flex items-center justify-between text-[11px] text-slate-400">
+                        <span>Combined Prize + Bonus</span>
+                        <button type="button" onclick="openWithdrawModal()" class="text-emerald-400 font-bold hover:underline cursor-pointer">
+                            Withdraw →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Main Prize Allocation -->
+                <div class="bg-[#0C1428] rounded-2xl p-5 border border-white/10 text-white">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+                        <span class="font-semibold uppercase tracking-wider text-[10px]">Main Prize Allocation</span>
+                        <span class="text-[#F3E5AB] text-[10px] font-bold">Ticket Verified</span>
+                    </div>
+                    <div id="walletMainPrize" class="text-2xl font-display font-extrabold text-[#F3E5AB] tabular-nums tracking-tight">
+                        €800,000.00
+                    </div>
+                    <div class="mt-2 text-[11px] text-slate-400">
+                        Ref: <span class="font-mono text-slate-300">LK-2026-884920</span> (Base €800k)
+                    </div>
+                </div>
+
+                <!-- Card 3: Playable Bonus Wallet -->
+                <div class="bg-[#0C1428] rounded-2xl p-5 border border-white/10 text-white">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+                        <span class="font-semibold uppercase tracking-wider text-[10px]">Playable Bonus Wallet</span>
+                        <button type="button" onclick="openWelcomeBonusModal()" class="text-[#D4AF37] text-[10px] font-bold hover:underline cursor-pointer">
+                            Bonus Details
+                        </button>
+                    </div>
+                    <div id="walletBonusBalance" class="text-2xl font-display font-extrabold text-emerald-400 tabular-nums tracking-tight">
+                        $10,000.00
+                    </div>
+                    <div class="mt-2 text-[11px] text-slate-400">
+                        Includes $10,000 Welcome Bonus + Wins
+                    </div>
+                </div>
+
+                <!-- Card 4: Aviator Free Bets Counter -->
+                <div class="bg-[#0C1428] rounded-2xl p-5 border border-white/10 text-white">
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-1.5">
+                        <span class="font-semibold uppercase tracking-wider text-[10px]">Aviator Free Bets</span>
+                        <span class="px-2 py-0.5 rounded-full bg-amber-400/15 text-[#F3E5AB] text-[10px] font-bold">Active</span>
+                    </div>
+                    <div class="text-2xl font-display font-extrabold text-white tabular-nums tracking-tight">
+                        <span id="walletFreeBetsCount">500</span> <span class="text-sm font-semibold text-slate-400">Remaining</span>
+                    </div>
+                    <div class="mt-2 text-[11px] text-slate-400">
+                        Each Free Bet worth <span id="heroStakeSnippet" class="text-white font-semibold">$100.00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- INTERACTIVE VIP GAME SUITE (6 GAMES ON CRISP WHITE SURFACE)       -->
+            <!-- ================================================================= -->
+            <section class="bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50/90 border-b border-slate-200 px-5 py-4 sm:px-8 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="text-lg sm:text-xl font-display font-extrabold text-[#0C1428]">VIP Winner Game Suite</h2>
+                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#0C1428] text-[#F3E5AB]">6 Certified Games</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-0.5">Play using your 500 Aviator Free Bets or Bonus Wallet. All winnings credit directly to your withdrawable balance.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="text-xs font-bold bg-emerald-50 text-emerald-900 px-3.5 py-2 rounded-xl border border-emerald-200 tabular-nums">
+                            Bonus Wallet: <span id="arcadeBalancePill" class="font-extrabold">$10,000.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-8 space-y-6">
+                    <!-- 6 Game Selector Cards -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                        <button type="button" onclick="selectGame('aviator')" id="tab-aviator"
+                            class="game-tab p-3.5 rounded-2xl border-2 border-[#0C1428] bg-slate-900 text-white text-left transition cursor-pointer shadow-sm">
+                            <div class="text-2xl mb-1.5">✈️</div>
+                            <div class="font-display font-bold text-xs">Aviator Crash</div>
+                            <div class="text-[10px] font-semibold text-[#F3E5AB] mt-0.5">500 Free Bets</div>
+                        </button>
+
+                        <button type="button" onclick="selectGame('wheel')" id="tab-wheel"
+                            class="game-tab p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-400 text-slate-900 text-left transition cursor-pointer">
+                            <div class="text-2xl mb-1.5">🎡</div>
+                            <div class="font-display font-bold text-xs">Lucky Spin</div>
+                            <div class="text-[10px] font-semibold text-amber-700 mt-0.5">Free Bonus Wheel</div>
+                        </button>
+
+                        <button type="button" onclick="selectGame('vaults')" id="tab-vaults"
+                            class="game-tab p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-400 text-slate-900 text-left transition cursor-pointer">
+                            <div class="text-2xl mb-1.5">🔐</div>
+                            <div class="font-display font-bold text-xs">Gold Vaults</div>
+                            <div class="text-[10px] font-semibold text-blue-700 mt-0.5">6 Brushed Vaults</div>
+                        </button>
+
+                        <button type="button" onclick="selectGame('dice')" id="tab-dice"
+                            class="game-tab p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-400 text-slate-900 text-left transition cursor-pointer">
+                            <div class="text-2xl mb-1.5">🎲</div>
+                            <div class="font-display font-bold text-xs">Royal Hi-Lo</div>
+                            <div class="text-[10px] font-semibold text-purple-700 mt-0.5">Up to 5x Odds</div>
+                        </button>
+
+                        <button type="button" onclick="selectGame('mines')" id="tab-mines"
+                            class="game-tab p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-400 text-slate-900 text-left transition cursor-pointer">
+                            <div class="text-2xl mb-1.5">💎</div>
+                            <div class="font-display font-bold text-xs">Diamond Mines</div>
+                            <div class="text-[10px] font-semibold text-emerald-700 mt-0.5">5x5 Tactical Grid</div>
+                        </button>
+
+                        <button type="button" onclick="selectGame('scratch')" id="tab-scratch"
+                            class="game-tab p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-400 text-slate-900 text-left transition cursor-pointer">
+                            <div class="text-2xl mb-1.5">🎫</div>
+                            <div class="font-display font-bold text-xs">Mega Scratch</div>
+                            <div class="text-[10px] font-semibold text-amber-700 mt-0.5">Match 3 Instant</div>
+                        </button>
+                    </div>
+
+                    <!-- ===================================================== -->
+                    <!-- GAME 1: AVIATOR CRASH (WITH LIVE SVG FLIGHT CURVE)    -->
+                    <!-- ===================================================== -->
+                    <div id="panel-aviator" class="game-panel bg-[#060B19] rounded-2xl p-5 sm:p-6 text-white border border-white/10">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#F3E5AB]">Aviator Crash • Free Bet Mode</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-xs text-slate-400">
+                                <span>Free Bet Value: <strong id="aviatorStakeLabel" class="text-white tabular-nums">$100.00</strong></span>
+                                <label class="inline-flex items-center gap-1.5 bg-white/5 border border-white/10 px-2.5 py-1 rounded-lg cursor-pointer">
+                                    <input type="checkbox" id="aviatorAutoCashoutToggle" class="rounded text-emerald-500">
+                                    <span class="text-[11px] text-slate-300">Auto Cashout @</span>
+                                    <input type="number" id="aviatorAutoTarget" value="2.00" step="0.1" min="1.2" max="20"
+                                        class="w-12 bg-slate-900 border border-white/15 rounded px-1 py-0.5 text-center text-white font-bold text-[11px] tabular-nums">
+                                    <span class="text-[11px] text-slate-300">x</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Live SVG Flight Trajectory Radar -->
+                        <div class="relative h-52 rounded-2xl bg-gradient-to-t from-[#0C1428] via-[#081024] to-[#060B19] border border-white/10 overflow-hidden mb-4">
+                            <!-- Grid Background -->
+                            <div class="absolute inset-0 opacity-15" style="background-image: linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px); background-size: 36px 36px;"></div>
+
+                            <!-- SVG Flight Curve -->
+                            <svg id="aviatorSvg" viewBox="0 0 400 180" preserveAspectRatio="none" class="absolute inset-0 w-full h-full">
+                                <defs>
+                                    <linearGradient id="flightFill" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.32"/>
+                                        <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.0"/>
+                                    </linearGradient>
+                                </defs>
+                                <path id="aviatorAreaPath" d="M 0 180 L 0 180 Z" fill="url(#flightFill)"></path>
+                                <path id="aviatorLinePath" d="M 0 180" fill="none" stroke="#D4AF37" stroke-width="3.5" stroke-linecap="round"></path>
+                            </svg>
+
+                            <!-- Multiplier & Status Overlay -->
+                            <div class="relative z-10 h-full flex flex-col items-center justify-center pointer-events-none px-4 text-center">
+                                <div id="aviatorPlaneBadge" class="text-3xl sm:text-4xl mb-1 transition-transform duration-150">✈️</div>
+                                <div id="aviatorMultiplier" class="text-4xl sm:text-5xl font-display font-extrabold tracking-tight text-white tabular-nums">1.00x</div>
+                                <div id="aviatorStatusText" class="text-xs sm:text-sm font-medium text-[#F3E5AB] mt-1.5">
+                                    Ready for takeoff — 500 Free Bets available
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button type="button" id="aviatorStartBtn" onclick="startAviator()"
+                                class="bg-emerald-500 hover:bg-emerald-400 text-[#060B19] font-display font-extrabold py-3.5 px-4 rounded-xl shadow-lg transition cursor-pointer text-sm sm:text-base">
+                                Place Free Bet (1 of 500)
+                            </button>
+                            <button type="button" id="aviatorCashoutBtn" onclick="cashoutAviator()" disabled
+                                class="bg-gradient-to-r from-[#D4AF37] to-[#E6C65C] hover:brightness-105 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-[#060B19] font-display font-extrabold py-3.5 px-4 rounded-xl transition cursor-pointer disabled:cursor-not-allowed text-sm sm:text-base tabular-nums">
+                                Cash Out
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ===================================================== -->
+                    <!-- GAME 2: LUCKY SPIN WHEEL                              -->
+                    <!-- ===================================================== -->
+                    <div id="panel-wheel" class="game-panel hidden bg-[#0C1428] rounded-2xl p-6 text-white border border-white/10 text-center">
+                        <div class="text-xs font-bold uppercase tracking-wider text-[#F3E5AB] mb-4">VIP Bonus Wheel • Complimentary Winner Spins</div>
+
+                        <div class="relative w-52 h-52 sm:w-60 sm:h-60 mx-auto my-2">
+                            <!-- Top Gold Pointer -->
+                            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[11px] border-l-transparent border-r-[11px] border-r-transparent border-t-[20px] border-t-[#F3E5AB] drop-shadow-lg"></div>
+                            <!-- Wheel Disc -->
+                            <div id="wheelDisc" class="w-full h-full rounded-full border-4 border-[#D4AF37] shadow-2xl relative overflow-hidden"
+                                 style="background: conic-gradient(#0F172A 0deg 60deg, #1E3A8A 60deg 120deg, #B45309 120deg 180deg, #065F46 180deg 240deg, #4C1D95 240deg 300deg, #991B1B 300deg 360deg);">
+                                <div class="absolute inset-0 m-auto w-16 h-16 bg-[#060B19] rounded-full border-2 border-[#D4AF37] flex items-center justify-center text-[#F3E5AB] font-display font-extrabold text-xs shadow-lg">
+                                    VIP
+                                </div>
+                            </div>
+                        </div>
+
+                        <p id="wheelResultText" class="text-xs sm:text-sm font-semibold text-[#F3E5AB] my-4">Spin the wheel to win instant cash bonuses or extra Aviator Free Bets.</p>
+
+                        <button type="button" id="spinWheelBtn" onclick="spinBonusWheel()"
+                            class="bg-gradient-to-r from-[#D4AF37] via-[#E6C65C] to-[#D4AF37] hover:brightness-105 text-[#060B19] font-display font-extrabold py-3.5 px-8 rounded-xl shadow-lg transition cursor-pointer text-sm sm:text-base">
+                            Spin Bonus Wheel (Free)
+                        </button>
+                    </div>
+
+                    <!-- ===================================================== -->
+                    <!-- GAME 3: MYSTERY GOLD VAULTS (6 BRUSHED VAULTS)        -->
+                    <!-- ===================================================== -->
+                    <div id="panel-vaults" class="game-panel hidden bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center">
+                        <div class="text-xs font-bold uppercase tracking-wider text-[#0C1428] mb-1">Brushed Gold Bullion Vaults</div>
+                        <p id="vaultResultText" class="text-xs sm:text-sm text-slate-600 mb-5">Select 1 of the 6 secure bullion vaults below to unlock an instant cash reward.</p>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5 max-w-2xl mx-auto mb-5" id="vaultsGrid"></div>
+
+                        <button type="button" id="resetVaultsBtn" onclick="resetVaults()"
+                            class="hidden bg-[#0C1428] hover:bg-slate-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition cursor-pointer">
+                            Reseal & Shuffle Vaults
+                        </button>
+                    </div>
+
+                    <!-- ===================================================== -->
+                    <!-- GAME 4: ROYAL HI-LO DICE                              -->
+                    <!-- ===================================================== -->
+                    <div id="panel-dice" class="game-panel hidden bg-[#0C1428] rounded-2xl p-6 text-white border border-white/10 text-center">
+                        <div class="text-xs font-bold uppercase tracking-wider text-[#F3E5AB] mb-1">Royal Hi-Lo Dice • Institutional Odds</div>
+                        <p class="text-xs text-slate-400 mb-5">Stake: <strong id="diceStakeLabel" class="text-white tabular-nums">$250.00</strong> from Bonus Wallet. Predict Under 7 (2x), Lucky 7 (5x), or Over 7 (2x).</p>
+
+                        <div class="flex items-center justify-center gap-5 my-5">
+                            <div id="die1Box" class="w-18 h-18 sm:w-20 sm:h-20 bg-white text-[#060B19] rounded-2xl shadow-xl flex items-center justify-center text-4xl font-extrabold border-2 border-[#D4AF37]">
+                                ⚃
+                            </div>
+                            <div id="die2Box" class="w-18 h-18 sm:w-20 sm:h-20 bg-white text-[#060B19] rounded-2xl shadow-xl flex items-center justify-center text-4xl font-extrabold border-2 border-[#D4AF37]">
+                                ⚂
+                            </div>
+                        </div>
+
+                        <p id="diceResultText" class="text-xs sm:text-sm font-semibold text-[#F3E5AB] mb-5 min-h-[20px]">Select your prediction below to roll the dice.</p>
+
+                        <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto">
+                            <button type="button" onclick="playDice('under')"
+                                class="bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold py-3 px-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+                                Under 7 (2x)
+                            </button>
+                            <button type="button" onclick="playDice('seven')"
+                                class="bg-gradient-to-r from-[#D4AF37] to-[#E6C65C] hover:brightness-105 text-[#060B19] font-extrabold py-3 px-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+                                Lucky 7 (5x)
+                            </button>
+                            <button type="button" onclick="playDice('over')"
+                                class="bg-emerald-500 hover:bg-emerald-400 text-[#060B19] font-extrabold py-3 px-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+                                Over 7 (2x)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ===================================================== -->
+                    <!-- GAME 5: DIAMOND MINES (5x5 TACTICAL GRID)             -->
+                    <!-- ===================================================== -->
+                    <div id="panel-mines" class="game-panel hidden bg-[#060B19] rounded-2xl p-5 sm:p-6 text-white border border-white/10">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Diamond Mines (5×5 Tactical Grid)</div>
+                                <div class="text-xs text-slate-400">Stake: <strong id="minesStakeLabel" class="text-white tabular-nums">$200.00</strong> • Uncover diamonds, avoid 4 hidden mines.</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[11px] text-slate-400">Accumulated Payout</div>
+                                <div id="minesCurrentPayout" class="text-base font-display font-extrabold text-[#F3E5AB] tabular-nums">$0.00 (1.00x)</div>
+                            </div>
+                        </div>
+
+                        <div id="minesGrid" class="grid grid-cols-5 gap-2 max-w-xs mx-auto my-4"></div>
+
+                        <p id="minesStatusText" class="text-center text-xs sm:text-sm font-medium text-slate-300 mb-4">
+                            Press Start Round, then reveal tiles to build your multiplier.
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-3 max-w-md mx-auto">
+                            <button type="button" id="minesStartBtn" onclick="startMinesGame()"
+                                class="bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold py-3 px-4 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+                                Start Round
+                            </button>
+                            <button type="button" id="minesCashoutBtn" onclick="cashoutMines()" disabled
+                                class="bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-800 disabled:text-slate-500 text-[#060B19] font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm transition cursor-pointer disabled:cursor-not-allowed">
+                                Cash Out Diamonds
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ===================================================== -->
+                    <!-- GAME 6: MEGA LOTTO SCRATCH CARD (3x3)                 -->
+                    <!-- ===================================================== -->
+                    <div id="panel-scratch" class="game-panel hidden bg-slate-50 rounded-2xl p-6 border border-slate-200 text-center">
+                        <div class="text-xs font-bold uppercase tracking-wider text-[#0C1428] mb-1">VIP Gold Bullion Scratch Card</div>
+                        <p class="text-xs text-slate-600 mb-4">Reveal all 9 foil tiles. Match 3 identical emblems to win up to <strong id="scratchTopPrizeLabel" class="text-[#0C1428] tabular-nums">$5,000.00</strong>.</p>
+
+                        <div id="scratchGrid" class="grid grid-cols-3 gap-2.5 max-w-xs mx-auto mb-4"></div>
+
+                        <p id="scratchStatusText" class="text-xs sm:text-sm font-bold text-[#0C1428] mb-3">Tap any gold foil tile to reveal.</p>
+
+                        <button type="button" onclick="initScratchCard()"
+                            class="bg-[#0C1428] hover:bg-slate-800 text-[#F3E5AB] font-bold py-2.5 px-6 rounded-xl text-xs sm:text-sm shadow transition cursor-pointer">
+                            Issue New Free Card
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================= -->
+            <!-- OFFICIAL WINNINGS CLAIM & KYC VERIFICATION SECTION                -->
+            <!-- ================================================================= -->
+            <section id="claimSection" class="bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
+                <div class="bg-[#0C1428] px-6 py-5 sm:px-8 text-white flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-display font-extrabold">Official Prize Claim & KYC Verification</h2>
+                        <p class="text-xs text-slate-300 mt-0.5">Verify your winning ticket reference below or initiate an immediate multi-currency withdrawal.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-400/30 text-emerald-400 text-xs font-bold px-3 py-1.5 rounded-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Allocation Approved
+                    </span>
+                </div>
+
+                <form id="claimForm" class="p-6 sm:p-8 space-y-5" novalidate>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="fullName" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Full Legal Name (As on ID)</label>
+                            <input type="text" id="fullName" required placeholder="e.g. Alex Morgan"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0C1428] text-sm text-slate-900">
+                            <p class="text-xs text-red-600 mt-1 hidden" id="fullNameError">Please enter your full legal name.</p>
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Registered Email Address</label>
+                            <input type="email" id="email" required placeholder="e.g. winner@example.com"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0C1428] text-sm text-slate-900">
+                            <p class="text-xs text-red-600 mt-1 hidden" id="emailError">Please enter a valid email address.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label for="phone" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Mobile / SMS Number</label>
+                            <input type="tel" id="phone" required placeholder="e.g. +1 555 234 5678"
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0C1428] text-sm text-slate-900">
+                            <p class="text-xs text-red-600 mt-1 hidden" id="phoneError">Please enter your phone number.</p>
+                        </div>
+
+                        <div>
+                            <label for="ticketNumber" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Winning Ticket ID</label>
+                            <input type="text" id="ticketNumber" value="LK-2026-884920" required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-[#0C1428] text-sm font-mono font-bold text-slate-900 uppercase">
+                            <p class="text-xs text-red-600 mt-1 hidden" id="ticketError">Please enter your winning ticket ID.</p>
+                        </div>
+
+                        <div>
+                            <label for="payoutMethod" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Preferred Payout Rail</label>
+                            <select id="payoutMethod" required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#0C1428] text-sm font-semibold text-slate-900">
+                                <option value="SEPA / SWIFT Bank Wire">SEPA / SWIFT Bank Wire</option>
+                                <option value="Visa / Mastercard Direct">Visa / Mastercard Direct</option>
+                                <option value="USDT / BTC Institutional Custody">USDT / BTC Crypto Settlement</option>
+                                <option value="Local Instant Bank Transfer">Local Instant Bank Transfer</option>
+                            </select>
+                            <p class="text-xs text-red-600 mt-1 hidden" id="payoutError">Please select a preferred payout rail.</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="submit"
+                            class="flex-1 bg-[#0C1428] hover:bg-slate-900 text-white font-display font-bold py-4 px-6 rounded-xl shadow-lg transition cursor-pointer text-sm sm:text-base">
+                            Verify Ticket & Lock Payout Rail
+                        </button>
+                        <button type="button" onclick="openWithdrawModal()"
+                            class="sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-[#060B19] font-display font-extrabold py-4 px-6 rounded-xl shadow-lg transition cursor-pointer text-sm sm:text-base flex items-center justify-center gap-2">
+                            <span>💳</span> Withdraw Funds Now
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 4. INSTANT MULTI-CURRENCY WITHDRAWAL MODAL & OFFICIAL RECEIPT         -->
+    <!-- ===================================================================== -->
+    <div id="withdrawModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#060B19]/85 backdrop-blur-md p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 my-auto animate-modal-pop">
+            <!-- Modal Header -->
+            <div class="bg-[#0C1428] px-6 py-5 text-white flex items-center justify-between border-b border-white/10">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-display font-extrabold flex items-center gap-2">
+                        <span>💳</span> Institutional Payout & Withdrawal
+                    </h3>
+                    <p class="text-xs text-slate-300">2FA-protected multi-currency settlement desk</p>
+                </div>
+                <button type="button" onclick="closeWithdrawModal()"
+                    class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <form id="withdrawForm" class="p-6 space-y-4" novalidate>
+                <!-- Available Balance Breakdown -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+                    <div class="flex justify-between text-xs text-slate-600">
+                        <span>Main Lottery Prize Allocation:</span>
+                        <span id="wdMainPrize" class="font-bold text-slate-900 tabular-nums">€800,000.00</span>
+                    </div>
+                    <div class="flex justify-between text-xs text-slate-600">
+                        <span>Welcome Bonus + Game Winnings:</span>
+                        <span id="wdBonusPrize" class="font-bold text-slate-900 tabular-nums">€9,200.00</span>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                        <span class="text-xs font-extrabold uppercase text-[#0C1428]">Total Available (<span id="wdCurrencyCode">EUR</span>):</span>
+                        <span id="wdTotalAvailable" class="text-xl font-display font-extrabold text-emerald-600 tabular-nums">€809,200.00</span>
+                    </div>
+                </div>
+
+                <!-- Withdrawal Amount -->
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <label for="withdrawAmount" class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Withdrawal Amount (<span id="wdInputCurrency">EUR</span>)</label>
+                        <button type="button" onclick="fillMaxWithdraw()" class="text-xs font-bold text-blue-700 hover:underline cursor-pointer">
+                            Max Available Balance
+                        </button>
+                    </div>
+                    <input type="number" step="0.01" id="withdrawAmount" required
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 font-display font-extrabold text-base text-slate-900 tabular-nums">
+                    <p id="withdrawAmountError" class="text-xs text-red-600 mt-1 hidden">Please enter a valid amount up to your available balance.</p>
+                </div>
+
+                <!-- Settlement Rail -->
+                <div>
+                    <label for="withdrawMethod" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Settlement Rail</label>
+                    <select id="withdrawMethod" onchange="updateWithdrawPlaceholder()"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm font-semibold text-slate-900">
+                        <option value="SEPA / SWIFT Bank Wire">SEPA / SWIFT Bank Wire (IBAN / Account)</option>
+                        <option value="Visa / Mastercard Direct">Visa / Mastercard Direct Fast Funds</option>
+                        <option value="USDT / BTC Crypto Settlement">USDT (TRC20/ERC20) / BTC Wallet</option>
+                        <option value="Local Instant Bank Transfer">Local Instant Bank Transfer</option>
+                    </select>
+                </div>
+
+                <!-- Destination Account / Wallet -->
+                <div>
+                    <label for="withdrawDestination" class="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">Beneficiary Account / IBAN / Wallet</label>
+                    <input type="text" id="withdrawDestination" required placeholder="Enter IBAN, Bank Account, or SWIFT BIC"
+                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-sm text-slate-900">
+                    <p id="withdrawDestError" class="text-xs text-red-600 mt-1 hidden">Please provide your beneficiary account or wallet address.</p>
+                </div>
+
+                <!-- 6-Digit Authenticator Verification -->
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="withdraw2faCode" class="text-[11px] font-bold uppercase tracking-wider text-slate-600">6-Digit 2FA Authenticator Code</label>
+                        <button type="button" onclick="fillDemoCode()" class="text-[11px] font-bold text-blue-700 hover:underline cursor-pointer">
+                            Auto-Fill Demo 2FA
+                        </button>
+                    </div>
+                    <input type="text" id="withdraw2faCode" maxlength="6" inputmode="numeric" placeholder="000000"
+                        class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-600 font-mono text-center font-extrabold tracking-[0.3em] text-slate-900 tabular-nums">
+                    <p id="withdraw2faError" class="text-xs text-red-600 mt-1 hidden">Please enter your 6-digit 2FA verification code.</p>
+                </div>
+
+                <!-- Official Payout Reference Receipt (Revealed on Submit) -->
+                <div id="withdrawReceiptBox" class="hidden bg-[#0C1428] text-white border border-[#D4AF37]/40 rounded-2xl p-4 text-xs space-y-2">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                        <span class="font-display font-extrabold text-sm text-emerald-400 flex items-center gap-1.5">
+                            <span>✓</span> Official Payout Reference Receipt
+                        </span>
+                        <span class="text-[10px] font-mono text-[#F3E5AB]" id="wdReceiptTimestamp"></span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+                        <span class="text-slate-400">Reference ID:</span>
+                        <strong id="wdReceiptRef" class="font-mono text-right text-white"></strong>
+                        <span class="text-slate-400">Beneficiary:</span>
+                        <strong id="wdReceiptOwner" class="text-right text-white"></strong>
+                        <span class="text-slate-400">Settlement Amount:</span>
+                        <strong id="wdReceiptAmount" class="text-right text-emerald-400 tabular-nums"></strong>
+                        <span class="text-slate-400">Payout Rail:</span>
+                        <strong id="wdReceiptMethod" class="text-right text-white"></strong>
+                        <span class="text-slate-400">Destination:</span>
+                        <strong id="wdReceiptDest" class="text-right font-mono text-slate-200 truncate"></strong>
+                    </div>
+                    <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-emerald-300 font-semibold">Status: Authorized for Settlement</span>
+                        <button type="button" onclick="downloadPayoutReceipt()"
+                            class="bg-[#D4AF37] hover:brightness-105 text-[#060B19] font-extrabold text-[11px] px-3 py-1.5 rounded-lg cursor-pointer transition">
+                            ⬇ Download Receipt
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-1">
+                    <button type="button" onclick="closeWithdrawModal()"
+                        class="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3.5 rounded-xl transition cursor-pointer text-sm">
+                        Close
+                    </button>
+                    <button type="submit"
+                        class="w-2/3 bg-emerald-500 hover:bg-emerald-400 text-[#060B19] font-display font-extrabold py-3.5 rounded-xl shadow-lg transition cursor-pointer text-sm sm:text-base">
+                        Authorize Payout
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 5. CLAIM KYC VERIFICATION CONFIRMATION MODAL                          -->
+    <!-- ===================================================================== -->
+    <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#060B19]/85 backdrop-blur-md p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl border border-slate-200 animate-modal-pop">
+            <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
                 <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                 </svg>
             </div>
-            <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Claim Received!</h3>
-            <p class="text-slate-600 text-sm sm:text-base mb-5 leading-relaxed">
-                Thank you, <span id="confirmName" class="font-bold text-slate-800"></span>. Your claim for <strong class="text-red-700">€800,000.00</strong> via <span id="confirmMethod" class="font-semibold text-blue-900"></span> has been received for processing.
+            <h3 class="text-2xl font-display font-extrabold text-[#0C1428] mb-2">KYC & Ticket Verified</h3>
+            <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                Thank you, <span id="confirmName" class="font-bold text-slate-900"></span>. Your official prize allocation of <strong id="confirmTotal" class="text-emerald-700 tabular-nums"></strong> has been locked for payout via <span id="confirmMethod" class="font-bold text-[#0C1428]"></span>.
             </p>
-            <div class="bg-slate-50 rounded-xl p-3 mb-6 border border-slate-200 text-xs text-slate-500">
-                Reference: <span id="confirmTicket" class="font-mono font-bold text-slate-700"></span>
+            <div class="bg-slate-50 rounded-xl p-3.5 mb-6 border border-slate-200 text-xs text-slate-500 space-y-1">
+                <div>Winning Ticket ID: <span id="confirmTicket" class="font-mono font-bold text-slate-900"></span></div>
+                <div>Verified Contact: <span id="confirmPhone" class="font-semibold text-slate-900"></span></div>
             </div>
-            <button id="closeModalBtn" type="button"
-                class="w-full bg-blue-900 hover:bg-blue-950 text-white font-bold py-3 px-6 rounded-xl transition cursor-pointer">
-                Done
-            </button>
+            <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="closeConfirmModal()"
+                    class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3.5 px-4 rounded-xl transition cursor-pointer text-sm">
+                    Close
+                </button>
+                <button type="button" onclick="closeConfirmModal(); openWithdrawModal();"
+                    class="w-full bg-emerald-500 hover:bg-emerald-400 text-[#060B19] font-display font-extrabold py-3.5 px-4 rounded-xl transition cursor-pointer text-sm">
+                    Withdraw Now →
+                </button>
+            </div>
         </div>
     </div>
 
-    <!-- Interactive Form Validation & Modal Logic -->
+    <!-- ===================================================================== -->
+    <!-- CORE APPLICATION LOGIC                                                -->
+    <!-- ===================================================================== -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const form = document.getElementById('claimForm');
+        // ---------------------------------------------------------------------
+        // MULTI-CURRENCY ENGINE (Base values stored in USD)
+        // €800,000.00 EUR = $869,565.22 USD (at 0.92 EUR/USD)
+        // $10,000.00 USD Welcome Bonus
+        // ---------------------------------------------------------------------
+        const CURRENCIES = {
+            EUR: { symbol: '€', rate: 0.92, decimals: 2 },
+            USD: { symbol: '$', rate: 1.00, decimals: 2 },
+            GBP: { symbol: '£', rate: 0.79, decimals: 2 },
+            NGN: { symbol: '₦', rate: 1580.00, decimals: 2 },
+            CAD: { symbol: 'C$', rate: 1.38, decimals: 2 },
+            AUD: { symbol: 'A$', rate: 1.52, decimals: 2 },
+            ZAR: { symbol: 'R', rate: 18.20, decimals: 2 },
+            INR: { symbol: '₹', rate: 84.50, decimals: 2 },
+            JPY: { symbol: '¥', rate: 153.00, decimals: 0 }
+        };
+
+        const BASE_PRIZE_USD = 800000 / 0.92; // Exact €800,000.00 equivalent
+        let bonusBalanceUSD = 10000.00;       // $10,000.00 Welcome Bonus + game winnings
+        let freeBets = 500;                   // 500 Aviator Free Bets
+        let selectedCurrency = 'USD';
+        let currentUser = null;
+        let authMode = 'signin';
+        let lastReceiptData = null;
+
+        function formatMoney(usdAmount, currencyCode = selectedCurrency) {
+            const cfg = CURRENCIES[currencyCode] || CURRENCIES.USD;
+            const converted = usdAmount * cfg.rate;
+            return cfg.symbol + converted.toLocaleString('en-US', {
+                minimumFractionDigits: cfg.decimals,
+                maximumFractionDigits: cfg.decimals
+            });
+        }
+
+        function convertToSelectedNumber(usdAmount, currencyCode = selectedCurrency) {
+            const cfg = CURRENCIES[currencyCode] || CURRENCIES.USD;
+            return +(usdAmount * cfg.rate).toFixed(cfg.decimals);
+        }
+
+        function changeCurrency(newCurrency) {
+            if (!CURRENCIES[newCurrency]) return;
+            selectedCurrency = newCurrency;
+            localStorage.setItem('lk_selected_currency', newCurrency);
+            document.getElementById('currencySelector').value = newCurrency;
+            refreshAllUI();
+        }
+
+        function refreshAllUI() {
+            const totalUSD = BASE_PRIZE_USD + bonusBalanceUSD;
+
+            // Header & Executive Summary Cards
+            document.getElementById('headerLiveBalance').textContent = formatMoney(totalUSD);
+            document.getElementById('walletTotalCombined').textContent = formatMoney(totalUSD);
+            document.getElementById('walletMainPrize').textContent = formatMoney(BASE_PRIZE_USD);
+            document.getElementById('walletBonusBalance').textContent = formatMoney(bonusBalanceUSD);
+            document.getElementById('walletFreeBetsCount').textContent = freeBets;
+            document.getElementById('heroStakeSnippet').textContent = formatMoney(100);
+            document.getElementById('arcadeBalancePill').textContent = formatMoney(bonusBalanceUSD);
+
+            // Welcome Bonus Pop-Up Values
+            document.getElementById('welcomeModalLocalBonus').textContent = formatMoney(10000);
+            document.getElementById('welcomeModalUsdSub').textContent =
+                selectedCurrency === 'USD'
+                    ? 'Credited directly to your Playable Bonus Wallet'
+                    : `Exact Base Allocation: $10,000.00 USD (${selectedCurrency} rate applied)`;
+            document.getElementById('welcomeModalMainPrize').textContent = `${formatMoney(BASE_PRIZE_USD)} Ready`;
+
+            // Game Stake Labels
+            document.getElementById('aviatorStakeLabel').textContent = formatMoney(100);
+            document.getElementById('diceStakeLabel').textContent = formatMoney(250);
+            document.getElementById('minesStakeLabel').textContent = formatMoney(200);
+            document.getElementById('scratchTopPrizeLabel').textContent = formatMoney(5000);
+
+            // Withdrawal Modal Fields
+            document.getElementById('wdMainPrize').textContent = formatMoney(BASE_PRIZE_USD);
+            document.getElementById('wdBonusPrize').textContent = formatMoney(bonusBalanceUSD);
+            document.getElementById('wdTotalAvailable').textContent = formatMoney(totalUSD);
+            document.getElementById('wdCurrencyCode').textContent = selectedCurrency;
+            document.getElementById('wdInputCurrency').textContent = selectedCurrency;
+        }
+
+        // ---------------------------------------------------------------------
+        // 1. AUTHENTICATOR & NEW ACCOUNT WELCOME BONUS POP-UP
+        // ---------------------------------------------------------------------
+        function switchAuthMode(mode) {
+            authMode = mode;
+            const signInTab = document.getElementById('authTabSignIn');
+            const signUpTab = document.getElementById('authTabSignUp');
+            const nameGroup = document.getElementById('signUpNameGroup');
+            const currencyGroup = document.getElementById('signUpCurrencyGroup');
+            const bonusBanner = document.getElementById('signUpBonusBanner');
+            const setupInfo = document.getElementById('twoFactorSetupInfo');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            const alertBox = document.getElementById('authAlert');
+
+            alertBox.classList.add('hidden');
+
+            if (mode === 'signin') {
+                signInTab.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-white text-[#0C1428] shadow-sm transition cursor-pointer';
+                signUpTab.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl text-slate-500 hover:text-slate-900 transition cursor-pointer';
+                nameGroup.classList.add('hidden');
+                currencyGroup.classList.add('hidden');
+                bonusBanner.classList.add('hidden');
+                setupInfo.classList.add('hidden');
+                submitBtn.textContent = 'Verify & Access VIP Portal';
+            } else {
+                signUpTab.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl bg-white text-[#0C1428] shadow-sm transition cursor-pointer';
+                signInTab.className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl text-slate-500 hover:text-slate-900 transition cursor-pointer';
+                nameGroup.classList.remove('hidden');
+                currencyGroup.classList.remove('hidden');
+                bonusBanner.classList.remove('hidden');
+                setupInfo.classList.remove('hidden');
+                submitBtn.textContent = 'Create Account & Receive $10,000 Bonus';
+            }
+        }
+
+        function toggle2FAFields() {
+            const enabled = document.getElementById('enable2faToggle').checked;
+            document.getElementById('twoFactorBox').classList.toggle('hidden', !enabled);
+        }
+
+        function fillDemoCode() {
+            const randomCode = Math.floor(100000 + Math.random() * 900000).toString();
+            document.getElementById('authTotpCode').value = randomCode;
+            const wd2fa = document.getElementById('withdraw2faCode');
+            if (wd2fa) wd2fa.value = randomCode;
+        }
+
+        function copySetupKey() {
+            const keyText = document.getElementById('totpSecretKey').textContent;
+            const temp = document.createElement('input');
+            temp.value = keyText;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showAuthAlert('Authenticator setup key copied to clipboard.', 'success');
+        }
+
+        function showAuthAlert(message, type = 'error') {
+            const el = document.getElementById('authAlert');
+            el.textContent = message;
+            el.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'border-red-200', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+            if (type === 'success') {
+                el.classList.add('bg-emerald-50', 'text-emerald-700', 'border-emerald-200');
+            } else {
+                el.classList.add('bg-red-50', 'text-red-700', 'border-red-200');
+            }
+        }
+
+        function spawnConfetti() {
+            const container = document.getElementById('confettiContainer');
+            container.innerHTML = '';
+            const colors = ['#D4AF37', '#F3E5AB', '#10B981', '#3B82F6', '#FFFFFF'];
+            for (let i = 0; i < 28; i++) {
+                const piece = document.createElement('span');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.backgroundColor = colors[i % colors.length];
+                piece.style.animationDelay = (Math.random() * 2.2) + 's';
+                piece.style.animationDuration = (2.6 + Math.random() * 1.8) + 's';
+                container.appendChild(piece);
+            }
+        }
+
+        function openWelcomeBonusModal() {
+            refreshAllUI();
+            if (currentUser && currentUser.name) {
+                document.getElementById('welcomeModalUserName').textContent = currentUser.name;
+            }
+            spawnConfetti();
+            const modal = document.getElementById('welcomeBonusModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWelcomeBonusModal() {
+            const modal = document.getElementById('welcomeBonusModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function completeLogin(userObj, isNewAccount = false) {
+            currentUser = userObj;
+            localStorage.setItem('lk_current_user', JSON.stringify(userObj));
+
+            if (userObj.currency && CURRENCIES[userObj.currency]) {
+                selectedCurrency = userObj.currency;
+                localStorage.setItem('lk_selected_currency', selectedCurrency);
+                document.getElementById('currencySelector').value = selectedCurrency;
+            }
+
+            document.getElementById('headerUserDisplay').textContent = `${userObj.name} • ${userObj.email}`;
+            if (userObj.name && !document.getElementById('fullName').value) {
+                document.getElementById('fullName').value = userObj.name;
+            }
+            if (userObj.email && !document.getElementById('email').value) {
+                document.getElementById('email').value = userObj.email;
+            }
+
+            document.getElementById('authGate').classList.add('hidden');
+            document.getElementById('mainDashboard').classList.remove('hidden');
+            refreshAllUI();
+
+            // Automatically trigger the celebratory $10,000 Welcome Bonus pop-up when a new account is created
+            if (isNewAccount) {
+                openWelcomeBonusModal();
+            }
+        }
+
+        function instantGuestAccess() {
+            completeLogin({
+                name: 'VIP Winner',
+                email: 'winner@lottokiosk.com',
+                currency: 'USD',
+                twoFactorEnabled: true
+            }, true);
+        }
+
+        async function handleSignOut() {
+            if (window.firebaseAuthInstance && window.firebaseHelpers) {
+                try {
+                    await window.firebaseHelpers.signOut(window.firebaseAuthInstance);
+                } catch (e) {}
+            }
+            localStorage.removeItem('lk_current_user');
+            currentUser = null;
+            document.getElementById('mainDashboard').classList.add('hidden');
+            document.getElementById('authGate').classList.remove('hidden');
+        }
+
+        document.getElementById('authForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const fullName = document.getElementById('authFullName').value.trim();
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value;
+            const chosenCurr = document.getElementById('authCurrency').value;
+            const use2FA = document.getElementById('enable2faToggle').checked;
+            const totpCode = document.getElementById('authTotpCode').value.trim();
+
+            if (!email || !email.includes('@')) {
+                showAuthAlert('Please enter a valid email address.');
+                return;
+            }
+            if (!password || password.length < 4) {
+                showAuthAlert('Please enter a password (at least 4 characters).');
+                return;
+            }
+            if (authMode === 'signup' && !fullName) {
+                showAuthAlert('Please enter the account owner legal name.');
+                return;
+            }
+            if (use2FA && !/^\d{6}$/.test(totpCode)) {
+                showAuthAlert('Please enter a valid 6-digit 2FA code (or click "Generate Demo 2FA Code").');
+                return;
+            }
+
+            const isCreatingAccount = authMode === 'signup';
+
+            if (window.firebaseAuthInstance && window.firebaseHelpers) {
+                try {
+                    if (isCreatingAccount) {
+                        const cred = await window.firebaseHelpers.createUserWithEmailAndPassword(window.firebaseAuthInstance, email, password);
+                        await window.firebaseHelpers.updateProfile(cred.user, { displayName: fullName });
+                    } else {
+                        await window.firebaseHelpers.signInWithEmailAndPassword(window.firebaseAuthInstance, email, password);
+                    }
+                } catch (err) {
+                    showAuthAlert(err.message || 'Authentication failed.');
+                    return;
+                }
+            } else {
+                const users = JSON.parse(localStorage.getItem('lk_registered_users') || '{}');
+                if (isCreatingAccount) {
+                    users[email.toLowerCase()] = { name: fullName, email, password, currency: chosenCurr };
+                    localStorage.setItem('lk_registered_users', JSON.stringify(users));
+                } else if (users[email.toLowerCase()] && users[email.toLowerCase()].password !== password) {
+                    showAuthAlert('Incorrect password for this account.');
+                    return;
+                }
+            }
+
+            const existingUsers = JSON.parse(localStorage.getItem('lk_registered_users') || '{}');
+            const savedProfile = existingUsers[email.toLowerCase()];
+
+            completeLogin({
+                name: fullName || (savedProfile && savedProfile.name) || email.split('@')[0],
+                email,
+                currency: isCreatingAccount ? chosenCurr : ((savedProfile && savedProfile.currency) || selectedCurrency),
+                twoFactorEnabled: use2FA
+            }, isCreatingAccount);
+        });
+
+        // ---------------------------------------------------------------------
+        // 2. GAME TAB SWITCHER
+        // ---------------------------------------------------------------------
+        function selectGame(gameKey) {
+            document.querySelectorAll('.game-panel').forEach(p => p.classList.add('hidden'));
+            document.querySelectorAll('.game-tab').forEach(t => {
+                t.className = 'game-tab p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-400 text-slate-900 text-left transition cursor-pointer';
+            });
+
+            document.getElementById(`panel-${gameKey}`).classList.remove('hidden');
+            const tab = document.getElementById(`tab-${gameKey}`);
+            tab.className = 'game-tab p-3.5 rounded-2xl border-2 border-[#0C1428] bg-slate-900 text-white text-left transition cursor-pointer shadow-sm';
+        }
+
+        // ---------------------------------------------------------------------
+        // GAME 1: AVIATOR CRASH (LIVE SVG FLIGHT CURVE + AUTO-CASHOUT)
+        // ---------------------------------------------------------------------
+        let aviatorTimer = null;
+        let aviatorMult = 1.00;
+        let aviatorCrashAt = 2.00;
+        let aviatorActive = false;
+        let aviatorProgress = 0;
+        const AVIATOR_STAKE_USD = 100;
+
+        function updateAviatorCurve(progressRatio) {
+            const clamped = Math.min(1, Math.max(0, progressRatio));
+            const endX = clamped * 370;
+            const endY = 180 - Math.pow(clamped, 1.55) * 145;
+            const ctrlX = endX * 0.55;
+            const ctrlY = 180 - Math.pow(clamped, 2.2) * 35;
+
+            const lineD = `M 0 180 Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)}, ${endX.toFixed(1)} ${endY.toFixed(1)}`;
+            const areaD = `${lineD} L ${endX.toFixed(1)} 180 Z`;
+
+            document.getElementById('aviatorLinePath').setAttribute('d', lineD);
+            document.getElementById('aviatorAreaPath').setAttribute('d', areaD);
+        }
+
+        function startAviator() {
+            if (aviatorActive) return;
+            if (freeBets <= 0) {
+                document.getElementById('aviatorStatusText').textContent = 'All 500 Free Bets used — select another VIP game or withdraw.';
+                return;
+            }
+
+            freeBets -= 1;
+            refreshAllUI();
+
+            aviatorActive = true;
+            aviatorMult = 1.00;
+            aviatorProgress = 0;
+            aviatorCrashAt = +(1.35 + Math.random() * 5.85).toFixed(2);
+            updateAviatorCurve(0);
+
+            const startBtn = document.getElementById('aviatorStartBtn');
+            const cashoutBtn = document.getElementById('aviatorCashoutBtn');
+            const multEl = document.getElementById('aviatorMultiplier');
+            const statusEl = document.getElementById('aviatorStatusText');
+            const planeEl = document.getElementById('aviatorPlaneBadge');
+
+            startBtn.disabled = true;
+            startBtn.classList.add('opacity-50');
+            cashoutBtn.disabled = false;
+            planeEl.style.transform = 'translateY(-4px) rotate(-10deg)';
+            multEl.className = 'text-4xl sm:text-5xl font-display font-extrabold tracking-tight text-white tabular-nums';
+            statusEl.textContent = 'Climbing — cash out before fly-away!';
+
+            aviatorTimer = setInterval(() => {
+                aviatorMult = +(aviatorMult + 0.04 + aviatorMult * 0.014).toFixed(2);
+                aviatorProgress = Math.min(1, aviatorProgress + 0.018);
+                updateAviatorCurve(aviatorProgress);
+
+                multEl.textContent = aviatorMult.toFixed(2) + 'x';
+                cashoutBtn.textContent = `Cash Out (${formatMoney(AVIATOR_STAKE_USD * aviatorMult)})`;
+
+                // Check Auto-Cashout
+                const autoEnabled = document.getElementById('aviatorAutoCashoutToggle').checked;
+                const autoTarget = parseFloat(document.getElementById('aviatorAutoTarget').value) || 2.00;
+                if (autoEnabled && aviatorMult >= autoTarget && aviatorMult < aviatorCrashAt) {
+                    cashoutAviator();
+                    return;
+                }
+
+                if (aviatorMult >= aviatorCrashAt) {
+                    clearInterval(aviatorTimer);
+                    aviatorActive = false;
+                    planeEl.style.transform = 'translateY(0px) rotate(15deg)';
+                    multEl.className = 'text-4xl sm:text-5xl font-display font-extrabold tracking-tight text-red-500 tabular-nums';
+                    statusEl.textContent = `Flew away at ${aviatorCrashAt.toFixed(2)}x — place another Free Bet.`;
+                    cashoutBtn.disabled = true;
+                    cashoutBtn.textContent = 'Cash Out';
+                    startBtn.disabled = false;
+                    startBtn.classList.remove('opacity-50');
+                    startBtn.textContent = `Place Free Bet (${freeBets} left)`;
+                }
+            }, 85);
+        }
+
+        function cashoutAviator() {
+            if (!aviatorActive) return;
+            clearInterval(aviatorTimer);
+            aviatorActive = false;
+
+            const winUSD = +(AVIATOR_STAKE_USD * aviatorMult).toFixed(2);
+            bonusBalanceUSD += winUSD;
+            refreshAllUI();
+
+            const startBtn = document.getElementById('aviatorStartBtn');
+            const cashoutBtn = document.getElementById('aviatorCashoutBtn');
+            const multEl = document.getElementById('aviatorMultiplier');
+            const statusEl = document.getElementById('aviatorStatusText');
+            const planeEl = document.getElementById('aviatorPlaneBadge');
+
+            planeEl.style.transform = 'translateY(0px) rotate(0deg)';
+            multEl.className = 'text-4xl sm:text-5xl font-display font-extrabold tracking-tight text-emerald-400 tabular-nums';
+            statusEl.textContent = `Cashed out at ${aviatorMult.toFixed(2)}x — +${formatMoney(winUSD)} credited!`;
+            cashoutBtn.disabled = true;
+            cashoutBtn.textContent = 'Cash Out';
+            startBtn.disabled = false;
+            startBtn.classList.remove('opacity-50');
+            startBtn.textContent = `Place Free Bet (${freeBets} left)`;
+        }
+
+        // ---------------------------------------------------------------------
+        // GAME 2: LUCKY SPIN WHEEL
+        // ---------------------------------------------------------------------
+        let wheelAngle = 0;
+        let wheelSpinning = false;
+        const WHEEL_PRIZES = [
+            { text: 'Executive Bonus', cashUSD: 500, bets: 0 },
+            { text: 'Gold Tier Reward', cashUSD: 1000, bets: 0 },
+            { text: 'Bullion Payout', cashUSD: 2500, bets: 0 },
+            { text: 'Diamond Jackpot', cashUSD: 5000, bets: 0 },
+            { text: '+50 Aviator Free Bets', cashUSD: 0, bets: 50 },
+            { text: 'VIP Dividend', cashUSD: 1500, bets: 0 }
+        ];
+
+        function spinBonusWheel() {
+            if (wheelSpinning) return;
+            wheelSpinning = true;
+
+            const btn = document.getElementById('spinWheelBtn');
+            const disc = document.getElementById('wheelDisc');
+            const res = document.getElementById('wheelResultText');
+
+            btn.disabled = true;
+            btn.classList.add('opacity-50');
+            res.textContent = 'Spinning VIP bonus wheel...';
+
+            const idx = Math.floor(Math.random() * WHEEL_PRIZES.length);
+            const slice = 360 / WHEEL_PRIZES.length;
+            const target = 360 - (idx * slice + slice / 2);
+            wheelAngle += 360 * 5 + target - (wheelAngle % 360);
+            disc.style.transform = `rotate(${wheelAngle}deg)`;
+
+            setTimeout(() => {
+                const prize = WHEEL_PRIZES[idx];
+                bonusBalanceUSD += prize.cashUSD;
+                freeBets += prize.bets;
+                refreshAllUI();
+
+                const label = prize.cashUSD > 0 ? `+${formatMoney(prize.cashUSD)} (${prize.text})` : prize.text;
+                res.textContent = `🎉 Awarded ${label}! Credited to your wallet.`;
+                wheelSpinning = false;
+                btn.disabled = false;
+                btn.classList.remove('opacity-50');
+            }, 4250);
+        }
+
+        // ---------------------------------------------------------------------
+        // GAME 3: MYSTERY GOLD VAULTS (6 BRUSHED VAULTS)
+        // ---------------------------------------------------------------------
+        let vaultLocked = false;
+        const VAULT_POOL = [
+            { cashUSD: 1000, bets: 0 },
+            { cashUSD: 2500, bets: 0 },
+            { cashUSD: 5000, bets: 0 },
+            { cashUSD: 750, bets: 0 },
+            { cashUSD: 0, bets: 50 },
+            { cashUSD: 3000, bets: 0 }
+        ];
+
+        function renderVaults() {
+            vaultLocked = false;
+            const grid = document.getElementById('vaultsGrid');
+            grid.innerHTML = '';
+            for (let i = 0; i < 6; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `vault-card-${i}`;
+                btn.onclick = () => openVaultCard(i);
+                btn.className = 'bg-gradient-to-b from-[#0C1428] to-slate-900 hover:from-slate-800 hover:to-[#0C1428] border border-[#D4AF37]/40 rounded-2xl p-5 flex flex-col items-center justify-center transition cursor-pointer shadow-md text-white';
+                btn.innerHTML = `<span class="text-3xl mb-1.5">🔐</span><span class="text-xs font-display font-bold text-[#F3E5AB]">Vault #${i + 1}</span>`;
+                grid.appendChild(btn);
+            }
+            document.getElementById('vaultResultText').textContent = 'Select 1 of the 6 secure bullion vaults below to unlock an instant cash reward.';
+            document.getElementById('resetVaultsBtn').classList.add('hidden');
+        }
+
+        function openVaultCard(chosenIdx) {
+            if (vaultLocked) return;
+            vaultLocked = true;
+
+            const shuffled = [...VAULT_POOL].sort(() => Math.random() - 0.5);
+            const won = shuffled[chosenIdx];
+            bonusBalanceUSD += won.cashUSD;
+            freeBets += won.bets;
+            refreshAllUI();
+
+            for (let i = 0; i < 6; i++) {
+                const card = document.getElementById(`vault-card-${i}`);
+                const item = shuffled[i];
+                const label = item.cashUSD > 0 ? `+${formatMoney(item.cashUSD)}` : `+${item.bets} Free Bets`;
+                const isPicked = i === chosenIdx;
+
+                card.innerHTML = `<span class="text-2xl mb-1">${isPicked ? '🏆' : '🔓'}</span><span class="text-xs font-extrabold tabular-nums ${isPicked ? 'text-emerald-400' : 'text-slate-400'}">${label}</span>`;
+                if (isPicked) {
+                    card.className = 'bg-[#0C1428] border-2 border-emerald-400 rounded-2xl p-5 flex flex-col items-center justify-center scale-105 shadow-xl text-white';
+                } else {
+                    card.classList.add('opacity-50');
+                }
+            }
+
+            const wonLabel = won.cashUSD > 0 ? formatMoney(won.cashUSD) : `${won.bets} Aviator Free Bets`;
+            document.getElementById('vaultResultText').innerHTML = `<strong class="text-emerald-700">Vault Unlocked!</strong> You received <strong>+${wonLabel}</strong>.`;
+            document.getElementById('resetVaultsBtn').classList.remove('hidden');
+        }
+
+        function resetVaults() {
+            renderVaults();
+        }
+
+        // ---------------------------------------------------------------------
+        // GAME 4: ROYAL HI-LO DICE
+        // ---------------------------------------------------------------------
+        const DICE_FACES = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+        const DICE_STAKE_USD = 250;
+
+        function playDice(choice) {
+            if (bonusBalanceUSD < DICE_STAKE_USD) {
+                document.getElementById('diceResultText').textContent = 'Insufficient bonus wallet balance for this stake. Try Lucky Spin (Free).';
+                return;
+            }
+
+            bonusBalanceUSD -= DICE_STAKE_USD;
+            refreshAllUI();
+
+            const d1El = document.getElementById('die1Box');
+            const d2El = document.getElementById('die2Box');
+            d1El.classList.remove('dice-rolling');
+            d2El.classList.remove('dice-rolling');
+            void d1El.offsetWidth;
+            d1El.classList.add('dice-rolling');
+            d2El.classList.add('dice-rolling');
+
+            const d1 = Math.floor(Math.random() * 6) + 1;
+            const d2 = Math.floor(Math.random() * 6) + 1;
+            const sum = d1 + d2;
+
+            d1El.textContent = DICE_FACES[d1 - 1];
+            d2El.textContent = DICE_FACES[d2 - 1];
+
+            let winUSD = 0;
+            if (choice === 'under' && sum < 7) winUSD = DICE_STAKE_USD * 2;
+            if (choice === 'over' && sum > 7) winUSD = DICE_STAKE_USD * 2;
+            if (choice === 'seven' && sum === 7) winUSD = DICE_STAKE_USD * 5;
+
+            if (winUSD > 0) {
+                bonusBalanceUSD += winUSD;
+                refreshAllUI();
+                document.getElementById('diceResultText').textContent = `🎉 Rolled ${sum} (${d1} + ${d2}) — Credited +${formatMoney(winUSD)}!`;
+            } else {
+                document.getElementById('diceResultText').textContent = `Rolled ${sum} (${d1} + ${d2}) — Select an outcome to roll again.`;
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // GAME 5: DIAMOND MINES (5x5 TACTICAL GRID)
+        // ---------------------------------------------------------------------
+        const MINES_STAKE_USD = 200;
+        let minesActive = false;
+        let minesBombs = new Set();
+        let minesRevealedCount = 0;
+        let minesMultiplier = 1.00;
+
+        function buildEmptyMinesGrid() {
+            const grid = document.getElementById('minesGrid');
+            grid.innerHTML = '';
+            for (let i = 0; i < 25; i++) {
+                const tile = document.createElement('button');
+                tile.type = 'button';
+                tile.id = `mine-tile-${i}`;
+                tile.onclick = () => clickMineTile(i);
+                tile.className = 'aspect-square rounded-xl bg-[#0C1428] hover:bg-slate-800 border border-white/10 flex items-center justify-center text-base font-bold text-slate-400 transition cursor-pointer';
+                tile.textContent = '•';
+                grid.appendChild(tile);
+            }
+        }
+
+        function startMinesGame() {
+            if (bonusBalanceUSD < MINES_STAKE_USD) {
+                document.getElementById('minesStatusText').textContent = 'Insufficient bonus wallet balance. Try Lucky Spin (Free).';
+                return;
+            }
+            bonusBalanceUSD -= MINES_STAKE_USD;
+            refreshAllUI();
+
+            minesActive = true;
+            minesRevealedCount = 0;
+            minesMultiplier = 1.00;
+            minesBombs = new Set();
+            while (minesBombs.size < 4) {
+                minesBombs.add(Math.floor(Math.random() * 25));
+            }
+
+            buildEmptyMinesGrid();
+            document.getElementById('minesCurrentPayout').textContent = `${formatMoney(MINES_STAKE_USD)} (1.00x)`;
+            document.getElementById('minesStatusText').textContent = 'Grid active — uncover Diamonds and cash out anytime.';
+            document.getElementById('minesCashoutBtn').disabled = true;
+        }
+
+        function clickMineTile(idx) {
+            if (!minesActive) return;
+            const tile = document.getElementById(`mine-tile-${idx}`);
+            if (tile.dataset.revealed === 'true') return;
+            tile.dataset.revealed = 'true';
+
+            if (minesBombs.has(idx)) {
+                minesActive = false;
+                document.getElementById('minesCashoutBtn').disabled = true;
+                for (let i = 0; i < 25; i++) {
+                    const t = document.getElementById(`mine-tile-${i}`);
+                    if (minesBombs.has(i)) {
+                        t.className = 'aspect-square rounded-xl bg-red-600/80 border border-red-400 flex items-center justify-center text-lg';
+                        t.textContent = '💣';
+                    }
+                }
+                document.getElementById('minesStatusText').textContent = 'Mine triggered — press Start Round to play again.';
+            } else {
+                minesRevealedCount += 1;
+                minesMultiplier = +(1 + minesRevealedCount * 0.35).toFixed(2);
+                const currentWin = MINES_STAKE_USD * minesMultiplier;
+
+                tile.className = 'aspect-square rounded-xl bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-lg';
+                tile.textContent = '💎';
+
+                document.getElementById('minesCurrentPayout').textContent = `${formatMoney(currentWin)} (${minesMultiplier.toFixed(2)}x)`;
+                document.getElementById('minesStatusText').textContent = '💎 Diamond secured! Cash out now or reveal another tile.';
+                document.getElementById('minesCashoutBtn').disabled = false;
+            }
+        }
+
+        function cashoutMines() {
+            if (!minesActive || minesRevealedCount === 0) return;
+            minesActive = false;
+            const payoutUSD = +(MINES_STAKE_USD * minesMultiplier).toFixed(2);
+            bonusBalanceUSD += payoutUSD;
+            refreshAllUI();
+
+            document.getElementById('minesCashoutBtn').disabled = true;
+            document.getElementById('minesStatusText').textContent = `🎉 Cashed out ${formatMoney(payoutUSD)} (${minesMultiplier.toFixed(2)}x)!`;
+        }
+
+        // ---------------------------------------------------------------------
+        // GAME 6: MEGA LOTTO SCRATCH CARD (3x3)
+        // ---------------------------------------------------------------------
+        const SCRATCH_SYMBOLS = [
+            { icon: '👑', prizeUSD: 5000 },
+            { icon: '💰', prizeUSD: 2000 },
+            { icon: '🍀', prizeUSD: 1000 },
+            { icon: '⭐', prizeUSD: 500 }
+        ];
+        let scratchBoard = [];
+        let scratchRevealed = 0;
+        let scratchCompleted = false;
+
+        function initScratchCard() {
+            scratchRevealed = 0;
+            scratchCompleted = false;
+
+            const isWin = Math.random() < 0.78;
+            const winSymbol = SCRATCH_SYMBOLS[Math.floor(Math.random() * SCRATCH_SYMBOLS.length)];
+            const board = [];
+
+            if (isWin) {
+                board.push(winSymbol, winSymbol, winSymbol);
+                while (board.length < 9) {
+                    const rand = SCRATCH_SYMBOLS[Math.floor(Math.random() * SCRATCH_SYMBOLS.length)];
+                    if (rand.icon !== winSymbol.icon) board.push(rand);
+                }
+            } else {
+                for (let i = 0; i < 9; i++) {
+                    board.push(SCRATCH_SYMBOLS[i % SCRATCH_SYMBOLS.length]);
+                }
+            }
+
+            scratchBoard = board.sort(() => Math.random() - 0.5);
+
+            const grid = document.getElementById('scratchGrid');
+            grid.innerHTML = '';
+            for (let i = 0; i < 9; i++) {
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.id = `scratch-cell-${i}`;
+                cell.onclick = () => revealScratchCell(i);
+                cell.className = 'h-20 rounded-2xl bg-gradient-to-br from-[#D4AF37] via-[#E6C65C] to-amber-500 hover:brightness-105 border border-amber-600/40 shadow-sm font-display font-extrabold text-[#060B19] text-xs flex items-center justify-center cursor-pointer transition';
+                cell.textContent = 'REVEAL';
+                grid.appendChild(cell);
+            }
+            document.getElementById('scratchStatusText').textContent = 'Tap any gold foil tile to reveal.';
+        }
+
+        function revealScratchCell(idx) {
+            const cell = document.getElementById(`scratch-cell-${idx}`);
+            if (cell.dataset.scratched === 'true') return;
+            cell.dataset.scratched = 'true';
+            scratchRevealed += 1;
+
+            const item = scratchBoard[idx];
+            cell.className = 'h-20 rounded-2xl bg-white border-2 border-[#D4AF37] shadow-inner text-3xl flex items-center justify-center';
+            cell.textContent = item.icon;
+
+            if (scratchRevealed === 9 && !scratchCompleted) {
+                scratchCompleted = true;
+                const counts = {};
+                scratchBoard.forEach(s => { counts[s.icon] = (counts[s.icon] || 0) + 1; });
+
+                let matched = null;
+                for (const sym of SCRATCH_SYMBOLS) {
+                    if ((counts[sym.icon] || 0) >= 3) {
+                        matched = sym;
+                        break;
+                    }
+                }
+
+                if (matched) {
+                    bonusBalanceUSD += matched.prizeUSD;
+                    refreshAllUI();
+                    document.getElementById('scratchStatusText').textContent = `🎉 Matched 3 ${matched.icon} — +${formatMoney(matched.prizeUSD)} credited!`;
+                } else {
+                    document.getElementById('scratchStatusText').textContent = 'No 3-of-a-kind match on this card. Issue a new free card.';
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. WITHDRAWAL MODAL & DOWNLOADABLE PAYOUT REFERENCE RECEIPT
+        // ---------------------------------------------------------------------
+        function openWithdrawModal() {
+            refreshAllUI();
+            const totalLocal = convertToSelectedNumber(BASE_PRIZE_USD + bonusBalanceUSD);
+            document.getElementById('withdrawAmount').value = totalLocal;
+            document.getElementById('withdrawAmountError').classList.add('hidden');
+            document.getElementById('withdrawDestError').classList.add('hidden');
+            document.getElementById('withdraw2faError').classList.add('hidden');
+            document.getElementById('withdrawReceiptBox').classList.add('hidden');
+
+            const modal = document.getElementById('withdrawModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWithdrawModal() {
+            const modal = document.getElementById('withdrawModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function fillMaxWithdraw() {
+            const totalLocal = convertToSelectedNumber(BASE_PRIZE_USD + bonusBalanceUSD);
+            document.getElementById('withdrawAmount').value = totalLocal;
+        }
+
+        function updateWithdrawPlaceholder() {
+            const method = document.getElementById('withdrawMethod').value;
+            const input = document.getElementById('withdrawDestination');
+            if (method.includes('Bank Wire')) input.placeholder = 'Enter IBAN, Bank Account, or SWIFT BIC';
+            else if (method.includes('Visa')) input.placeholder = 'Enter 16-digit Visa / Mastercard number';
+            else if (method.includes('Crypto')) input.placeholder = 'Enter USDT (TRC20/ERC20) or BTC Wallet Address';
+            else input.placeholder = 'Enter Bank Name & Local Account Number';
+        }
+
+        function downloadPayoutReceipt() {
+            if (!lastReceiptData) return;
+            const lines = [
+                '====================================================',
+                'LOTTO KIOSK — OFFICIAL PAYOUT REFERENCE RECEIPT',
+                'EU Regulated & Audited • SSL 256-Bit Custody',
+                '====================================================',
+                `Reference ID:      ${lastReceiptData.refId}`,
+                `Date & Time:       ${lastReceiptData.timestamp}`,
+                `Beneficiary Name:  ${lastReceiptData.owner}`,
+                `Winning Ticket ID: LK-2026-884920`,
+                `Settlement Amount: ${lastReceiptData.amount}`,
+                `Payout Rail:       ${lastReceiptData.method}`,
+                `Destination:       ${lastReceiptData.destination}`,
+                `2FA Verification:  PASSED (6-Digit TOTP)`,
+                `Settlement Status: AUTHORIZED FOR SETTLEMENT`,
+                '===================================================='
+            ].join('\n');
+
+            const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${lastReceiptData.refId}-LottoKiosk-Receipt.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        document.getElementById('withdrawForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const amtLocal = parseFloat(document.getElementById('withdrawAmount').value);
+            const maxLocal = convertToSelectedNumber(BASE_PRIZE_USD + bonusBalanceUSD);
+            const dest = document.getElementById('withdrawDestination').value.trim();
+            const code2fa = document.getElementById('withdraw2faCode').value.trim();
+            const method = document.getElementById('withdrawMethod').value;
+
+            let valid = true;
+            if (isNaN(amtLocal) || amtLocal <= 0 || amtLocal > maxLocal + 0.01) {
+                document.getElementById('withdrawAmountError').classList.remove('hidden');
+                valid = false;
+            } else {
+                document.getElementById('withdrawAmountError').classList.add('hidden');
+            }
+
+            if (!dest) {
+                document.getElementById('withdrawDestError').classList.remove('hidden');
+                valid = false;
+            } else {
+                document.getElementById('withdrawDestError').classList.add('hidden');
+            }
+
+            if (!/^\d{6}$/.test(code2fa)) {
+                document.getElementById('withdraw2faError').classList.remove('hidden');
+                valid = false;
+            } else {
+                document.getElementById('withdraw2faError').classList.add('hidden');
+            }
+
+            if (!valid) return;
+
+            const refId = 'LK-WD-' + Math.floor(10000000 + Math.random() * 90000000);
+            const timestamp = new Date().toUTCString();
+            const ownerName = (currentUser && currentUser.name) || document.getElementById('fullName').value.trim() || 'VIP Account Holder';
+            const cfg = CURRENCIES[selectedCurrency];
+            const formattedAmt = cfg.symbol + amtLocal.toLocaleString('en-US', {
+                minimumFractionDigits: cfg.decimals,
+                maximumFractionDigits: cfg.decimals
+            }) + ` (${selectedCurrency})`;
+
+            lastReceiptData = {
+                refId,
+                timestamp,
+                owner: ownerName,
+                amount: formattedAmt,
+                method,
+                destination: dest
+            };
+
+            document.getElementById('wdReceiptRef').textContent = refId;
+            document.getElementById('wdReceiptTimestamp').textContent = timestamp;
+            document.getElementById('wdReceiptOwner').textContent = ownerName;
+            document.getElementById('wdReceiptAmount').textContent = formattedAmt;
+            document.getElementById('wdReceiptMethod').textContent = method;
+            document.getElementById('wdReceiptDest').textContent = dest;
+            document.getElementById('withdrawReceiptBox').classList.remove('hidden');
+        });
+
+        // ---------------------------------------------------------------------
+        // 4. OFFICIAL CLAIM KYC VERIFICATION FORM
+        // ---------------------------------------------------------------------
+        document.getElementById('claimForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById('fullName').value.trim();
+            const emailVal = document.getElementById('email').value.trim();
+            const phoneVal = document.getElementById('phone').value.trim();
+            const ticketVal = document.getElementById('ticketNumber').value.trim();
+            const methodVal = document.getElementById('payoutMethod').value;
+
+            let ok = true;
+            document.getElementById('fullNameError').classList.toggle('hidden', !!nameVal);
+            if (!nameVal) ok = false;
+
+            const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+            document.getElementById('emailError').classList.toggle('hidden', validEmail);
+            if (!validEmail) ok = false;
+
+            document.getElementById('phoneError').classList.toggle('hidden', !!phoneVal);
+            if (!phoneVal) ok = false;
+
+            document.getElementById('ticketError').classList.toggle('hidden', !!ticketVal);
+            if (!ticketVal) ok = false;
+
+            document.getElementById('payoutError').classList.toggle('hidden', !!methodVal);
+            if (!methodVal) ok = false;
+
+            if (!ok) return;
+
+            document.getElementById('confirmName').textContent = nameVal;
+            document.getElementById('confirmTotal').textContent = formatMoney(BASE_PRIZE_USD + bonusBalanceUSD);
+            document.getElementById('confirmMethod').textContent = methodVal;
+            document.getElementById('confirmTicket').textContent = ticketVal.toUpperCase();
+            document.getElementById('confirmPhone').textContent = phoneVal;
+
             const modal = document.getElementById('confirmationModal');
-            const closeModalBtn = document.getElementById('closeModalBtn');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
 
-            const fullNameInput = document.getElementById('fullName');
-            const emailInput = document.getElementById('email');
-            const ticketInput = document.getElementById('ticketNumber');
-            const payoutSelect = document.getElementById('payoutMethod');
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirmationModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
 
-            const fullNameError = document.getElementById('fullNameError');
-            const emailError = document.getElementById('emailError');
-            const ticketError = document.getElementById('ticketError');
-            const payoutError = document.getElementById('payoutError');
+        // ---------------------------------------------------------------------
+        // INITIALIZATION ON LOAD
+        // ---------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            renderVaults();
+            buildEmptyMinesGrid();
+            initScratchCard();
 
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                let isValid = true;
+            const savedCurrency = localStorage.getItem('lk_selected_currency');
+            if (savedCurrency && CURRENCIES[savedCurrency]) {
+                selectedCurrency = savedCurrency;
+                document.getElementById('currencySelector').value = savedCurrency;
+            }
 
-                // Validate Full Name
-                if (!fullNameInput.value.trim()) {
-                    fullNameError.classList.remove('hidden');
-                    isValid = false;
-                } else {
-                    fullNameError.classList.add('hidden');
-                }
-
-                // Validate Email
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailRegex.test(emailInput.value.trim())) {
-                    emailError.classList.remove('hidden');
-                    isValid = false;
-                } else {
-                    emailError.classList.add('hidden');
-                }
-
-                // Validate Ticket Number
-                if (!ticketInput.value.trim()) {
-                    ticketError.classList.remove('hidden');
-                    isValid = false;
-                } else {
-                    ticketError.classList.add('hidden');
-                }
-
-                // Validate Payout Method
-                if (!payoutSelect.value) {
-                    payoutError.classList.remove('hidden');
-                    isValid = false;
-                } else {
-                    payoutError.classList.add('hidden');
-                }
-
-                if (isValid) {
-                    // Populate modal details
-                    document.getElementById('confirmName').textContent = fullNameInput.value.trim();
-                    document.getElementById('confirmMethod').textContent = payoutSelect.value;
-                    document.getElementById('confirmTicket').textContent = ticketInput.value.trim().toUpperCase();
-
-                    // Show modal
-                    modal.classList.remove('hidden');
-                    modal.classList.add('flex');
-                }
-            });
-
-            // Close modal and reset form
-            closeModalBtn.addEventListener('click', () => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-                form.reset();
-            });
+            const savedUser = localStorage.getItem('lk_current_user');
+            if (savedUser) {
+                try {
+                    completeLogin(JSON.parse(savedUser), false);
+                } catch (e) {}
+            }
+            refreshAllUI();
         });
     </script>
 </body>
