@@ -1,1579 +1,2072 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <!-- Viewport, SEO & Portal Metadata for claim.maildesk.website -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b1f3a" />
-  <meta name="description" content="Lotto Kiosk — Live US Lottery Draw Results, Multi-State Jackpots, Number Checker, Instant Kiosk Mini-Games, and VIP Claim Vault on claim.maildesk.website." />
-  <title>Lotto Kiosk — Lottery Results, Jackpots, Games &amp; VIP Vault</title>
+  <meta name="theme-color" content="#0d1117" />
+  <meta name="description" content="Lotto Kiosk — Latest Powerball & Mega Millions results, Mini 3 game, PLAY weekly fantasy tourney, Annuity Calculator, and State Lotteries on claim.maildesk.website." />
+  <title>LOTTO KIOSK — Latest Results, Games &amp; Annuity Calculator</title>
 
-  <!-- Typography & Tailwind CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
           },
           colors: {
-            navy: {
-              950: '#061224',
-              900: '#0b1f3a',
-              800: '#132e52',
-              700: '#1c4173'
-            },
-            gold: {
-              400: '#facc15',
-              500: '#eab308',
-              600: '#ca8a04'
-            }
+            canvas: '#0d1117',
+            card: '#161b22',
+            card2: '#1c2128',
+            borderDark: '#30363d'
           }
         }
       }
     };
   </script>
   <style>
-    /* Custom Lottery Ball Shading & Micro-Animations */
-    .lotto-ball {
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #0d1117;
+      color: #f0f6fc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Lottery Number Balls */
+    .ball {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 2.35rem;
-      height: 2.35rem;
+      width: 2.4rem;
+      height: 2.4rem;
       border-radius: 9999px;
       font-weight: 800;
-      font-size: 0.875rem;
-      line-height: 1;
-      box-shadow: inset 0 -3px 5px rgba(15, 23, 42, 0.16), 0 2px 4px rgba(15, 23, 42, 0.12);
-      transition: transform 0.18s ease;
+      font-size: 0.9rem;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.28), 0 2px 5px rgba(0, 0, 0, 0.35);
     }
-    .lotto-ball:hover {
-      transform: translateY(-2px);
-    }
+
     .ball-white {
-      background: radial-gradient(circle at 30% 30%, #ffffff, #e2e8f0);
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
+      background: radial-gradient(circle at 32% 30%, #ffffff, #d0d7de);
+      color: #0d1117;
     }
+
     .ball-red {
-      background: radial-gradient(circle at 30% 30%, #ef4444, #b91c1c);
+      background: radial-gradient(circle at 32% 30%, #f85149, #b62324);
       color: #ffffff;
-      border: 1px solid #991b1b;
     }
+
     .ball-gold {
-      background: radial-gradient(circle at 30% 30%, #fde047, #ca8a04);
-      color: #0f172a;
-      border: 1px solid #a16207;
+      background: radial-gradient(circle at 32% 30%, #f2cc60, #bb8009);
+      color: #0d1117;
     }
-    .ball-blue {
-      background: radial-gradient(circle at 30% 30%, #3b82f6, #1d4ed8);
-      color: #ffffff;
-      border: 1px solid #1e40af;
+
+    .ball-tag {
+      position: absolute;
+      bottom: -3px;
+      right: -5px;
+      background: #0d1117;
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+      font-size: 8px;
+      font-weight: 800;
+      padding: 1px 4px;
+      border-radius: 9999px;
+      line-height: 1;
+      letter-spacing: 0.03em;
     }
-    .ball-emerald {
-      background: radial-gradient(circle at 30% 30%, #10b981, #047857);
-      color: #ffffff;
-      border: 1px solid #065f46;
+
+    /* Rainbow Gradient Card Border for Mini 3 */
+    .rainbow-card-wrap {
+      position: relative;
+      border-radius: 20px;
+      padding: 1.5px;
+      background: linear-gradient(135deg, #3b82f6, #10b981, #eab308, #ec4899, #8b5cf6);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
-    @keyframes spinWheelPulse {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-      100% { transform: scale(1); }
+
+    .rainbow-card-inner {
+      background: #131820;
+      border-radius: 18.5px;
     }
-    .spin-active {
-      animation: spinWheelPulse 0.45s ease-in-out infinite;
+
+    /* Hide scrollbars on horizontal tab bars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body class="min-h-screen bg-slate-100 text-slate-900 font-sans antialiased">
+<body class="min-h-screen bg-[#0d1117] text-[#f0f6fc] antialiased selection:bg-blue-500/30 selection:text-blue-200">
 
-  <!-- 1. TOP UTILITY BAR & MAIN NAVIGATION HEADER -->
-  <div class="bg-navy-950 text-slate-300 text-xs border-b border-navy-800">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
-      <div class="flex items-center gap-3">
-        <span class="inline-flex items-center gap-1.5 font-semibold text-emerald-400">
-          <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Official Draw Feed Active
+  <!-- ======================================================================= -->
+  <!-- 1. STICKY DARK TOP NAVIGATION BAR                                       -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 border-b border-[#30363d] bg-[#0d1117]/95 backdrop-blur-md">
+    <div class="mx-auto flex h-14 max-w-2xl items-center justify-between px-3.5 sm:px-5">
+      <!-- Left: Hamburger MENU -->
+      <button
+        type="button"
+        id="openMenuBtn"
+        aria-label="Open Navigation Menu"
+        class="inline-flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-extrabold tracking-wider text-[#f0f6fc] hover:bg-[#161b22] active:scale-95 transition"
+      >
+        <svg class="h-5 w-5 text-[#f0f6fc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </svg>
+        <span>MENU</span>
+      </button>
+
+      <!-- Center: Brand Wordmark + Globe/Star Emblem -->
+      <button
+        type="button"
+        id="brandHomeBtn"
+        class="inline-flex items-center gap-1.5 text-center focus:outline-none group"
+      >
+        <span class="text-base sm:text-lg font-black tracking-tight text-white">
+          LOTTO <span class="text-[#58a6ff]">KIOSK</span>
         </span>
-        <span class="hidden sm:inline text-slate-500">|</span>
-        <span class="hidden sm:inline text-slate-300" id="liveHeaderClock">Updated Live • claim.maildesk.website</span>
-      </div>
-      <div class="flex items-center gap-3">
-        <button type="button" id="soundToggleBtn" class="inline-flex items-center gap-1 rounded-md bg-navy-900 px-2.5 py-1 text-xs font-semibold text-slate-200 hover:bg-navy-800 border border-navy-700 transition">
-          <span id="soundIcon">🔊</span>
-          <span id="soundText">Sound On</span>
+        <span class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-tr from-blue-600 to-emerald-400 text-[10px] font-black text-[#0d1117] shadow">
+          ★
+        </span>
+      </button>
+
+      <!-- Right: Info (i) Button + Log in Pill -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="openInfoBtn"
+          aria-label="Portal Info"
+          class="flex h-8 w-8 items-center justify-center rounded-full border border-[#30363d] bg-[#161b22] text-xs font-extrabold text-[#c9d1d9] hover:border-[#8b949e] hover:text-white transition"
+        >
+          i
         </button>
-        <button type="button" id="headerQuickVaultBtn" class="font-bold text-gold-400 hover:text-gold-500 transition">
-          VIP Balance: <span id="headerBalanceBadge">$0.00</span> →
-        </button>
-      </div>
-    </div>
-  </div>
 
-  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-      <!-- Brand Identity -->
-      <a href="#top" class="flex items-center gap-3 group">
-        <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-gold-400 shadow-md border-2 border-gold-500">
-          <!-- Custom Inline SVG Clover/Ticket Emblem -->
-          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a3 3 0 0 1 3 3c0 1.66-3 4-3 4s-3-2.34-3-4a3 3 0 0 1 3-3Z" fill="currentColor" fill-opacity="0.25"/>
-            <path d="M21 12a3 3 0 0 1-3 3c-1.66 0-4-3-4-3s2.34-3 4-3a3 3 0 0 1 3 3Z" fill="currentColor" fill-opacity="0.25"/>
-            <path d="M3 12a3 3 0 0 0 3 3c1.66 0 4-3 4-3s-2.34-3-4-3a3 3 0 0 0-3 3Z" fill="currentColor" fill-opacity="0.25"/>
-            <path d="M12 14v7"/>
-            <path d="M9 21h6"/>
-          </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="text-xl font-black tracking-tight text-navy-900">Lotto<span class="text-amber-600">Kiosk</span></span>
-            <span class="rounded bg-navy-900 px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-gold-400">USA</span>
-          </div>
-          <p class="text-[11px] font-medium text-slate-500">Results, Jackpots &amp; VIP Claim Portal</p>
-        </div>
-      </a>
-
-      <!-- State / Region Selector & Navigation Links -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-4">
-        <div class="relative">
-          <label for="jurisdictionSelect" class="sr-only">Select State or Jurisdiction</label>
-          <select id="jurisdictionSelect" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold text-navy-900 outline-none focus:border-navy-900 focus:ring-2 focus:ring-navy-900/15 cursor-pointer">
-            <option value="ALL">All Jurisdictions (USA)</option>
-            <option value="MULTI">Multi-State Games</option>
-            <option value="CA">California (CA)</option>
-            <option value="FL">Florida (FL)</option>
-            <option value="NY">New York (NY)</option>
-            <option value="TX">Texas (TX)</option>
-          </select>
-        </div>
-
-        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 text-sm font-bold text-slate-700">
-          <a href="#resultsSection" class="hover:text-navy-900 transition">Results</a>
-          <a href="#jackpotsSection" class="hover:text-navy-900 transition">Jackpots</a>
-          <a href="#checkerSection" class="hover:text-navy-900 transition">Number Checker</a>
-          <a href="#gamesSection" class="hover:text-navy-900 transition">Games</a>
-        </nav>
-
-        <button type="button" id="openVaultNavBtn" class="inline-flex items-center gap-2 rounded-lg bg-navy-900 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow-sm hover:bg-navy-800 active:scale-[0.99] transition">
-          <span class="h-2 w-2 rounded-full bg-gold-400"></span>
-          <span id="navVaultBtnLabel">VIP Claim Vault</span>
+        <button
+          type="button"
+          id="headerAuthBtn"
+          class="rounded-full border border-[#30363d] bg-[#161b22] px-3.5 py-1.5 text-xs font-bold text-white hover:border-[#58a6ff] hover:bg-[#1c2128] active:scale-95 transition"
+        >
+          Log in
         </button>
       </div>
-    </div>
-
-    <!-- Mobile Secondary Nav Strip -->
-    <div class="flex md:hidden items-center justify-around border-t border-slate-100 bg-slate-50 px-2 py-2 text-xs font-bold text-slate-700">
-      <a href="#resultsSection" class="px-2 py-1 hover:text-navy-900">Results</a>
-      <a href="#jackpotsSection" class="px-2 py-1 hover:text-navy-900">Jackpots</a>
-      <a href="#checkerSection" class="px-2 py-1 hover:text-navy-900">Checker</a>
-      <a href="#gamesSection" class="px-2 py-1 hover:text-navy-900">Mini-Games</a>
     </div>
   </header>
 
-  <!-- Inline Notification Banner (Replaces alert()) -->
-  <div id="globalToastWrap" class="mx-auto max-w-7xl px-4 pt-3 sm:px-6 hidden">
-    <div id="globalToast" role="status" aria-live="polite" class="flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-semibold shadow-sm">
-      <span id="globalToastText"></span>
-      <button type="button" id="closeToastBtn" class="text-xs font-extrabold uppercase tracking-wider opacity-75 hover:opacity-100">Dismiss</button>
+  <!-- Toast Banner (Replaces alert()) -->
+  <div id="toastContainer" class="pointer-events-none fixed bottom-20 left-1/2 z-50 w-[92%] max-w-md -translate-x-1/2 hidden">
+    <div id="toastBox" role="status" aria-live="polite" class="pointer-events-auto flex items-center justify-between gap-3 rounded-xl border border-[#30363d] bg-[#161b22] px-4 py-3 text-xs font-semibold text-white shadow-2xl">
+      <span id="toastMessage"></span>
+      <button type="button" id="toastDismissBtn" class="text-[11px] font-extrabold text-[#58a6ff]">OK</button>
     </div>
   </div>
 
-  <!-- 2. HERO BANNER: FEATURED JACKPOTS -->
-  <section id="jackpotsSection" class="bg-gradient-to-b from-navy-900 via-navy-900 to-navy-950 text-white border-b-4 border-gold-500">
-    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
-      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end mb-6">
-        <div>
-          <span class="inline-flex items-center gap-1.5 rounded-full bg-gold-400/15 border border-gold-400/30 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-gold-400">
-            Featured Multi-State &amp; National Jackpots
-          </span>
-          <h1 class="mt-2.5 text-2xl font-black tracking-tight sm:text-4xl">
-            Today’s Top Lottery Jackpots &amp; Winning Numbers
-          </h1>
-          <p class="mt-1.5 max-w-2xl text-sm text-slate-300">
-            Compare estimated annuity jackpots, verify your ticket numbers instantly, play free kiosk mini-games, and claim verified VIP rewards.
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-2.5">
-          <a href="#resultsSection" class="rounded-lg bg-white px-4 py-2.5 text-xs sm:text-sm font-extrabold text-navy-900 shadow hover:bg-slate-100 transition">
-            View All Numbers
-          </a>
-          <button type="button" id="heroClaimVipBtn" class="rounded-lg bg-gold-400 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-navy-950 shadow hover:bg-gold-500 transition">
-            Claim VIP Bonus (+$25.00)
+  <!-- Back to Top Floating Pill -->
+  <button
+    type="button"
+    id="backToTopBtn"
+    class="fixed bottom-5 left-4 z-30 hidden items-center gap-1.5 rounded-full border border-[#30363d] bg-[#1c2128]/95 px-3.5 py-2 text-xs font-bold text-[#f0f6fc] shadow-lg backdrop-blur hover:border-[#58a6ff] transition"
+  >
+    <span>↑</span>
+    <span>Back to top</span>
+  </button>
+
+  <!-- ======================================================================= -->
+  <!-- 2. FULL-SCREEN SLIDE-OVER NAVIGATION DRAWER                             -->
+  <!-- ======================================================================= -->
+  <div id="navDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs">
+    <aside
+      id="navDrawerPanel"
+      aria-label="Main Menu"
+      class="flex h-full w-full max-w-sm flex-col justify-between bg-[#0d1117] border-r border-[#30363d] overflow-y-auto"
+    >
+      <div>
+        <!-- Drawer Top Header -->
+        <div class="flex h-14 items-center justify-between border-b border-[#30363d] px-4">
+          <button
+            type="button"
+            id="closeMenuBtn"
+            class="inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-extrabold tracking-wider text-[#f0f6fc] hover:bg-[#161b22]"
+          >
+            <span class="text-base leading-none">✕</span>
+            <span>CLOSE</span>
           </button>
+
+          <span class="inline-flex items-center gap-1.5 text-base font-black tracking-tight text-white">
+            LOTTO <span class="text-[#58a6ff]">KIOSK</span>
+            <span class="inline-flex h-4 w-4 items-center justify-center rounded-full bg-blue-500 text-[9px] text-[#0d1117]">★</span>
+          </span>
+
+          <button
+            type="button"
+            id="drawerHeaderLoginBtn"
+            class="rounded-full border border-[#30363d] bg-[#161b22] px-3 py-1 text-xs font-bold text-white"
+          >
+            Log in
+          </button>
+        </div>
+
+        <!-- Drawer Links -->
+        <nav class="divide-y divide-[#21262d] px-4">
+          <button type="button" data-nav-view="home" class="drawer-nav-item flex w-full items-center justify-between py-4 text-left text-base font-bold text-white hover:text-[#58a6ff]">
+            <span>Home</span>
+          </button>
+
+          <button type="button" data-nav-game="powerball" class="drawer-game-item flex w-full items-center justify-between py-4 text-left text-base font-bold text-white hover:text-[#58a6ff]">
+            <span>Powerball</span>
+          </button>
+
+          <button type="button" data-nav-game="megamillions" class="drawer-game-item flex w-full items-center justify-between py-4 text-left text-base font-bold text-white hover:text-[#58a6ff]">
+            <span>Mega Millions</span>
+          </button>
+
+          <!-- Expandable States Submenu -->
+          <div class="py-2">
+            <button
+              type="button"
+              id="drawerStatesToggleBtn"
+              aria-expanded="false"
+              class="flex w-full items-center justify-between py-2.5 text-left text-base font-bold text-white hover:text-[#58a6ff]"
+            >
+              <span>States</span>
+              <span id="drawerStatesChevron" class="text-sm text-[#8b949e] transition-transform">›</span>
+            </button>
+            <div id="drawerStatesSubmenu" class="hidden max-h-60 overflow-y-auto rounded-xl bg-[#161b22] p-2.5 my-1.5 border border-[#30363d]">
+              <p class="px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#8b949e]">A–Z Jurisdictions</p>
+              <div id="drawerStatesList" class="grid grid-cols-1 gap-1 mt-1"></div>
+            </div>
+          </div>
+
+          <button type="button" data-nav-scroll="newsSection" class="drawer-scroll-item flex w-full items-center justify-between py-4 text-left text-base font-bold text-white hover:text-[#58a6ff]">
+            <span>News</span>
+          </button>
+
+          <button type="button" data-nav-scroll="mini3Section" class="drawer-scroll-item flex w-full items-center justify-between py-4 text-left text-base font-bold text-white hover:text-[#58a6ff]">
+            <span>Mini 3</span>
+          </button>
+
+          <button type="button" data-nav-view="play" class="drawer-nav-item flex w-full items-center justify-between py-4 text-left text-base font-bold text-white hover:text-[#58a6ff]">
+            <span>PLAY</span>
+            <span class="rounded bg-emerald-500/20 px-2 py-0.5 text-[10px] font-extrabold text-emerald-400">FREE TOURNEY</span>
+          </button>
+
+          <button type="button" data-nav-view="annuity" class="drawer-nav-item flex w-full items-center justify-between py-4 text-left text-base font-bold text-white hover:text-[#58a6ff]">
+            <span>Annuity Calculator</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Gradient Account Card -->
+      <div class="p-4">
+        <div class="rounded-2xl border border-indigo-500/30 bg-gradient-to-br from-[#1b2238] via-[#17282b] to-[#161b22] p-4 shadow-xl">
+          <p class="text-sm font-extrabold text-white" id="drawerAccountHeadline">Got your Lotto Kiosk free account?</p>
+          <p class="mt-1 text-xs text-[#8b949e]" id="drawerAccountSub">Save favorite games, track Mini 3 XP &amp; enter weekly PLAY tourneys.</p>
+          <div class="mt-3.5 space-y-2" id="drawerLoggedOutBtns">
+            <button type="button" id="drawerJoinBtn" class="w-full rounded-xl bg-[#4f46e5] py-2.5 text-xs font-extrabold text-white shadow hover:bg-[#4338ca] transition">
+              Join
+            </button>
+            <button type="button" id="drawerLogInBtn" class="w-full rounded-xl border border-[#30363d] bg-[#161b22] py-2.5 text-xs font-extrabold text-white hover:bg-[#1c2128] transition">
+              Log in
+            </button>
+          </div>
+          <div class="mt-3.5 hidden space-y-2" id="drawerLoggedInBtns">
+            <button type="button" id="drawerSignOutBtn" class="w-full rounded-xl border border-rose-500/40 bg-rose-950/40 py-2.5 text-xs font-extrabold text-rose-200 hover:bg-rose-900/40 transition">
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 1: MAIN HOME FEED                                                  -->
+  <!-- ======================================================================= -->
+  <main id="viewHome" class="mx-auto max-w-2xl px-3.5 py-6 sm:px-5 space-y-7">
+
+    <!-- Section 1: Latest Powerball and Mega Millions results -->
+    <section aria-labelledby="mainResultsHeading" class="space-y-4">
+      <h1 id="mainResultsHeading" class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
+        Latest Powerball and Mega Millions results
+      </h1>
+
+      <!-- POWERBALL RESULT CARD -->
+      <article class="rounded-2xl border border-[#30363d] bg-[#161b22] p-5 shadow-lg">
+        <!-- Emblem -->
+        <div class="flex flex-col items-center text-center">
+          <div class="inline-flex items-center gap-0.5 rounded-full bg-[#0d1117] px-3 py-1.5 border border-[#30363d]">
+            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] font-black text-[#0d1117]">P</span>
+            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] font-black text-[#0d1117]">O</span>
+            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] font-black text-[#0d1117]">W</span>
+            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] font-black text-[#0d1117]">E</span>
+            <span class="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[10px] font-black text-[#0d1117]">R</span>
+            <span class="rounded-full bg-[#da3633] px-1.5 py-0.5 text-[9px] font-black text-white ml-0.5">BALL</span>
+          </div>
+
+          <h2 class="mt-3 text-xl font-black text-white">Powerball</h2>
+          <p class="text-xs font-medium text-[#8b949e]">Saturday, Dec 12, 2026</p>
+
+          <!-- Winning Numbers -->
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <span class="ball ball-white">19</span>
+            <span class="ball ball-white">33</span>
+            <span class="ball ball-white">51</span>
+            <span class="ball ball-white">54</span>
+            <span class="ball ball-white">55</span>
+            <span class="ball ball-red">25<span class="ball-tag">PB</span></span>
+          </div>
+          <p class="mt-2.5 text-xs font-semibold text-[#8b949e]">Power Play: <strong class="text-white">2</strong></p>
+
+          <p class="mt-4 text-sm text-[#c9d1d9]">
+            Est. jackpot <strong class="text-base font-black text-white">$20 Million</strong>
+          </p>
+
+          <button
+            type="button"
+            data-open-hub="powerball"
+            class="open-hub-btn mt-4 w-full max-w-xs rounded-xl border border-[#30363d] bg-[#1c2128] py-3 text-xs font-extrabold text-white hover:border-[#58a6ff] hover:bg-[#21262d] active:scale-[0.99] transition"
+          >
+            Go to Powerball
+          </button>
+        </div>
+
+        <!-- Nested Next Draw Info Box -->
+        <div class="mt-5 rounded-xl border border-[#30363d] bg-[#0d1117]/80 p-4 space-y-3">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#161b22] text-xs text-[#8b949e] border border-[#30363d]">📅</span>
+            <div>
+              <p class="text-xs text-[#8b949e]">Next Powerball draw</p>
+              <p class="text-xs sm:text-sm font-extrabold text-white">Tomorrow, Dec 14, 2026</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#161b22] text-xs font-bold text-[#8b949e] border border-[#30363d]">$</span>
+            <div>
+              <p class="text-xs text-[#8b949e]">Next est. jackpot</p>
+              <p class="text-sm font-black text-white">$29 Million</p>
+              <p class="text-xs text-[#8b949e]">Cash value: <strong class="text-[#c9d1d9]">$12.4 Million</strong></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MEGA MILLIONS RESULT CARD -->
+      <article class="rounded-2xl border border-[#30363d] bg-[#161b22] p-5 shadow-lg">
+        <div class="flex flex-col items-center text-center">
+          <!-- Custom Mega Millions Emblem -->
+          <div class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#1d4ed8] via-[#2563eb] to-[#d97706] px-3.5 py-1.5 shadow">
+            <span class="text-xs font-black tracking-wider text-yellow-300">★ MEGA MILLIONS</span>
+          </div>
+
+          <h2 class="mt-3 text-xl font-black text-white">Mega Millions</h2>
+          <p class="text-xs font-medium text-[#8b949e]">Friday, Dec 11, 2026</p>
+
+          <!-- Winning Numbers -->
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <span class="ball ball-white">10</span>
+            <span class="ball ball-white">19</span>
+            <span class="ball ball-white">33</span>
+            <span class="ball ball-white">40</span>
+            <span class="ball ball-white">41</span>
+            <span class="ball ball-gold">1<span class="ball-tag">MB</span></span>
+          </div>
+
+          <p class="mt-4 text-sm text-[#c9d1d9]">
+            Est. jackpot <strong class="text-base font-black text-white">$50 Million</strong>
+          </p>
+
+          <button
+            type="button"
+            data-open-hub="megamillions"
+            class="open-hub-btn mt-4 w-full max-w-xs rounded-xl border border-[#30363d] bg-[#1c2128] py-3 text-xs font-extrabold text-white hover:border-[#58a6ff] hover:bg-[#21262d] active:scale-[0.99] transition"
+          >
+            Go to Mega Millions
+          </button>
+        </div>
+
+        <!-- Nested Next Draw Info Box -->
+        <div class="mt-5 rounded-xl border border-[#30363d] bg-[#0d1117]/80 p-4 space-y-3">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#161b22] text-xs text-[#8b949e] border border-[#30363d]">📅</span>
+            <div>
+              <p class="text-xs text-[#8b949e]">Next Mega Millions draw</p>
+              <p class="text-xs sm:text-sm font-extrabold text-white">Tuesday, Dec 15, 2026</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#161b22] text-xs font-bold text-[#8b949e] border border-[#30363d]">$</span>
+            <div>
+              <p class="text-xs text-[#8b949e]">Next est. jackpot</p>
+              <p class="text-sm font-black text-white">$60 Million</p>
+              <p class="text-xs text-[#8b949e]">Cash value: <strong class="text-[#c9d1d9]">$25.4 Million</strong></p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Section 2: INTERACTIVE "MINI 3" GAME WIDGET (RAINBOW GRADIENT CARD) -->
+    <section id="mini3Section" aria-labelledby="mini3Title">
+      <div class="rainbow-card-wrap">
+        <div class="rainbow-card-inner p-5">
+          <!-- Top Bar: Level, XP, Lives -->
+          <div class="flex items-center justify-between gap-2 pb-4 border-b border-[#21262d]">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-slate-800 text-xs text-slate-300">◆</span>
+              <span id="mini3LevelLabel" class="text-xs font-extrabold text-white">Level 1</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 rounded-full border border-purple-500/40 bg-purple-950/40 px-3 py-1 text-xs font-extrabold text-purple-200">
+              <span class="rounded bg-purple-600 px-1 text-[9px] text-white">XP</span>
+              <span id="mini3XpLabel">0</span>
+            </div>
+
+            <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-white">
+              <span class="inline-block h-3.5 w-5 rounded-sm bg-[#2563eb] shadow-xs"></span>
+              <span id="mini3LivesLabel">7</span>
+            </div>
+          </div>
+
+          <!-- Mini 3 Sub-View: HOME (Game Arena) -->
+          <div id="mini3HomeTab" class="pt-5 text-center">
+            <div class="inline-flex items-center justify-center gap-1.5">
+              <span class="inline-flex -space-x-1.5">
+                <span class="h-5 w-5 rounded-full border-2 border-emerald-400 bg-[#131820]"></span>
+                <span class="h-5 w-5 rounded-full border-2 border-amber-400 bg-[#131820]"></span>
+                <span class="h-5 w-5 rounded-full border-2 border-blue-400 bg-[#131820]"></span>
+              </span>
+              <h2 id="mini3Title" class="text-2xl font-black tracking-tight text-white">Mini 3</h2>
+            </div>
+
+            <!-- 3 Circular Slots -->
+            <div class="mt-5 flex items-center justify-center gap-3.5" id="mini3SlotsRow">
+              <div id="mini3Slot0" class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#3b82f6] bg-[#1c2128] text-xl font-black text-white shadow-[0_0_15px_rgba(59,130,246,0.35)]">
+                ?
+              </div>
+              <div id="mini3Slot1" class="flex h-16 w-16 items-center justify-center rounded-full border border-[#30363d] bg-[#1c2128] text-xl font-black text-[#8b949e]">
+                
+              </div>
+              <div id="mini3Slot2" class="flex h-16 w-16 items-center justify-center rounded-full border border-[#30363d] bg-[#1c2128] text-xl font-black text-[#8b949e]">
+                
+              </div>
+            </div>
+
+            <p id="mini3PromptText" class="mt-4 text-sm font-semibold text-[#c9d1d9]">
+              Guess 3 numbers before your lives run out
+            </p>
+
+            <!-- Active Play Keypad (Hidden until Start playing) -->
+            <div id="mini3KeypadArea" class="mt-4 hidden space-y-3">
+              <div id="mini3HintBadge" class="inline-block rounded-lg border border-blue-500/40 bg-blue-950/40 px-3 py-1.5 text-xs font-bold text-blue-200">
+                Pick a digit (0–9) for Slot 1
+              </div>
+
+              <div class="grid grid-cols-5 gap-2 max-w-xs mx-auto" id="mini3DigitsGrid">
+                <!-- Digits 0-9 rendered via JS -->
+              </div>
+            </div>
+
+            <!-- Promo Pill -->
+            <div id="mini3PromoBanner" class="mt-4 flex items-center gap-3 rounded-xl border border-amber-500/40 bg-[#1c1a17] px-3.5 py-2.5 text-left">
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-500/20 text-sm">🎁</span>
+              <span class="text-xs font-semibold text-amber-100">Every day you play unlocks more free games</span>
+            </div>
+
+            <!-- Green Start Playing Button -->
+            <button
+              type="button"
+              id="mini3StartBtn"
+              class="mt-4 w-full rounded-xl bg-[#4ea855] py-3.5 text-sm font-extrabold text-white shadow-lg hover:bg-[#43964a] active:scale-[0.99] transition"
+            >
+              Start playing
+            </button>
+          </div>
+
+          <!-- Mini 3 Sub-View: STATS -->
+          <div id="mini3StatsTab" class="hidden pt-5 space-y-3">
+            <h3 class="text-base font-black text-white">Your Mini 3 Session Stats</h3>
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="rounded-xl border border-[#30363d] bg-[#161b22] p-3">
+                <p class="text-[11px] text-[#8b949e]">Games Won</p>
+                <p id="mini3WinsStat" class="mt-1 text-xl font-black text-emerald-400">0</p>
+              </div>
+              <div class="rounded-xl border border-[#30363d] bg-[#161b22] p-3">
+                <p class="text-[11px] text-[#8b949e]">Total XP</p>
+                <p id="mini3XpStat" class="mt-1 text-xl font-black text-purple-400">0</p>
+              </div>
+              <div class="rounded-xl border border-[#30363d] bg-[#161b22] p-3">
+                <p class="text-[11px] text-[#8b949e]">Lives Left</p>
+                <p id="mini3LivesStat" class="mt-1 text-xl font-black text-blue-400">7</p>
+              </div>
+            </div>
+            <button type="button" id="mini3RefillLivesBtn" class="w-full rounded-xl border border-[#30363d] bg-[#1c2128] py-2.5 text-xs font-extrabold text-white hover:border-[#58a6ff]">
+              Refill Free Daily Lives (7)
+            </button>
+          </div>
+
+          <!-- Mini 3 Sub-View: ME -->
+          <div id="mini3MeTab" class="hidden pt-5 space-y-3">
+            <h3 class="text-base font-black text-white">Player Profile</h3>
+            <div class="rounded-xl border border-[#30363d] bg-[#161b22] p-3.5 text-xs space-y-1.5">
+              <p class="text-[#8b949e]">Status: <strong id="mini3PlayerStatus" class="text-white">Guest Player</strong></p>
+              <p class="text-[#8b949e]">Current Rank: <strong id="mini3PlayerRank" class="text-emerald-400">Bronze Predictor (Level 1)</strong></p>
+            </div>
+            <button type="button" id="mini3MeLoginBtn" class="w-full rounded-xl bg-[#4f46e5] py-2.5 text-xs font-extrabold text-white">
+              Sync Progress with Free Account
+            </button>
+          </div>
+
+          <!-- Bottom Mini-Tab Bar (Home, Stats, Me) -->
+          <div class="mt-5 grid grid-cols-3 border-t border-[#21262d] pt-3 text-center text-xs font-bold">
+            <button type="button" data-mini3-tab="home" class="mini3-tab-btn flex flex-col items-center gap-1 text-[#4ea855]">
+              <span>⌂</span>
+              <span>Home</span>
+            </button>
+            <button type="button" data-mini3-tab="stats" class="mini3-tab-btn flex flex-col items-center gap-1 text-[#8b949e] hover:text-white">
+              <span>📊</span>
+              <span>Stats</span>
+            </button>
+            <button type="button" data-mini3-tab="me" class="mini3-tab-btn flex flex-col items-center gap-1 text-[#8b949e] hover:text-white">
+              <span>👤</span>
+              <span>Me</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: QUICK PICKS ("Lottery numbers ready to go" / "Lost for numbers?") -->
+    <section aria-labelledby="quickPicksHeading" class="space-y-3">
+      <h2 id="quickPicksHeading" class="text-xl font-black text-white">Lottery numbers ready to go</h2>
+
+      <div class="rounded-2xl border border-[#30363d] bg-[#161b22] p-5 shadow-lg">
+        <div class="text-center">
+          <h3 class="text-lg font-extrabold text-white">Lost for numbers?</h3>
+          <p class="text-xs text-[#8b949e]">Quick picks</p>
+        </div>
+
+        <!-- Line Count Selector Tabs (1, 2, 3, 4, 5 + refresh) -->
+        <div class="mt-4 grid grid-cols-5 gap-2" role="group" aria-label="Number of Quick Pick Lines">
+          <button type="button" data-qp-lines="1" class="qp-count-btn rounded-lg border border-[#30363d] bg-[#0d1117] py-2 text-xs font-extrabold text-[#c9d1d9]">1</button>
+          <button type="button" data-qp-lines="2" class="qp-count-btn rounded-lg border border-[#30363d] bg-[#0d1117] py-2 text-xs font-extrabold text-[#c9d1d9]">2</button>
+          <button type="button" data-qp-lines="3" class="qp-count-btn rounded-lg border border-[#30363d] bg-[#0d1117] py-2 text-xs font-extrabold text-[#c9d1d9]">3</button>
+          <button type="button" data-qp-lines="4" class="qp-count-btn rounded-lg border border-[#30363d] bg-[#0d1117] py-2 text-xs font-extrabold text-[#c9d1d9]">4</button>
+          <button type="button" data-qp-lines="5" class="qp-count-btn rounded-lg border border-[#3b82f6] bg-[#1f6feb] py-2 text-xs font-extrabold text-white">5 ↻</button>
+        </div>
+
+        <!-- Generated Lines Container -->
+        <div id="quickPickLinesContainer" class="mt-5 space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- Section 4: DAILY GAME STATS & ON THIS DAY -->
+    <section aria-labelledby="dailyStatsHeading" class="space-y-3">
+      <div>
+        <h2 id="dailyStatsHeading" class="text-xl font-black text-white">Daily game stats</h2>
+        <p class="text-xs text-[#8b949e]">All daily games yesterday</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="rounded-xl border border-[#30363d] bg-[#161b22] p-4">
+          <p class="text-xs font-bold text-[#c9d1d9]">Most Due Number</p>
+          <div class="mt-2"><span class="ball ball-red !w-8 !h-8 !text-xs">0</span></div>
+          <p class="mt-2 text-[10px] font-extrabold uppercase tracking-wider text-[#8b949e]">DRAWN 52 TIMES</p>
+        </div>
+
+        <div class="rounded-xl border border-[#30363d] bg-[#161b22] p-4">
+          <p class="text-xs font-bold text-[#c9d1d9]">Most Due Combo</p>
+          <div class="mt-2 flex items-center gap-1.5">
+            <span class="ball ball-red !w-8 !h-8 !text-xs">7</span>
+            <span class="ball ball-red !w-8 !h-8 !text-xs">7</span>
+          </div>
+          <p class="mt-2 text-[10px] font-extrabold uppercase tracking-wider text-[#8b949e]">DRAWN 8 TIMES</p>
+        </div>
+
+        <div class="rounded-xl border border-[#30363d] bg-[#161b22] p-4">
+          <p class="text-xs font-bold text-[#c9d1d9]">Most Due Triple</p>
+          <div class="mt-2 flex items-center gap-1.5">
+            <span class="ball ball-blue !w-8 !h-8 !text-xs !bg-blue-600 !text-white">2</span>
+            <span class="ball ball-blue !w-8 !h-8 !text-xs !bg-blue-600 !text-white">4</span>
+            <span class="ball ball-blue !w-8 !h-8 !text-xs !bg-blue-600 !text-white">9</span>
+          </div>
+          <p class="mt-2 text-[10px] font-extrabold uppercase tracking-wider text-[#8b949e]">DRAWN 4 TIMES</p>
         </div>
       </div>
 
-      <!-- 4 Featured Jackpot Cards -->
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" id="featuredJackpotsGrid">
-        <!-- Populated dynamically via JS for live countdowns & quick actions -->
+      <!-- On This Day Card -->
+      <div class="rounded-2xl border border-[#30363d] bg-[#161b22] p-4 flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base font-black text-white">On this day</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#c9d1d9]">
+            Keith W. of Washington won $10,000 in a Match 4 draw.
+          </p>
+          <p class="mt-2 text-[10px] font-extrabold uppercase tracking-wider text-[#8b949e]">4 YEARS AGO TODAY</p>
+        </div>
+        <div class="shrink-0 overflow-hidden rounded-xl border border-[#30363d] bg-white text-center shadow">
+          <div class="bg-[#da3633] px-3 py-0.5 text-[10px] font-black uppercase text-white">DEC</div>
+          <div class="px-3 py-1.5 text-lg font-black text-[#0d1117]">13</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: LOTTERY NEWS FEED (PURE SVG/CSS THUMBNAILS) -->
+    <section id="newsSection" aria-labelledby="newsHeading" class="space-y-4">
+      <div>
+        <h2 id="newsHeading" class="text-xl font-black text-white">Lottery News &amp; Winner Stories</h2>
+        <p class="text-xs text-[#8b949e] mt-1">
+          Your daily dose of lottery news, updated every day with stories from the U.S. and beyond.
+        </p>
+      </div>
+
+      <div id="newsCardsList" class="space-y-4"></div>
+
+      <button
+        type="button"
+        id="toggleMoreNewsBtn"
+        class="w-full rounded-xl border border-[#30363d] bg-[#161b22] py-3 text-xs font-extrabold text-white hover:border-[#58a6ff] transition"
+      >
+        More news
+      </button>
+    </section>
+
+    <!-- Section 6: STATE LOTTERIES DIRECTORY & SEARCH -->
+    <section id="statesDirectorySection" aria-labelledby="statesDirHeading" class="space-y-3">
+      <h2 id="statesDirHeading" class="text-xl font-black text-white">State lotteries</h2>
+
+      <div class="relative">
+        <span class="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-sm text-[#8b949e]">🔍</span>
+        <input
+          type="search"
+          id="stateSearchInput"
+          placeholder="Find your state..."
+          aria-label="Find your state"
+          class="w-full rounded-xl border border-[#30363d] bg-[#161b22] py-3 pl-10 pr-4 text-sm text-white placeholder-[#8b949e] outline-none focus:border-[#58a6ff]"
+        />
+      </div>
+
+      <div id="statesGridContainer" class="grid grid-cols-2 gap-x-4 divide-y divide-[#21262d] rounded-2xl border border-[#30363d] bg-[#161b22] px-4 py-2"></div>
+    </section>
+
+    <!-- Section 7: MULTI-STATE GAMES GRID -->
+    <section aria-labelledby="multiStateHeading" class="space-y-3">
+      <h2 id="multiStateHeading" class="text-xl font-black text-white">Multi-state games</h2>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" data-open-hub="powerball" class="open-hub-btn flex h-16 items-center justify-center rounded-xl border border-[#30363d] bg-[#161b22] px-3 hover:border-red-500 transition">
+          <span class="text-xs font-black tracking-tight text-white">POWER<span class="rounded-full bg-[#da3633] px-1.5 py-0.5 text-[10px] ml-0.5">BALL</span></span>
+        </button>
+
+        <button type="button" data-open-hub="megamillions" class="open-hub-btn flex h-16 items-center justify-center rounded-xl border border-[#30363d] bg-gradient-to-r from-[#1d4ed8] to-[#2563eb] px-3 hover:brightness-110 transition">
+          <span class="text-xs font-black text-yellow-300">★ MEGA MILLIONS</span>
+        </button>
+
+        <button type="button" data-open-hub="luckyforlife" class="open-hub-btn flex h-16 items-center justify-center rounded-xl border border-[#30363d] bg-[#161b22] px-3 hover:border-emerald-400 transition">
+          <span class="text-xs font-black text-emerald-400">🍀 Lucky for Life</span>
+        </button>
+
+        <button type="button" data-open-hub="cash4life" class="open-hub-btn flex h-16 items-center justify-center rounded-xl border border-[#30363d] bg-[#1f6f54] px-3 hover:brightness-110 transition">
+          <span class="text-xs font-black tracking-wider text-white">CASH <span class="text-yellow-300">4</span> LIFE</span>
+        </button>
+
+        <button type="button" data-open-hub="gimme5" class="open-hub-btn flex h-16 items-center justify-center rounded-xl border border-[#30363d] bg-[#7e22ce] px-3 hover:brightness-110 transition">
+          <span class="text-sm font-black lowercase text-white">gimme <span class="rounded-full bg-amber-400 px-1.5 text-xs text-[#0d1117]">5</span></span>
+        </button>
+
+        <button type="button" data-open-hub="lottoamerica" class="open-hub-btn flex h-16 items-center justify-center rounded-xl border border-[#30363d] bg-[#1e3a8a] px-3 hover:brightness-110 transition">
+          <span class="text-xs font-black text-white">★ LOTTO <span class="text-red-400">AMERICA</span></span>
+        </button>
+
+        <button type="button" data-open-hub="2by2" class="open-hub-btn flex h-16 items-center justify-center rounded-xl border border-[#30363d] bg-[#b91c1c] px-3 hover:brightness-110 transition">
+          <span class="text-base font-black italic text-white">2by2</span>
+        </button>
+
+        <button type="button" data-open-hub="megabucks" class="open-hub-btn flex h-16 items-center justify-center rounded-xl border border-[#30363d] bg-[#0f4c81] px-3 hover:brightness-110 transition">
+          <span class="text-[11px] font-black uppercase text-cyan-200">TRI-STATE MEGABUCKS</span>
+        </button>
+
+        <button type="button" data-open-hub="millionaire" class="open-hub-btn flex h-16 items-center justify-center rounded-xl border border-[#30363d] bg-[#15803d] px-3 hover:brightness-110 transition">
+          <span class="text-[11px] font-black uppercase text-yellow-200">MILLIONAIRE FOR LIFE</span>
+        </button>
+
+        <button type="button" data-open-hub="xo" class="open-hub-btn flex h-16 items-center justify-center rounded-xl border border-[#30363d] bg-[#161b22] px-3 hover:border-[#58a6ff] transition">
+          <span class="text-sm font-black text-white">X<span class="text-red-500">O</span>’s</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Editorial Footer -->
+    <footer class="border-t border-[#21262d] pt-6 pb-12 text-xs text-[#8b949e] space-y-3">
+      <div class="flex items-center gap-2">
+        <span class="text-sm font-black text-white">LOTTO <span class="text-[#58a6ff]">KIOSK</span></span>
+        <span class="rounded bg-[#161b22] border border-[#30363d] px-2 py-0.5 text-[10px] font-bold text-[#c9d1d9]">claim.maildesk.website</span>
+      </div>
+      <p>
+        Lotto Kiosk provides draw results, quick picks, Mini 3 daily challenges, PLAY fantasy pick tourneys, and annuity payout schedules. Always verify tickets with an official state lottery retailer. Must be 18+ to play.
+      </p>
+    </footer>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 2: GAME HUB & ANNUITY PAYMENT SCHEDULE CALCULATOR                  -->
+  <!-- ======================================================================= -->
+  <section id="viewHub" class="hidden mx-auto max-w-2xl px-3.5 py-6 sm:px-5 space-y-5">
+    <!-- Top Breadcrumb Back -->
+    <div class="flex items-center justify-between">
+      <button type="button" id="hubBackHomeBtn" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#58a6ff] hover:underline">
+        <span>←</span>
+        <span>Back to Results</span>
+      </button>
+      <select id="hubGameSwitcher" aria-label="Switch Lottery Game" class="rounded-lg border border-[#30363d] bg-[#161b22] px-3 py-1.5 text-xs font-bold text-white outline-none">
+        <option value="megamillions">Mega Millions ($60M)</option>
+        <option value="powerball">Powerball ($29M)</option>
+        <option value="lottoamerica">Lotto America ($18.4M)</option>
+      </select>
+    </div>
+
+    <!-- Game Header Banner -->
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <h1 id="hubGameTitle" class="text-2xl sm:text-3xl font-black text-white">Mega Millions</h1>
+        <p id="hubGameSubtitle" class="text-xs text-[#8b949e]">Official hub, draw archive &amp; 30-year annuity schedule</p>
+      </div>
+      <button type="button" id="hubFavoriteBtn" class="rounded-xl border border-[#30363d] bg-[#161b22] px-3.5 py-2 text-xs font-bold text-white hover:border-[#58a6ff]">
+        ♡ Add to favorites
+      </button>
+    </div>
+
+    <!-- Horizontal Sub-Navigation Tabs -->
+    <div class="flex items-center gap-5 overflow-x-auto border-b border-[#30363d] text-xs font-extrabold no-scrollbar">
+      <button type="button" data-hub-tab="hub" class="hub-tab-btn whitespace-nowrap border-b-2 border-[#58a6ff] pb-3 text-white">
+        Game hub
+      </button>
+      <button type="button" data-hub-tab="archive" class="hub-tab-btn whitespace-nowrap border-b-2 border-transparent pb-3 text-[#8b949e] hover:text-white">
+        Archive
+      </button>
+      <button type="button" data-hub-tab="annuity" class="hub-tab-btn whitespace-nowrap border-b-2 border-transparent pb-3 text-[#8b949e] hover:text-white">
+        Annuity payment schedule
+      </button>
+    </div>
+
+    <!-- Sub-Tab A: Game Hub -->
+    <div id="hubTabContentHub" class="space-y-4">
+      <div class="rounded-2xl border border-[#30363d] bg-[#161b22] p-4 space-y-3">
+        <div class="flex items-start gap-3">
+          <span class="flex h-6 w-6 items-center justify-center rounded-md bg-[#0d1117] text-xs">📅</span>
+          <div>
+            <p class="text-xs text-[#8b949e]" id="hubNextDrawLabel">Next Mega Millions draw</p>
+            <p class="text-sm font-extrabold text-white" id="hubNextDrawDate">Tuesday, Dec 15, 2026</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="flex h-6 w-6 items-center justify-center rounded-md bg-[#0d1117] text-xs font-bold">$</span>
+          <div>
+            <p class="text-xs text-[#8b949e]">Next est. jackpot</p>
+            <p class="text-lg font-black text-white" id="hubNextJackpot">$60 Million</p>
+            <p class="text-xs text-[#8b949e]">Cash value: <strong id="hubCashValue" class="text-[#c9d1d9]">$25.4 Million</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-[#30363d] bg-[#161b22] p-5 text-center">
+        <p class="text-xs font-bold uppercase tracking-wider text-[#8b949e]">Latest Winning Numbers</p>
+        <p class="mt-1 text-xs text-[#8b949e]" id="hubLatestDate">Friday, Dec 11, 2026</p>
+        <div id="hubLatestBalls" class="mt-4 flex flex-wrap items-center justify-center gap-2"></div>
+        <button type="button" id="hubJumpAnnuityBtn" class="mt-5 w-full rounded-xl bg-[#1f6feb] py-3 text-xs font-extrabold text-white hover:bg-[#388bfd] transition">
+          Calculate 30-Year Annuity Payout →
+        </button>
+      </div>
+    </div>
+
+    <!-- Sub-Tab B: Archive -->
+    <div id="hubTabContentArchive" class="hidden space-y-2.5">
+      <div class="rounded-xl border border-[#30363d] bg-[#161b22] p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-white">Dec 11, 2026</p>
+          <p class="text-[11px] text-[#8b949e]">Jackpot: $50 Million</p>
+        </div>
+        <div class="flex gap-1.5">
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">10</span>
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">19</span>
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">33</span>
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">40</span>
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">41</span>
+          <span class="ball ball-gold !w-7 !h-7 !text-[11px]">1</span>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[#30363d] bg-[#161b22] p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-white">Dec 08, 2026</p>
+          <p class="text-[11px] text-[#8b949e]">Jackpot: $41 Million</p>
+        </div>
+        <div class="flex gap-1.5">
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">06</span>
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">14</span>
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">29</span>
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">52</span>
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">64</span>
+          <span class="ball ball-gold !w-7 !h-7 !text-[11px]">18</span>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[#30363d] bg-[#161b22] p-4 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-bold text-white">Dec 04, 2026</p>
+          <p class="text-[11px] text-[#8b949e]">Jackpot: $32 Million</p>
+        </div>
+        <div class="flex gap-1.5">
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">03</span>
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">11</span>
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">24</span>
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">47</span>
+          <span class="ball ball-white !w-7 !h-7 !text-[11px]">68</span>
+          <span class="ball ball-gold !w-7 !h-7 !text-[11px]">07</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-Tab C: Annuity Payment Schedule Calculator -->
+    <div id="hubTabContentAnnuity" class="hidden space-y-4">
+      <div>
+        <h2 class="text-xl font-black text-white">Annuity payment schedule</h2>
+        <p class="mt-1 text-xs text-[#8b949e]">
+          Here’s how the current jackpot will be paid over 30 graduated annual installments if the annuity option is selected.
+        </p>
+      </div>
+
+      <!-- Current Jackpot Card -->
+      <div class="rounded-2xl border border-[#30363d] bg-[#161b22] p-4">
+        <p class="text-xs font-bold text-[#c9d1d9]" id="annuityJackpotCardTitle">Current Mega Millions jackpot</p>
+        <p class="text-[11px] text-[#8b949e]" id="annuityJackpotCardDate">Tuesday, Dec 15, 2026</p>
+        <p class="mt-2 text-2xl font-black text-white" id="annuityGrossTotal">$60,000,000</p>
+      </div>
+
+      <!-- Federal Tax Card -->
+      <div class="rounded-2xl border border-[#30363d] bg-[#161b22] p-4 space-y-2.5">
+        <p class="text-xs font-bold text-white">Federal tax</p>
+        <label for="federalTaxSelect" class="block text-[11px] text-[#8b949e]">Select your filing status.</label>
+        <select id="federalTaxSelect" class="w-full rounded-xl border border-[#30363d] bg-[#0d1117] px-3.5 py-2.5 text-xs font-bold text-white outline-none focus:border-[#58a6ff]">
+          <option value="0.24">Withholding (24%)</option>
+          <option value="0.37">Top Federal Bracket (37%)</option>
+        </select>
+        <p id="federalTaxDeductionText" class="text-sm font-black text-white">-$14,400,000</p>
+      </div>
+
+      <!-- State Tax Card -->
+      <div class="rounded-2xl border border-[#30363d] bg-[#161b22] p-4 space-y-2.5">
+        <p class="text-xs font-bold text-white">State tax</p>
+        <label for="stateTaxSelect" class="block text-[11px] text-[#8b949e]">Select your state.</label>
+        <select id="stateTaxSelect" class="w-full rounded-xl border border-[#30363d] bg-[#0d1117] px-3.5 py-2.5 text-xs font-bold text-white outline-none focus:border-[#58a6ff]">
+          <option value="0.048" data-code="AZ">Arizona (4.8%)</option>
+          <option value="0" data-code="CA">California (0% Lottery Exempt)</option>
+          <option value="0" data-code="FL">Florida (0%)</option>
+          <option value="0.0882" data-code="NY">New York (8.82%)</option>
+          <option value="0" data-code="TX">Texas (0%)</option>
+        </select>
+        <p id="stateTaxDeductionText" class="text-sm font-black text-white">-$2,880,000</p>
+      </div>
+
+      <!-- Green Net Jackpot After Tax Card -->
+      <div class="rounded-2xl border border-emerald-500/60 bg-emerald-950/35 p-4">
+        <p class="text-xs font-bold text-emerald-300">Net jackpot after tax</p>
+        <p id="netJackpotAfterTax" class="mt-1 text-2xl font-black text-white">$42,720,000</p>
+      </div>
+
+      <!-- 30-Year Payment Schedule Table -->
+      <div class="overflow-hidden rounded-2xl border border-[#30363d] bg-[#161b22]">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="border-b border-[#30363d] bg-[#0d1117] text-[10px] font-extrabold uppercase tracking-wider text-[#8b949e]">
+              <tr>
+                <th class="px-3.5 py-3">Payment Number</th>
+                <th class="px-3.5 py-3">Gross Payment</th>
+                <th class="px-3.5 py-3" id="tableStateTaxColHeader">State Tax for AZ</th>
+                <th class="px-3.5 py-3">Net Payment</th>
+              </tr>
+            </thead>
+            <tbody id="annuityScheduleBody" class="divide-y divide-[#21262d] font-semibold text-[#f0f6fc]"></tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 3. MAIN CONTENT: RESULTS DIRECTORY + NUMBER CHECKER + MINI-GAMES -->
-  <main id="top" class="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-10">
-
-    <!-- SECTION A: STRUCTURED LOTTERY RESULTS DIRECTORY -->
-    <section id="resultsSection" aria-labelledby="resultsHeading">
-      <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center mb-5">
-        <div>
-          <h2 id="resultsHeading" class="text-xl sm:text-2xl font-black text-navy-900">
-            Latest Winning Numbers Directory
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600" id="activeFilterSubtitle">
-            Showing latest verified draws across All Jurisdictions (USA)
-          </p>
-        </div>
-
-        <!-- Quick Filter Pills -->
-        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter games by category">
-          <button type="button" data-filter="ALL" class="filter-pill rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-bold text-white shadow-sm">All Games</button>
-          <button type="button" data-filter="MULTI" class="filter-pill rounded-lg bg-white border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">Multi-State</button>
-          <button type="button" data-filter="CA" class="filter-pill rounded-lg bg-white border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">California</button>
-          <button type="button" data-filter="FL" class="filter-pill rounded-lg bg-white border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">Florida</button>
-          <button type="button" data-filter="NY" class="filter-pill rounded-lg bg-white border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">New York</button>
-          <button type="button" data-filter="TX" class="filter-pill rounded-lg bg-white border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50">Texas</button>
-        </div>
+  <!-- ======================================================================= -->
+  <!-- VIEW 3: PLAY — FREE WEEKLY FANTASY PICK TOURNEY                         -->
+  <!-- ======================================================================= -->
+  <section id="viewPlay" class="hidden mx-auto max-w-2xl px-3.5 py-6 sm:px-5 space-y-5">
+    <div class="flex items-center justify-between">
+      <button type="button" id="playBackHomeBtn" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#58a6ff] hover:underline">
+        <span>←</span>
+        <span>Back to Home</span>
+      </button>
+      <div class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-950/40 px-3 py-1 text-xs font-extrabold text-amber-300">
+        <span>🪙</span>
+        <span id="playGoldCoinsBadge">250 Gold Coins</span>
       </div>
-
-      <!-- Structured Draw Results Grid -->
-      <div id="resultsCardsGrid" class="grid gap-4 md:grid-cols-2">
-        <!-- Rendered dynamically from DRAW_RESULTS -->
-      </div>
-    </section>
-
-    <!-- SECTION B: INTERACTIVE NUMBER CHECKER + PLAYABLE KIOSK MINI-GAMES -->
-    <div class="grid gap-6 lg:grid-cols-12">
-
-      <!-- Left 5 Cols: Interactive Ticket Number Checker -->
-      <section id="checkerSection" class="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
-          <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600">Ticket Verification Tool</span>
-            <h2 class="text-lg sm:text-xl font-black text-navy-900">Interactive Number Checker</h2>
-          </div>
-          <span class="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-600">5 + 1 Ball</span>
-        </div>
-
-        <form id="numberCheckerForm" class="space-y-4" novalidate>
-          <div>
-            <label for="checkerGameSelect" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
-              Select Lottery Game
-            </label>
-            <select id="checkerGameSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-bold text-navy-900 outline-none focus:border-navy-900">
-              <option value="powerball">Powerball (5 White + Red Powerball)</option>
-              <option value="megamillions">Mega Millions (5 White + Gold Mega Ball)</option>
-              <option value="lottoamerica">Lotto America (5 White + Red Star Ball)</option>
-              <option value="luckyforlife">Lucky for Life (5 White + Emerald Lucky Ball)</option>
-            </select>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Your Numbers (1–70)</span>
-              <button type="button" id="quickPickCheckerBtn" class="text-xs font-bold text-blue-600 hover:underline">
-                ⚡ Auto Quick Pick
-              </button>
-            </div>
-            <div class="grid grid-cols-6 gap-2">
-              <input type="number" min="1" max="70" placeholder="01" aria-label="Main Number 1" class="checker-num-input rounded-xl border border-slate-300 bg-white py-2.5 text-center text-sm font-extrabold text-navy-900 focus:border-navy-900 outline-none" />
-              <input type="number" min="1" max="70" placeholder="14" aria-label="Main Number 2" class="checker-num-input rounded-xl border border-slate-300 bg-white py-2.5 text-center text-sm font-extrabold text-navy-900 focus:border-navy-900 outline-none" />
-              <input type="number" min="1" max="70" placeholder="27" aria-label="Main Number 3" class="checker-num-input rounded-xl border border-slate-300 bg-white py-2.5 text-center text-sm font-extrabold text-navy-900 focus:border-navy-900 outline-none" />
-              <input type="number" min="1" max="70" placeholder="42" aria-label="Main Number 4" class="checker-num-input rounded-xl border border-slate-300 bg-white py-2.5 text-center text-sm font-extrabold text-navy-900 focus:border-navy-900 outline-none" />
-              <input type="number" min="1" max="70" placeholder="58" aria-label="Main Number 5" class="checker-num-input rounded-xl border border-slate-300 bg-white py-2.5 text-center text-sm font-extrabold text-navy-900 focus:border-navy-900 outline-none" />
-              <input type="number" min="1" max="26" placeholder="PB" id="checkerBonusInput" aria-label="Bonus Ball Number" class="rounded-xl border-2 border-amber-400 bg-amber-50 py-2.5 text-center text-sm font-extrabold text-navy-900 focus:border-amber-600 outline-none" />
-            </div>
-            <p class="mt-1.5 text-[11px] text-slate-500">Enter 5 main numbers on the left and your bonus ball in the gold box.</p>
-          </div>
-
-          <div class="flex gap-2.5">
-            <button type="submit" class="flex-1 rounded-xl bg-navy-900 px-4 py-3 text-sm font-extrabold text-white shadow hover:bg-navy-800 transition">
-              Check My Numbers
-            </button>
-            <button type="button" id="clearCheckerBtn" class="rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
-              Clear
-            </button>
-          </div>
-        </form>
-
-        <!-- Checker Result Output -->
-        <div id="checkerResultBox" class="mt-5 hidden rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-navy-900" id="checkerResultTitle">Draw Comparison</span>
-            <span class="rounded-full px-2.5 py-0.5 text-xs font-extrabold" id="checkerMatchBadge">0 Matched</span>
-          </div>
-          <p class="text-xs text-slate-600 mb-3" id="checkerResultSummary"></p>
-          <div class="flex flex-wrap items-center gap-1.5" id="checkerComparisonBalls"></div>
-        </div>
-      </section>
-
-      <!-- Right 7 Cols: Playable Instant Kiosk Mini-Games -->
-      <section id="gamesSection" class="lg:col-span-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-5">
-          <div>
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-600">Playable Instant Kiosk</span>
-            <h2 class="text-lg sm:text-xl font-black text-navy-900">Instant Kiosk Mini-Games</h2>
-          </div>
-          <div class="inline-flex items-center gap-2 rounded-xl bg-navy-900 px-3 py-1.5 text-xs font-bold text-white">
-            <span class="text-gold-400">VIP Reward Points:</span>
-            <span id="kioskPointsDisplay" class="font-extrabold text-emerald-400">0 pts</span>
-          </div>
-        </div>
-
-        <div class="grid gap-4 sm:grid-cols-2">
-          <!-- Mini-Game 1: Lucky Pick Scratcher -->
-          <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-4">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-sm font-black text-navy-900">🎟️ Lucky Pick Scratcher</span>
-                <span class="rounded bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold uppercase text-amber-800">Match 3</span>
-              </div>
-              <p class="text-xs text-slate-600 mb-3">
-                Tap each gold tile to reveal hidden symbols. Match 3 identical icons to win instant VIP rewards!
-              </p>
-
-              <!-- 6 Interactive Scratch Tiles -->
-              <div id="scratchGrid" class="grid grid-cols-3 gap-2 my-3">
-                <!-- Populated by JS -->
-              </div>
-            </div>
-
-            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-              <span id="scratchStatusText" class="text-xs font-bold text-slate-600">Tap tiles to reveal!</span>
-              <button type="button" id="newScratchCardBtn" class="rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-navy-800 transition">
-                New Card
-              </button>
-            </div>
-          </div>
-
-          <!-- Mini-Game 2: Quick Draw Spin -->
-          <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-4">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-sm font-black text-navy-900">🎡 Quick Draw Spin</span>
-                <span class="rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold uppercase text-emerald-800">Instant Win</span>
-              </div>
-              <p class="text-xs text-slate-600 mb-3">
-                Spin the Kiosk Prize Drum to draw a bonus multiplier or instant demo VIP credit directly to your vault.
-              </p>
-
-              <!-- Interactive Spin Drum Display -->
-              <div id="spinDrumCard" class="my-3 rounded-xl border-2 border-gold-500 bg-navy-900 p-4 text-center text-white shadow-inner">
-                <p class="text-[10px] font-bold uppercase tracking-widest text-gold-400">Kiosk Prize Drum</p>
-                <p id="spinResultDisplay" class="mt-1.5 text-xl font-black tracking-tight text-white">READY TO SPIN</p>
-                <p id="spinSubDisplay" class="mt-1 text-[11px] text-slate-300">Win +50 pts to +$15.00 VIP Credit</p>
-              </div>
-            </div>
-
-            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-              <span id="spinsRemainingText" class="text-xs font-bold text-slate-600">Free Spins Ready</span>
-              <button type="button" id="spinWheelBtn" class="rounded-lg bg-gold-400 px-4 py-1.5 text-xs font-extrabold text-navy-950 shadow-sm hover:bg-gold-500 transition">
-                Spin Now
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
 
-    <!-- SECTION C: DRAW SCHEDULE & ODDS OVERVIEW TABLE (LOTTERYUSA STYLE) -->
-    <section class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
-      <div class="bg-navy-900 px-6 py-4 text-white flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base sm:text-lg font-black">National &amp; Multi-State Draw Schedule</h2>
-          <p class="text-xs text-slate-300">Standard drawing days, ticket cutoffs, and overall prize odds</p>
-        </div>
-        <span class="rounded-md bg-gold-400/20 border border-gold-400/40 px-2.5 py-1 text-xs font-bold text-gold-400">
-          Eastern Time (ET)
-        </span>
+    <!-- PLAY Hero Banner -->
+    <div class="relative overflow-hidden rounded-3xl border border-[#30363d] bg-gradient-to-b from-[#172554] via-[#1e1b4b] to-[#0d1117] p-6 text-center shadow-2xl">
+      <!-- Decorative Floating Balls -->
+      <div class="flex items-center justify-center gap-2 opacity-85 mb-4">
+        <span class="ball ball-white !w-8 !h-8 !text-xs">5</span>
+        <span class="ball ball-gold !w-7 !h-7 !text-[10px]">3</span>
+        <span class="ball ball-red !w-8 !h-8 !text-xs">8</span>
+        <span class="ball ball-white !w-7 !h-7 !text-[10px]">0</span>
       </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm">
-          <thead class="bg-slate-50 border-b border-slate-200 text-xs font-extrabold uppercase tracking-wider text-slate-600">
-            <tr>
-              <th class="px-6 py-3.5">Game</th>
-              <th class="px-6 py-3.5">Draw Days</th>
-              <th class="px-6 py-3.5">Draw Time</th>
-              <th class="px-6 py-3.5">Overall Odds</th>
-              <th class="px-6 py-3.5 text-right">Action</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-100 text-slate-700">
-            <tr class="hover:bg-slate-50/80">
-              <td class="px-6 py-3.5 font-extrabold text-navy-900">Powerball</td>
-              <td class="px-6 py-3.5">Mon, Wed, Sat</td>
-              <td class="px-6 py-3.5">10:59 PM ET</td>
-              <td class="px-6 py-3.5">1 in 24.87</td>
-              <td class="px-6 py-3.5 text-right">
-                <button type="button" data-check-game="powerball" class="table-check-btn text-xs font-extrabold text-blue-600 hover:underline">Check Ticket →</button>
-              </td>
-            </tr>
-            <tr class="hover:bg-slate-50/80">
-              <td class="px-6 py-3.5 font-extrabold text-navy-900">Mega Millions</td>
-              <td class="px-6 py-3.5">Tue, Fri</td>
-              <td class="px-6 py-3.5">11:00 PM ET</td>
-              <td class="px-6 py-3.5">1 in 24.00</td>
-              <td class="px-6 py-3.5 text-right">
-                <button type="button" data-check-game="megamillions" class="table-check-btn text-xs font-extrabold text-blue-600 hover:underline">Check Ticket →</button>
-              </td>
-            </tr>
-            <tr class="hover:bg-slate-50/80">
-              <td class="px-6 py-3.5 font-extrabold text-navy-900">Lotto America</td>
-              <td class="px-6 py-3.5">Mon, Wed, Sat</td>
-              <td class="px-6 py-3.5">10:15 PM ET</td>
-              <td class="px-6 py-3.5">1 in 9.63</td>
-              <td class="px-6 py-3.5 text-right">
-                <button type="button" data-check-game="lottoamerica" class="table-check-btn text-xs font-extrabold text-blue-600 hover:underline">Check Ticket →</button>
-              </td>
-            </tr>
-            <tr class="hover:bg-slate-50/80">
-              <td class="px-6 py-3.5 font-extrabold text-navy-900">Lucky for Life</td>
-              <td class="px-6 py-3.5">Daily (Mon–Sun)</td>
-              <td class="px-6 py-3.5">10:38 PM ET</td>
-              <td class="px-6 py-3.5">1 in 7.77</td>
-              <td class="px-6 py-3.5 text-right">
-                <button type="button" data-check-game="luckyforlife" class="table-check-btn text-xs font-extrabold text-blue-600 hover:underline">Check Ticket →</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
 
-  <!-- 4. INTEGRATED VIP CLAIM & MEMBER VERIFICATION MODAL -->
-  <div id="vipVaultModal" role="dialog" aria-modal="true" aria-labelledby="vaultModalTitle" class="fixed inset-0 z-50 hidden overflow-y-auto bg-navy-950/75 backdrop-blur-sm p-4 sm:p-6">
-    <div class="mx-auto my-4 w-full max-w-xl rounded-3xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
-      <!-- Modal Top Header -->
-      <div class="bg-navy-900 px-6 py-5 text-white border-b-4 border-gold-500 flex items-center justify-between gap-3">
+      <!-- Colorful P L A Y Logo -->
+      <div class="inline-flex items-center justify-center gap-1" aria-label="PLAY">
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#ec4899] text-lg font-black text-white shadow-lg">P</span>
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#3b82f6] text-lg font-black text-white shadow-lg">L</span>
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#22c55e] text-lg font-black text-white shadow-lg">A</span>
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#ef4444] text-lg font-black text-white shadow-lg">Y★</span>
+      </div>
+
+      <h1 class="mt-4 text-xl sm:text-2xl font-black text-white">
+        Your FREE weekly fantasy pick tourney
+      </h1>
+      <p class="mt-1.5 text-xs sm:text-sm text-[#c9d1d9]">
+        Predict real-world lottery numbers to win Gold Coins and climb the weekly leaderboard!
+      </p>
+    </div>
+
+    <!-- Interactive Fantasy Play Slip -->
+    <div class="rounded-2xl border border-[#30363d] bg-[#161b22] p-5 space-y-4">
+      <div class="flex items-center justify-between">
         <div>
-          <span class="text-[11px] font-extrabold uppercase tracking-widest text-gold-400">claim.maildesk.website</span>
-          <h2 id="vaultModalTitle" class="text-xl font-black tracking-tight">Lotto Kiosk VIP Claim Vault</h2>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Free Weekly Entry Slip</span>
+          <h2 class="text-base font-black text-white">Pick Your 5 Numbers + Star Ball</h2>
         </div>
-        <button type="button" id="closeVaultModalBtn" aria-label="Close VIP Claim Vault" class="rounded-xl bg-navy-800 px-3 py-2 text-xs font-extrabold text-slate-200 hover:bg-navy-700 transition">
-          ✕ Close
+        <button type="button" id="playQuickPickBtn" class="rounded-lg border border-[#30363d] bg-[#0d1117] px-3 py-1.5 text-xs font-extrabold text-[#58a6ff] hover:border-[#58a6ff]">
+          ⚡ Quick Pick
         </button>
       </div>
 
-      <div class="p-6">
-        <!-- Modal Inline Feedback -->
-        <div id="vaultFeedback" class="mb-4 hidden rounded-xl border px-4 py-3 text-xs font-bold"></div>
-
-        <!-- VIEW 1: UNAUTHENTICATED SIGN IN / CREATE ACCOUNT + 6-DIGIT OTP -->
-        <div id="vaultAuthView">
-          <div class="grid grid-cols-2 gap-1.5 rounded-xl bg-slate-100 p-1 mb-5" role="tablist">
-            <button type="button" id="tabSignIn" role="tab" aria-selected="true" class="rounded-lg bg-white py-2.5 text-xs sm:text-sm font-extrabold text-navy-900 shadow-sm transition">
-              Sign In
-            </button>
-            <button type="button" id="tabCreateAccount" role="tab" aria-selected="false" class="rounded-lg py-2.5 text-xs sm:text-sm font-extrabold text-slate-600 hover:text-navy-900 transition">
-              Create Account
-            </button>
-          </div>
-
-          <form id="vaultAuthForm" class="space-y-4" novalidate>
-            <div>
-              <label for="vaultEmailInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
-                Email Address
-              </label>
-              <input type="email" id="vaultEmailInput" required autocomplete="email" placeholder="member@example.com" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-navy-900 outline-none focus:border-navy-900 focus:ring-2 focus:ring-navy-900/15" />
-            </div>
-
-            <div>
-              <label for="vaultPasswordInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
-                Vault Passcode
-              </label>
-              <input type="password" id="vaultPasswordInput" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-navy-900 outline-none focus:border-navy-900 focus:ring-2 focus:ring-navy-900/15" />
-            </div>
-
-            <!-- 6-Digit OTP Verification Box -->
-            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-extrabold text-navy-900">6-Digit Security Verification</span>
-                <button type="button" id="generateVaultOtpBtn" class="rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-extrabold text-gold-400 hover:bg-navy-800 transition">
-                  Send 6-Digit Code
-                </button>
-              </div>
-
-              <div id="generatedOtpBanner" class="hidden mb-3 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-950 flex items-center justify-between">
-                <span>Your verification code:</span>
-                <span id="generatedOtpDisplay" class="font-mono text-sm font-black tracking-widest text-navy-900">000000</span>
-              </div>
-
-              <input type="text" id="vaultOtpInput" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" aria-label="6-Digit Verification Code" class="w-full rounded-xl border border-slate-300 bg-white py-3 text-center font-mono text-xl font-black tracking-[0.4em] text-navy-900 outline-none focus:border-navy-900" />
-            </div>
-
-            <button type="submit" id="vaultSubmitBtn" class="w-full rounded-xl bg-navy-900 py-3.5 text-sm font-extrabold text-white shadow-md hover:bg-navy-800 transition">
-              Verify &amp; Access VIP Vault
-            </button>
-          </form>
-        </div>
-
-        <!-- VIEW 2: AUTHENTICATED MEMBER VAULT DASHBOARD -->
-        <div id="vaultDashboardView" class="hidden space-y-5">
-          <!-- Member Identity Strip -->
-          <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-            <div>
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800">
-                ● Verified VIP Member
-              </span>
-              <p id="vaultMemberEmail" class="mt-1 text-sm font-black text-navy-900 break-all"></p>
-            </div>
-            <button type="button" id="vaultSignOutBtn" class="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-extrabold text-rose-700 hover:bg-rose-100 transition">
-              Sign Out
-            </button>
-          </div>
-
-          <!-- Balance & Claimable Bonus Cards -->
-          <div class="grid gap-3.5 sm:grid-cols-2">
-            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">VIP Vault Balance</p>
-              <p id="vaultBalanceValue" class="mt-1 text-3xl font-black text-emerald-600">$0.00</p>
-              <p class="mt-1 text-[11px] text-slate-500">Points: <strong id="vaultPointsValue" class="text-navy-900">0 pts</strong></p>
-            </div>
-
-            <div class="rounded-2xl border-2 border-gold-400 bg-amber-50/60 p-4 shadow-sm flex flex-col justify-between">
-              <div>
-                <p class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">VIP Welcome Reward</p>
-                <p class="mt-1 text-xl font-black text-navy-900">+$25.00 Bonus</p>
-              </div>
-              <button type="button" id="claimWelcomeBonusBtn" class="mt-3 w-full rounded-xl bg-navy-900 py-2.5 text-xs font-extrabold text-gold-400 hover:bg-navy-800 disabled:opacity-50 disabled:cursor-not-allowed transition">
-                Claim +$25.00 Bonus
-              </button>
-            </div>
-          </div>
-
-          <!-- Quick Claim Action & Receipt Ledger -->
-          <div class="rounded-2xl border border-slate-200 bg-white p-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-              <div>
-                <h3 class="text-sm font-black text-navy-900">Claim &amp; Receipt Ledger</h3>
-                <p class="text-[11px] text-slate-500">All verified bonuses &amp; mini-game winnings saved locally</p>
-              </div>
-              <button type="button" id="convertPointsBtn" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-extrabold text-white hover:bg-emerald-700 transition">
-                Redeem 100 pts → $5.00
-              </button>
-            </div>
-
-            <ul id="vaultReceiptsList" class="mt-3 max-h-52 overflow-y-auto space-y-2 text-xs">
-              <li class="rounded-xl bg-slate-50 p-3 text-slate-500">No claim receipts recorded yet.</li>
-            </ul>
-          </div>
-        </div>
+      <!-- Selected Numbers Preview -->
+      <div class="flex flex-wrap items-center justify-center gap-2 rounded-xl border border-[#30363d] bg-[#0d1117] p-3.5" id="playSlipPreview">
+        <span class="text-xs text-[#8b949e]">Tap Quick Pick or select 5 numbers below</span>
       </div>
+
+      <!-- Number Grid 1-30 for Fast Mobile Tapping -->
+      <div id="playNumberGrid" class="grid grid-cols-6 gap-1.5"></div>
+
+      <button
+        type="button"
+        id="submitPlaySlipBtn"
+        class="w-full rounded-xl bg-[#eab308] py-3.5 text-sm font-black text-[#0d1117] shadow-lg hover:bg-[#facc15] active:scale-[0.99] transition"
+      >
+        Submit Free Entry (+100 Gold Coins)
+      </button>
+
+      <!-- Submitted Slips List -->
+      <div class="border-t border-[#21262d] pt-4">
+        <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#8b949e] mb-2">Your Active Tourney Slips</h3>
+        <ul id="playSubmittedSlipsList" class="space-y-2 text-xs text-[#c9d1d9]">
+          <li class="rounded-lg bg-[#0d1117] p-3 text-[#8b949e]">No fantasy slips submitted yet this week.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 4: STATE LOTTERY DETAIL MODAL                                      -->
+  <!-- ======================================================================= -->
+  <div id="stateDetailModal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden flex items-end sm:items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-2xl border border-[#30363d] bg-[#161b22] p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-[#21262d] pb-3">
+        <div>
+          <span id="stateModalCode" class="rounded bg-[#0d1117] px-2 py-0.5 text-xs font-black text-[#58a6ff] border border-[#30363d]">CA</span>
+          <h3 id="stateModalTitle" class="mt-1 text-lg font-black text-white">California Lottery</h3>
+        </div>
+        <button type="button" id="closeStateModalBtn" class="rounded-lg bg-[#0d1117] px-3 py-1.5 text-xs font-bold text-[#c9d1d9]">✕</button>
+      </div>
+
+      <div class="rounded-xl border border-[#30363d] bg-[#0d1117] p-4 space-y-2">
+        <p class="text-xs font-bold text-[#8b949e]" id="stateModalGameName">State Flagship Draw</p>
+        <p class="text-xl font-black text-white" id="stateModalJackpot">$24 Million</p>
+        <div id="stateModalBalls" class="flex flex-wrap gap-1.5 pt-1"></div>
+      </div>
+
+      <button type="button" id="stateModalAnnuityBtn" class="w-full rounded-xl bg-[#1f6feb] py-3 text-xs font-extrabold text-white">
+        Open Annuity Tax Calculator
+      </button>
     </div>
   </div>
 
-  <!-- 5. EDITORIAL FOOTER -->
-  <footer class="bg-navy-950 text-slate-400 border-t-4 border-gold-500 mt-12">
-    <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <div class="grid gap-8 md:grid-cols-3">
-        <div>
-          <div class="flex items-center gap-2 text-white">
-            <span class="text-lg font-black">Lotto<span class="text-gold-400">Kiosk</span></span>
-            <span class="rounded bg-navy-800 px-2 py-0.5 text-[10px] font-extrabold text-gold-400">PORTAL</span>
-          </div>
-          <p class="mt-2.5 text-xs leading-relaxed text-slate-400">
-            Independent draw results tracker, interactive number verification utility, instant kiosk mini-games, and VIP member claim vault for <strong class="text-slate-200">claim.maildesk.website</strong>.
-          </p>
-        </div>
-
-        <div>
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-white mb-2.5">Draw Cutoffs &amp; Verification</h3>
-          <ul class="space-y-1.5 text-xs">
-            <li>• Multi-State draws updated after 11:00 PM ET</li>
-            <li>• State daily games updated evening &amp; midday</li>
-            <li>• Always verify physical tickets with official retailers</li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-white mb-2.5">Responsible Play Notice</h3>
-          <p class="text-xs leading-relaxed text-slate-400">
-            Must be 18+ (or 21+ in applicable jurisdictions) to participate in state lottery games. Play responsibly. Mini-games and VIP vault credits on this portal are promotional entertainment features.
-          </p>
-        </div>
+  <!-- ======================================================================= -->
+  <!-- VIEW 5: PASSWORDLESS EMAIL LOGIN / JOIN MODAL (LOTTERYUSA STYLE)        -->
+  <!-- ======================================================================= -->
+  <div id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalHeading" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/80 p-4 backdrop-blur-xs">
+    <div class="mx-auto my-8 w-full max-w-md overflow-hidden rounded-2xl border border-[#30363d] bg-[#161b22] shadow-2xl">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between border-b border-[#30363d] bg-[#0d1117] px-4 py-3">
+        <span class="text-xs font-black tracking-wider text-white">LOTTO <span class="text-[#58a6ff]">KIOSK</span></span>
+        <button type="button" id="closeAuthModalBtn" class="rounded-lg px-2.5 py-1 text-xs font-bold text-[#8b949e] hover:text-white">✕ Close</button>
       </div>
 
-      <div class="mt-8 border-t border-navy-800 pt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
-        <span>© 2026 Lotto Kiosk • Domain: <strong class="text-slate-300">claim.maildesk.website</strong></span>
-        <span>All Rights Reserved</span>
+      <!-- Purple Banner Header -->
+      <div class="bg-gradient-to-r from-[#2e1065] via-[#3b0764] to-[#1e1b4b] px-6 py-7">
+        <h2 id="authModalHeading" class="text-2xl font-black text-white">Log in or sign up</h2>
+        <p class="mt-1 text-xs text-purple-200">Instant passwordless access for claim.maildesk.website</p>
       </div>
+
+      <!-- Form Body -->
+      <form id="passwordlessAuthForm" class="p-6 space-y-4" novalidate>
+        <div>
+          <label for="authEmailInput" class="block text-xs font-bold text-[#c9d1d9] mb-1.5">Email</label>
+          <input
+            type="email"
+            id="authEmailInput"
+            required
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="w-full rounded-xl border border-[#30363d] bg-[#0d1117] px-3.5 py-3 text-sm text-white placeholder-[#8b949e] outline-none focus:border-[#58a6ff]"
+          />
+        </div>
+
+        <p class="text-xs leading-relaxed text-[#8b949e]">
+          We’ll email you a link that logs you in without a password. New here? The same link creates your free account.
+        </p>
+
+        <!-- Captcha Verification Box -->
+        <label class="flex items-center justify-between rounded-xl border border-[#30363d] bg-[#1c2128] px-4 py-3 cursor-pointer select-none">
+          <span class="flex items-center gap-3">
+            <input type="checkbox" id="robotCheckInput" class="h-5 w-5 rounded border-[#30363d] accent-[#2563eb]" />
+            <span class="text-xs font-semibold text-white">I’m not a robot</span>
+          </span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#8b949e]">reCAPTCHA</span>
+        </label>
+
+        <!-- Instant One-Tap Login Link Box (Appears after clicking Email me a login link) -->
+        <div id="instantMagicLinkBox" class="hidden rounded-xl border border-emerald-500/40 bg-emerald-950/35 p-4 space-y-2.5">
+          <p class="text-xs font-bold text-emerald-300">✓ Login link ready for <span id="magicLinkEmailTarget" class="text-white"></span></p>
+          <button
+            type="button"
+            id="confirmMagicLinkBtn"
+            class="w-full rounded-lg bg-emerald-500 py-2.5 text-xs font-black text-[#0d1117] hover:bg-emerald-400 transition"
+          >
+            Tap Here to Complete Sign-In →
+          </button>
+        </div>
+
+        <button
+          type="submit"
+          id="sendLoginLinkBtn"
+          class="w-full rounded-xl bg-[#2563eb] py-3.5 text-xs sm:text-sm font-extrabold text-white shadow hover:bg-[#1d4ed8] active:scale-[0.99] transition"
+        >
+          Email me a login link
+        </button>
+
+        <p class="text-center text-[11px] text-[#8b949e]">
+          By continuing, you accept our <span class="text-[#58a6ff] underline">terms and conditions</span>.
+        </p>
+      </form>
     </div>
-  </footer>
+  </div>
 
-  <!-- SELF-CONTAINED APPLICATION SCRIPT (ZERO EXTERNAL DEPENDENCIES, NO TELEGRAM CODE) -->
+  <!-- ======================================================================= -->
+  <!-- 6. APPLICATION LOGIC (NO TELEGRAM CODE, ZERO EXTERNAL IMAGE URLS)       -->
+  <!-- ======================================================================= -->
   <script>
     // =========================================================================
-    // 1. VERIFIED LOTTERY DRAW DATA (MULTI-STATE & STATE JURISDICTIONS)
+    // DATA: U.S. STATES A-Z, NEWS ARTICLES & GAME CONFIGS
     // =========================================================================
-    const DRAW_RESULTS = [
+    const US_STATES = [
+      { code: "AL", name: "Alabama", game: "Multi-State Jackpot Tracker", jackpot: "$60 Million", nums: [10, 19, 33, 40, 41], bonus: 1 },
+      { code: "AZ", name: "Arizona", game: "The Pick", jackpot: "$6.4 Million", nums: [4, 12, 23, 31, 42], bonus: 9 },
+      { code: "AR", name: "Arkansas", game: "Natural State Jackpot", jackpot: "$280,000", nums: [3, 14, 21, 29, 37], bonus: 5 },
+      { code: "CA", name: "California", game: "SuperLotto Plus", jackpot: "$42 Million", nums: [5, 16, 24, 38, 45], bonus: 19 },
+      { code: "CO", name: "Colorado", game: "Colorado Lotto+", jackpot: "$8.2 Million", nums: [2, 11, 19, 28, 36], bonus: 7 },
+      { code: "CT", name: "Connecticut", game: "Lotto!", jackpot: "$4.9 Million", nums: [6, 15, 22, 33, 41], bonus: 12 },
+      { code: "DE", name: "Delaware", game: "Multi-Win Lotto", jackpot: "$140,000", nums: [1, 9, 18, 27, 34], bonus: 4 },
+      { code: "DC", name: "District of Columbia", game: "DC-5 Evening", jackpot: "$50,000", nums: [7, 2, 9, 4, 1], bonus: 8 },
+      { code: "FL", name: "Florida", game: "Florida Lotto", jackpot: "$29.5 Million", nums: [2, 14, 29, 41, 52], bonus: 11 },
+      { code: "GA", name: "Georgia", game: "Fantasy 5", jackpot: "$325,000", nums: [8, 17, 25, 31, 39], bonus: 3 },
+      { code: "ID", name: "Idaho", game: "Idaho Cash", jackpot: "$410,000", nums: [5, 13, 20, 32, 44], bonus: 6 },
+      { code: "IL", name: "Illinois", game: "Illinois Lotto", jackpot: "$11.6 Million", nums: [7, 16, 26, 35, 48], bonus: 10 },
+      { code: "IN", name: "Indiana", game: "Hoosier Lotto", jackpot: "$14.2 Million", nums: [4, 18, 23, 39, 46], bonus: 2 },
+      { code: "IA", name: "Iowa", game: "Lotto America", jackpot: "$18.4 Million", nums: [3, 15, 28, 37, 49], bonus: 6 },
+      { code: "KS", name: "Kansas", game: "Super Kansas Cash", jackpot: "$690,000", nums: [9, 12, 21, 30, 32], bonus: 14 },
+      { code: "KY", name: "Kentucky", game: "Kentucky Cash Ball", jackpot: "$225,000", nums: [6, 11, 19, 27, 35], bonus: 13 },
+      { code: "LA", name: "Louisiana", game: "Lotto", jackpot: "$1.95 Million", nums: [3, 14, 25, 34, 40], bonus: 8 },
+      { code: "ME", name: "Maine", game: "Megabucks", jackpot: "$3.7 Million", nums: [5, 17, 24, 31, 41], bonus: 4 },
+      { code: "MD", name: "Maryland", game: "Multi-Match", jackpot: "$1.45 Million", nums: [8, 15, 22, 36, 43], bonus: 9 },
+      { code: "MA", name: "Massachusetts", game: "Megabucks Doubler", jackpot: "$5.1 Million", nums: [2, 13, 26, 38, 44], bonus: 7 },
+      { code: "MI", name: "Michigan", game: "Classic Lotto 47", jackpot: "$7.8 Million", nums: [4, 16, 27, 33, 47], bonus: 11 },
+      { code: "MN", name: "Minnesota", game: "Gopher 5", jackpot: "$540,000", nums: [1, 12, 23, 34, 45], bonus: 6 },
+      { code: "MS", name: "Mississippi", game: "Mississippi Match 5", jackpot: "$215,000", nums: [7, 14, 21, 28, 35], bonus: 3 },
+      { code: "MO", name: "Missouri", game: "Missouri Lotto", jackpot: "$3.4 Million", nums: [6, 18, 24, 32, 42], bonus: 15 },
+      { code: "MT", name: "Montana", game: "Montana Cash", jackpot: "$380,000", nums: [3, 11, 19, 29, 41], bonus: 5 },
+      { code: "NE", name: "Nebraska", game: "Nebraska Pick 5", jackpot: "$190,000", nums: [2, 10, 18, 26, 38], bonus: 9 },
+      { code: "NH", name: "New Hampshire", game: "Tri-State Megabucks", jackpot: "$3.7 Million", nums: [5, 17, 24, 31, 41], bonus: 4 },
+      { code: "NJ", name: "New Jersey", game: "Pick-6", jackpot: "$12.8 Million", nums: [4, 15, 23, 34, 46], bonus: 12 },
+      { code: "NM", name: "New Mexico", game: "Roadrunner Cash", jackpot: "$175,000", nums: [8, 13, 21, 29, 37], bonus: 2 },
+      { code: "NY", name: "New York", game: "New York Lotto", jackpot: "$19.2 Million", nums: [9, 18, 27, 36, 54], bonus: 21 },
+      { code: "NC", name: "North Carolina", game: "Carolina Cash 5", jackpot: "$480,000", nums: [3, 12, 22, 31, 43], bonus: 7 },
+      { code: "ND", name: "North Dakota", game: "2by2", jackpot: "$22,000", nums: [4, 19, 8, 24, 11], bonus: 6 },
+      { code: "OH", name: "Ohio", game: "Classic Lotto", jackpot: "$15.4 Million", nums: [6, 17, 25, 35, 49], bonus: 10 },
+      { code: "OK", name: "Oklahoma", game: "Cash 5", jackpot: "$150,000", nums: [1, 11, 20, 29, 36], bonus: 8 },
+      { code: "OR", name: "Oregon", game: "Oregon's Game Megabucks", jackpot: "$6.9 Million", nums: [5, 14, 24, 33, 48], bonus: 13 },
+      { code: "PA", name: "Pennsylvania", game: "Match 6 Lotto", jackpot: "$4.6 Million", nums: [7, 16, 26, 37, 45], bonus: 9 },
+      { code: "RI", name: "Rhode Island", game: "Wild Money", jackpot: "$340,000", nums: [2, 13, 21, 30, 38], bonus: 4 },
+      { code: "SC", name: "South Carolina", game: "Palmetto Cash 5", jackpot: "$260,000", nums: [4, 12, 23, 32, 40], bonus: 11 },
+      { code: "SD", name: "South Dakota", game: "Dakota Cash", jackpot: "$295,000", nums: [6, 15, 22, 28, 35], bonus: 5 },
+      { code: "TN", name: "Tennessee", game: "Tennessee Cash", jackpot: "$620,000", nums: [3, 14, 24, 31, 39], bonus: 7 },
+      { code: "TX", name: "Texas", game: "Lotto Texas", jackpot: "$24.75 Million", nums: [6, 13, 21, 35, 50], bonus: 8 },
+      { code: "VT", name: "Vermont", game: "Megabucks", jackpot: "$3.7 Million", nums: [5, 17, 24, 31, 41], bonus: 4 },
+      { code: "VA", name: "Virginia", game: "Bank a Million", jackpot: "$1,000,000", nums: [8, 16, 25, 34, 42], bonus: 10 },
+      { code: "WA", name: "Washington", game: "Lotto", jackpot: "$5.8 Million", nums: [9, 18, 27, 36, 44], bonus: 12 },
+      { code: "WV", name: "West Virginia", game: "Daily 4 & Powerball", jackpot: "$29 Million", nums: [19, 33, 51, 54, 55], bonus: 25 },
+      { code: "WI", name: "Wisconsin", game: "Megabucks", jackpot: "$4.3 Million", nums: [2, 11, 20, 33, 47], bonus: 6 },
+      { code: "WY", name: "Wyoming", game: "Cowboy Draw", jackpot: "$890,000", nums: [5, 15, 25, 35, 45], bonus: 3 }
+    ];
+
+    const NEWS_ARTICLES = [
       {
-        id: "powerball",
-        name: "Powerball",
-        jurisdiction: "MULTI",
-        jurisdictionLabel: "Multi-State",
-        jackpot: "$348 Million",
-        cashValue: "$164.2 Million",
-        drawDate: "Sat, Dec 12, 2026",
-        nextDraw: "Mon, Dec 14 • 10:59 PM ET",
-        numbers: [7, 19, 34, 51, 66],
-        bonus: 14,
-        bonusLabel: "PB",
-        bonusStyle: "ball-red",
-        multiplier: "Power Play: 3X",
-        accent: "border-l-red-600"
+        tag: "Featured",
+        tagClass: "bg-blue-600 text-white",
+        title: "Winner wanted: One $781M Mega Millions ticket, one small Illinois town",
+        author: "Samantha Herscher",
+        date: "Dec 09, 2026",
+        gradient: "from-emerald-900 via-teal-800 to-slate-900",
+        badgeText: "$781M JACKPOT TICKET"
       },
       {
-        id: "megamillions",
-        name: "Mega Millions",
-        jurisdiction: "MULTI",
-        jurisdictionLabel: "Multi-State",
-        jackpot: "$275 Million",
-        cashValue: "$131.8 Million",
-        drawDate: "Fri, Dec 11, 2026",
-        nextDraw: "Tue, Dec 15 • 11:00 PM ET",
-        numbers: [4, 22, 39, 48, 63],
-        bonus: 9,
-        bonusLabel: "MB",
-        bonusStyle: "ball-gold",
-        multiplier: "Megaplier: 2X",
-        accent: "border-l-amber-500"
+        tag: null,
+        title: "These lottery players won big and still went to work the next day",
+        author: "Alex Cramer",
+        date: "Dec 12, 2026",
+        gradient: "from-amber-900 via-yellow-800 to-slate-900",
+        badgeText: "$11,710,000 WINNER CHECK"
       },
       {
-        id: "lottoamerica",
-        name: "Lotto America",
-        jurisdiction: "MULTI",
-        jurisdictionLabel: "Multi-State",
-        jackpot: "$18.4 Million",
-        cashValue: "$8.9 Million",
-        drawDate: "Sat, Dec 12, 2026",
-        nextDraw: "Mon, Dec 14 • 10:15 PM ET",
-        numbers: [3, 15, 28, 37, 49],
-        bonus: 6,
-        bonusLabel: "SB",
-        bonusStyle: "ball-red",
-        multiplier: "All Star Bonus: 4X",
-        accent: "border-l-blue-600"
+        tag: null,
+        title: "Two massive jackpots and a little good karma lead the week’s lottery wins",
+        author: "Todd Betzold",
+        date: "Dec 11, 2026",
+        gradient: "from-indigo-900 via-blue-800 to-slate-900",
+        badgeText: "WEEKLY JACKPOT RECAP"
       },
       {
-        id: "luckyforlife",
-        name: "Lucky for Life",
-        jurisdiction: "MULTI",
-        jurisdictionLabel: "Multi-State",
-        jackpot: "$1,000 / Day for Life",
-        cashValue: "$5.75 Million Lump Sum",
-        drawDate: "Sun, Dec 13, 2026",
-        nextDraw: "Daily • 10:38 PM ET",
-        numbers: [8, 17, 25, 33, 44],
-        bonus: 12,
-        bonusLabel: "LB",
-        bonusStyle: "ball-emerald",
-        multiplier: "Top Prize: $365K/Yr",
-        accent: "border-l-emerald-600"
-      },
-      {
-        id: "superlottoplus",
-        name: "California SuperLotto Plus",
-        jurisdiction: "CA",
-        jurisdictionLabel: "California (CA)",
-        jackpot: "$42 Million",
-        cashValue: "$20.4 Million",
-        drawDate: "Sat, Dec 12, 2026",
-        nextDraw: "Wed, Dec 16 • 7:57 PM PT",
-        numbers: [5, 16, 24, 38, 45],
-        bonus: 19,
-        bonusLabel: "MEGA",
-        bonusStyle: "ball-gold",
-        multiplier: "CA Official Draw",
-        accent: "border-l-amber-500"
-      },
-      {
-        id: "floridalotto",
-        name: "Florida Lotto",
-        jurisdiction: "FL",
-        jurisdictionLabel: "Florida (FL)",
-        jackpot: "$29.5 Million",
-        cashValue: "$14.6 Million",
-        drawDate: "Sat, Dec 12, 2026",
-        nextDraw: "Wed, Dec 16 • 11:15 PM ET",
-        numbers: [2, 14, 29, 41, 52],
-        bonus: 11,
-        bonusLabel: "DP",
-        bonusStyle: "ball-blue",
-        multiplier: "Double Play Active",
-        accent: "border-l-blue-600"
-      },
-      {
-        id: "nylotto",
-        name: "New York Lotto",
-        jurisdiction: "NY",
-        jurisdictionLabel: "New York (NY)",
-        jackpot: "$19.2 Million",
-        cashValue: "$9.8 Million",
-        drawDate: "Sat, Dec 12, 2026",
-        nextDraw: "Wed, Dec 16 • 8:15 PM ET",
-        numbers: [9, 18, 27, 36, 54],
-        bonus: 21,
-        bonusLabel: "BONUS",
-        bonusStyle: "ball-red",
-        multiplier: "NY Official Draw",
-        accent: "border-l-navy-900"
-      },
-      {
-        id: "lottotexas",
-        name: "Lotto Texas",
-        jurisdiction: "TX",
-        jurisdictionLabel: "Texas (TX)",
-        jackpot: "$24.75 Million",
-        cashValue: "$13.9 Million",
-        drawDate: "Sat, Dec 12, 2026",
-        nextDraw: "Mon, Dec 14 • 10:12 PM CT",
-        numbers: [6, 13, 21, 35, 50],
-        bonus: 8,
-        bonusLabel: "EXTRA",
-        bonusStyle: "ball-gold",
-        multiplier: "Extra! Active",
-        accent: "border-l-red-600"
+        tag: "Exclusive interview",
+        tagClass: "bg-purple-600 text-white",
+        title: "Cheering each other on: The Illinois bar where lottery is a team sport",
+        author: "Samantha Herscher",
+        date: "Dec 06, 2026",
+        gradient: "from-rose-900 via-red-800 to-slate-900",
+        badgeText: "COMMUNITY SYNDICATE"
       }
     ];
 
-    // =========================================================================
-    // 2. PERSISTENT STATE (LOCALSTORAGE)
-    // =========================================================================
-    const STORAGE_KEYS = {
-      SESSION: "lk_usa_session_v1",
-      BALANCE: "lk_usa_balance_v1",
-      POINTS: "lk_usa_points_v1",
-      BONUS_CLAIMED: "lk_usa_bonus_v1",
-      RECEIPTS: "lk_usa_receipts_v1",
-      MUTED: "lk_usa_muted_v1"
+    const GAME_HUB_CONFIG = {
+      megamillions: {
+        title: "Mega Millions",
+        jackpotNumeric: 60000000,
+        jackpotFormatted: "$60 Million",
+        cashValue: "$25.4 Million",
+        nextDrawLabel: "Next Mega Millions draw",
+        nextDrawDate: "Tuesday, Dec 15, 2026",
+        latestDate: "Friday, Dec 11, 2026",
+        numbers: [10, 19, 33, 40, 41],
+        bonus: 1,
+        bonusLabel: "MB",
+        bonusClass: "ball-gold"
+      },
+      powerball: {
+        title: "Powerball",
+        jackpotNumeric: 29000000,
+        jackpotFormatted: "$29 Million",
+        cashValue: "$12.4 Million",
+        nextDrawLabel: "Next Powerball draw",
+        nextDrawDate: "Monday, Dec 14, 2026",
+        latestDate: "Saturday, Dec 12, 2026",
+        numbers: [19, 33, 51, 54, 55],
+        bonus: 25,
+        bonusLabel: "PB",
+        bonusClass: "ball-red"
+      },
+      lottoamerica: {
+        title: "Lotto America",
+        jackpotNumeric: 18400000,
+        jackpotFormatted: "$18.4 Million",
+        cashValue: "$8.9 Million",
+        nextDrawLabel: "Next Lotto America draw",
+        nextDrawDate: "Monday, Dec 14, 2026",
+        latestDate: "Saturday, Dec 12, 2026",
+        numbers: [3, 15, 28, 37, 49],
+        bonus: 6,
+        bonusLabel: "SB",
+        bonusClass: "ball-red"
+      }
     };
 
-    const appState = {
-      filter: "ALL",
-      session: null,
-      balance: 0,
-      points: 0,
-      bonusClaimed: false,
-      receipts: [],
-      muted: false,
-      authMode: "signin",
-      generatedOtp: "",
-      scratchBoard: [],
-      scratchRevealed: [],
-      scratchCompleted: false,
-      isSpinning: false
+    // =========================================================================
+    // STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORE_KEY = "lk_dark_portal_state_v1";
+
+    const state = {
+      userEmail: "",
+      xp: 0,
+      lives: 7,
+      wins: 0,
+      goldCoins: 250,
+      favorites: [],
+      playSlips: [],
+      activeHubGame: "megamillions",
+      qpLinesCount: 5,
+      showAllNews: false,
+      // Mini 3 active round state
+      mini3Active: false,
+      mini3Secret: [0, 0, 0],
+      mini3SlotIdx: 0,
+      mini3Guesses: [null, null, null],
+      // PLAY slip builder state
+      playSelectedNums: []
     };
 
-    function getStore(key, fallback) {
+    function loadPersisted() {
       try {
-        const val = localStorage.getItem(key);
-        return val === null ? fallback : val;
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.userEmail === "string") state.userEmail = parsed.userEmail;
+        if (typeof parsed.xp === "number") state.xp = parsed.xp;
+        if (typeof parsed.lives === "number") state.lives = parsed.lives;
+        if (typeof parsed.wins === "number") state.wins = parsed.wins;
+        if (typeof parsed.goldCoins === "number") state.goldCoins = parsed.goldCoins;
+        if (Array.isArray(parsed.favorites)) state.favorites = parsed.favorites;
+        if (Array.isArray(parsed.playSlips)) state.playSlips = parsed.playSlips;
       } catch (_e) {
-        return fallback;
+        // Ignore malformed storage
       }
     }
 
-    function setStore(key, val) {
+    function savePersisted() {
       try {
-        localStorage.setItem(key, val);
+        localStorage.setItem(
+          STORE_KEY,
+          JSON.stringify({
+            userEmail: state.userEmail,
+            xp: state.xp,
+            lives: state.lives,
+            wins: state.wins,
+            goldCoins: state.goldCoins,
+            favorites: state.favorites,
+            playSlips: state.playSlips
+          })
+        );
       } catch (_e) {
-        // Ignore storage errors in restricted browsing modes
-      }
-    }
-
-    function loadState() {
-      try {
-        const rawSession = getStore(STORAGE_KEYS.SESSION, "");
-        appState.session = rawSession ? JSON.parse(rawSession) : null;
-      } catch (_e) {
-        appState.session = null;
-      }
-
-      const bal = parseFloat(getStore(STORAGE_KEYS.BALANCE, "0"));
-      appState.balance = Number.isFinite(bal) && bal >= 0 ? bal : 0;
-
-      const pts = parseInt(getStore(STORAGE_KEYS.POINTS, "0"), 10);
-      appState.points = Number.isFinite(pts) && pts >= 0 ? pts : 0;
-
-      appState.bonusClaimed = getStore(STORAGE_KEYS.BONUS_CLAIMED, "false") === "true";
-      appState.muted = getStore(STORAGE_KEYS.MUTED, "false") === "true";
-
-      try {
-        const rawReceipts = getStore(STORAGE_KEYS.RECEIPTS, "[]");
-        const parsed = JSON.parse(rawReceipts);
-        appState.receipts = Array.isArray(parsed) ? parsed : [];
-      } catch (_e) {
-        appState.receipts = [];
-      }
-    }
-
-    function saveState() {
-      setStore(STORAGE_KEYS.SESSION, appState.session ? JSON.stringify(appState.session) : "");
-      setStore(STORAGE_KEYS.BALANCE, appState.balance.toFixed(2));
-      setStore(STORAGE_KEYS.POINTS, String(appState.points));
-      setStore(STORAGE_KEYS.BONUS_CLAIMED, String(appState.bonusClaimed));
-      setStore(STORAGE_KEYS.RECEIPTS, JSON.stringify(appState.receipts));
-      setStore(STORAGE_KEYS.MUTED, String(appState.muted));
-    }
-
-    // =========================================================================
-    // 3. WEB AUDIO SYNTHESIS (NO EXTERNAL MP3 URLS)
-    // =========================================================================
-    let audioCtx = null;
-    function playChime(freq = 560, duration = 0.12, wave = "sine") {
-      if (appState.muted) return;
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = wave;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (_e) {
-        // Optional sound feedback
+        // Ignore storage quota errors
       }
     }
 
     // =========================================================================
-    // 4. TOAST & UI HELPERS
+    // TOAST NOTIFICATION & VIEW SWITCHING
     // =========================================================================
-    function showToast(msg, type = "info") {
-      const wrap = document.getElementById("globalToastWrap");
-      const box = document.getElementById("globalToast");
-      const text = document.getElementById("globalToastText");
-      if (!wrap || !box || !text) return;
-
-      text.textContent = msg;
-      box.className =
-        type === "error"
-          ? "flex items-center justify-between gap-3 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-900 shadow-sm"
-          : type === "success"
-          ? "flex items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-950 shadow-sm"
-          : "flex items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-navy-900 shadow-sm";
-      wrap.classList.remove("hidden");
+    let toastTimer = null;
+    function showToast(msg) {
+      const container = document.getElementById("toastContainer");
+      const msgEl = document.getElementById("toastMessage");
+      if (!container || !msgEl) return;
+      msgEl.textContent = msg;
+      container.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => container.classList.add("hidden"), 3400);
     }
 
-    function padNum(n) {
-      return String(n).padStart(2, "0");
-    }
-
-    // =========================================================================
-    // 5. RENDER FEATURED JACKPOTS & RESULTS DIRECTORY
-    // =========================================================================
-    function renderFeaturedJackpots() {
-      const grid = document.getElementById("featuredJackpotsGrid");
-      if (!grid) return;
-
-      const featuredIds = ["powerball", "megamillions", "lottoamerica", "luckyforlife"];
-      const featured = DRAW_RESULTS.filter((g) => featuredIds.includes(g.id));
-
-      grid.innerHTML = featured
-        .map(
-          (game) => `
-          <article class="rounded-2xl bg-navy-800/90 border border-navy-700 p-5 flex flex-col justify-between shadow-lg hover:border-gold-400/60 transition">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-gold-400">${game.name}</span>
-                <span class="rounded bg-navy-950 px-2 py-0.5 text-[10px] font-bold text-slate-300">${game.jurisdictionLabel}</span>
-              </div>
-              <p class="mt-2.5 text-2xl sm:text-3xl font-black tracking-tight text-white">${game.jackpot}</p>
-              <p class="mt-1 text-xs text-slate-300">Est. Cash Option: <strong class="text-slate-100">${game.cashValue}</strong></p>
-              <p class="mt-2 text-[11px] font-semibold text-emerald-400">Next Draw: ${game.nextDraw}</p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-navy-700/80 flex items-center gap-2">
-              <button type="button" data-check-game="${game.id}" class="hero-check-btn flex-1 rounded-lg bg-white/10 hover:bg-white/20 py-2 text-xs font-extrabold text-white transition">
-                View Numbers
-              </button>
-              <button type="button" class="hero-vault-shortcut rounded-lg bg-gold-400 hover:bg-gold-500 px-3 py-2 text-xs font-extrabold text-navy-950 transition">
-                Claim VIP
-              </button>
-            </div>
-          </article>`
-        )
-        .join("");
-
-      grid.querySelectorAll(".hero-check-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const gameId = btn.getAttribute("data-check-game");
-          selectGameInChecker(gameId);
-          document.getElementById("checkerSection")?.scrollIntoView({ behavior: "smooth" });
-        });
+    function switchMainView(viewName) {
+      const views = ["viewHome", "viewHub", "viewPlay"];
+      views.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("hidden");
       });
 
-      grid.querySelectorAll(".hero-vault-shortcut").forEach((btn) => {
-        btn.addEventListener("click", openVaultModal);
-      });
-    }
-
-    function renderResultsDirectory() {
-      const grid = document.getElementById("resultsCardsGrid");
-      const subtitle = document.getElementById("activeFilterSubtitle");
-      if (!grid) return;
-
-      const filtered =
-        appState.filter === "ALL"
-          ? DRAW_RESULTS
-          : DRAW_RESULTS.filter((item) => item.jurisdiction === appState.filter);
-
-      if (subtitle) {
-        const labelMap = {
-          ALL: "All Jurisdictions (USA)",
-          MULTI: "Multi-State Games",
-          CA: "California (CA)",
-          FL: "Florida (FL)",
-          NY: "New York (NY)",
-          TX: "Texas (TX)"
-        };
-        subtitle.textContent = `Showing ${filtered.length} verified ${filtered.length === 1 ? "game" : "games"} for ${labelMap[appState.filter] || appState.filter}`;
+      if (viewName === "home") {
+        document.getElementById("viewHome")?.classList.remove("hidden");
+      } else if (viewName === "hub" || viewName === "annuity") {
+        document.getElementById("viewHub")?.classList.remove("hidden");
+        switchHubTab(viewName === "annuity" ? "annuity" : "hub");
+      } else if (viewName === "play") {
+        document.getElementById("viewPlay")?.classList.remove("hidden");
+        renderPlayView();
       }
 
-      grid.innerHTML = filtered
-        .map(
-          (game) => `
-          <article class="rounded-2xl border border-slate-200 border-l-4 ${game.accent} bg-white p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-            <div>
-              <div class="flex flex-wrap items-start justify-between gap-2">
-                <div>
-                  <div class="flex items-center gap-2">
-                    <h3 class="text-base sm:text-lg font-black text-navy-900">${game.name}</h3>
-                    <span class="rounded bg-slate-100 px-2 py-0.5 text-[10px] font-extrabold uppercase text-slate-600">${game.jurisdictionLabel}</span>
-                  </div>
-                  <p class="mt-0.5 text-xs font-medium text-slate-500">Draw Date: <strong class="text-slate-700">${game.drawDate}</strong></p>
-                </div>
-                <div class="text-right">
-                  <p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Est. Jackpot</p>
-                  <p class="text-base font-black text-navy-900">${game.jackpot}</p>
-                </div>
-              </div>
-
-              <!-- Winning Number Balls -->
-              <div class="mt-4 flex flex-wrap items-center gap-2" aria-label="Winning numbers for ${game.name}">
-                ${game.numbers.map((n) => `<span class="lotto-ball ball-white">${padNum(n)}</span>`).join("")}
-                <span class="lotto-ball ${game.bonusStyle}" title="${game.bonusLabel}">${padNum(game.bonus)}</span>
-                <span class="ml-1 rounded-md bg-amber-50 border border-amber-200 px-2.5 py-1 text-[11px] font-extrabold text-amber-900">
-                  ${game.multiplier}
-                </span>
-              </div>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-              <span class="text-[11px] font-semibold text-slate-500">Next: ${game.nextDraw}</span>
-              <button type="button" data-check-game="${game.id}" class="card-check-btn inline-flex items-center gap-1 rounded-lg bg-slate-100 hover:bg-navy-900 hover:text-white px-3 py-1.5 text-xs font-extrabold text-navy-900 transition">
-                Check Numbers →
-              </button>
-            </div>
-          </article>`
-        )
-        .join("");
-
-      grid.querySelectorAll(".card-check-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const gameId = btn.getAttribute("data-check-game");
-          selectGameInChecker(gameId);
-          document.getElementById("checkerSection")?.scrollIntoView({ behavior: "smooth" });
-        });
-      });
-
-      // Sync filter pill styling & dropdown
-      const select = document.getElementById("jurisdictionSelect");
-      if (select && select.value !== appState.filter) {
-        select.value = appState.filter;
-      }
-      document.querySelectorAll(".filter-pill").forEach((pill) => {
-        const isActive = pill.getAttribute("data-filter") === appState.filter;
-        pill.className = isActive
-          ? "filter-pill rounded-lg bg-navy-900 px-3 py-1.5 text-xs font-bold text-white shadow-sm"
-          : "filter-pill rounded-lg bg-white border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-50";
-      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // =========================================================================
-    // 6. INTERACTIVE NUMBER CHECKER LOGIC
+    // MINI 3 PLAYABLE NUMBER GUESSING GAME
     // =========================================================================
-    function selectGameInChecker(gameId) {
-      const checkerSelect = document.getElementById("checkerGameSelect");
-      if (!checkerSelect) return;
-      const exists = Array.from(checkerSelect.options).some((opt) => opt.value === gameId);
-      if (exists) {
-        checkerSelect.value = gameId;
-      } else {
-        checkerSelect.value = "powerball";
-      }
-      playChime(580, 0.08, "sine");
-    }
-
-    function autoFillQuickPick() {
-      const inputs = document.querySelectorAll(".checker-num-input");
-      const bonusInput = document.getElementById("checkerBonusInput");
-      const picked = new Set();
-      while (picked.size < 5) {
-        picked.add(Math.floor(Math.random() * 69) + 1);
-      }
-      const sorted = Array.from(picked).sort((a, b) => a - b);
-      inputs.forEach((inp, idx) => {
-        inp.value = padNum(sorted[idx]);
-      });
-      if (bonusInput) {
-        bonusInput.value = padNum(Math.floor(Math.random() * 26) + 1);
-      }
-      playChime(680, 0.1, "triangle");
-    }
-
-    function handleNumberCheck(event) {
-      event.preventDefault();
-      const gameId = document.getElementById("checkerGameSelect")?.value || "powerball";
-      const game = DRAW_RESULTS.find((g) => g.id === gameId) || DRAW_RESULTS[0];
-      const numInputs = Array.from(document.querySelectorAll(".checker-num-input"));
-      const bonusInput = document.getElementById("checkerBonusInput");
-
-      const userNums = numInputs.map((i) => parseInt(i.value, 10)).filter((n) => Number.isFinite(n) && n >= 1 && n <= 70);
-      const userBonus = parseInt(bonusInput?.value || "", 10);
-
-      if (userNums.length < 5 || !Number.isFinite(userBonus) || userBonus < 1 || userBonus > 26) {
-        playChime(240, 0.15, "sawtooth");
-        showToast("Enter 5 valid main numbers (1–70) and 1 bonus ball (1–26), or tap Auto Quick Pick.", "error");
+    function startMini3Round() {
+      if (state.lives <= 0) {
+        showToast("Out of lives! Refill free daily lives in Stats.");
+        switchMini3Tab("stats");
         return;
       }
 
-      const uniqueNums = Array.from(new Set(userNums));
-      if (uniqueNums.length < 5) {
-        playChime(240, 0.15, "sawtooth");
-        showToast("Please enter 5 distinct main numbers without duplicates.", "error");
-        return;
-      }
-
-      const matchedMain = uniqueNums.filter((n) => game.numbers.includes(n));
-      const bonusMatched = userBonus === game.bonus;
-      const totalMatches = matchedMain.length + (bonusMatched ? 1 : 0);
-
-      const resultBox = document.getElementById("checkerResultBox");
-      const resultTitle = document.getElementById("checkerResultTitle");
-      const matchBadge = document.getElementById("checkerMatchBadge");
-      const resultSummary = document.getElementById("checkerResultSummary");
-      const ballsWrap = document.getElementById("checkerComparisonBalls");
-
-      if (resultBox && resultTitle && matchBadge && resultSummary && ballsWrap) {
-        resultBox.classList.remove("hidden");
-        resultTitle.textContent = `${game.name} (${game.drawDate})`;
-        matchBadge.textContent = `${matchedMain.length}/5 + ${bonusMatched ? "Bonus Hit!" : "No Bonus"}`;
-        matchBadge.className =
-          totalMatches > 0
-            ? "rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-extrabold text-emerald-800"
-            : "rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-extrabold text-slate-700";
-
-        resultSummary.textContent =
-          totalMatches > 0
-            ? `Your ticket matched ${matchedMain.length} main ${matchedMain.length === 1 ? "ball" : "balls"}${bonusMatched ? ` plus the ${game.bonusLabel} (${padNum(game.bonus)})` : ""}!`
-            : `No matches against official draw ${game.numbers.map(padNum).join("-")} (${game.bonusLabel} ${padNum(game.bonus)}).`;
-
-        ballsWrap.innerHTML =
-          uniqueNums
-            .map((n) => {
-              const hit = game.numbers.includes(n);
-              return `<span class="lotto-ball ${hit ? "ball-emerald" : "ball-white"}" title="${hit ? "Matched!" : "No match"}">${padNum(n)}</span>`;
-            })
-            .join("") +
-          `<span class="lotto-ball ${bonusMatched ? "ball-emerald" : game.bonusStyle}">${padNum(userBonus)}</span>`;
-      }
-
-      playChime(totalMatches > 0 ? 784 : 460, 0.14, "sine");
-    }
-
-    // =========================================================================
-    // 7. PLAYABLE INSTANT KIOSK MINI-GAMES (SCRATCHER & QUICK SPIN)
-    // =========================================================================
-    const SCRATCH_SYMBOLS = ["🍀", "💎", "👑", "🎰", "⭐"];
-
-    function initScratchGame() {
-      // Guarantee fair, fun distribution (50% chance of a 3-of-a-kind match)
-      const isWinner = Math.random() < 0.55;
-      const board = [];
-
-      if (isWinner) {
-        const winSymbol = SCRATCH_SYMBOLS[Math.floor(Math.random() * SCRATCH_SYMBOLS.length)];
-        board.push(winSymbol, winSymbol, winSymbol);
-        while (board.length < 6) {
-          const decoy = SCRATCH_SYMBOLS[Math.floor(Math.random() * SCRATCH_SYMBOLS.length)];
-          if (board.filter((s) => s === decoy).length < 2) {
-            board.push(decoy);
-          }
-        }
-      } else {
-        while (board.length < 6) {
-          const sym = SCRATCH_SYMBOLS[Math.floor(Math.random() * SCRATCH_SYMBOLS.length)];
-          if (board.filter((s) => s === sym).length < 2) {
-            board.push(sym);
-          }
-        }
-      }
-
-      // Shuffle board
-      for (let i = board.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [board[i], board[j]] = [board[j], board[i]];
-      }
-
-      appState.scratchBoard = board;
-      appState.scratchRevealed = [false, false, false, false, false, false];
-      appState.scratchCompleted = false;
-
-      const statusText = document.getElementById("scratchStatusText");
-      if (statusText) statusText.textContent = "Tap tiles to reveal!";
-      renderScratchGrid();
-    }
-
-    function renderScratchGrid() {
-      const grid = document.getElementById("scratchGrid");
-      if (!grid) return;
-
-      grid.innerHTML = appState.scratchBoard
-        .map((symbol, idx) => {
-          const open = appState.scratchRevealed[idx];
-          return open
-            ? `<div class="flex h-12 items-center justify-center rounded-xl border border-slate-300 bg-white text-xl shadow-inner select-none">${symbol}</div>`
-            : `<button type="button" data-tile-idx="${idx}" class="scratch-tile flex h-12 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400 to-amber-500 text-xs font-black text-navy-950 shadow hover:brightness-105 active:scale-95 transition">?</button>`;
-        })
-        .join("");
-
-      grid.querySelectorAll(".scratch-tile").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const index = parseInt(btn.getAttribute("data-tile-idx"), 10);
-          handleScratchReveal(index);
-        });
-      });
-    }
-
-    function handleScratchReveal(index) {
-      if (appState.scratchCompleted || appState.scratchRevealed[index]) return;
-      appState.scratchRevealed[index] = true;
-      playChime(620 + index * 35, 0.08, "triangle");
-      renderScratchGrid();
-
-      // Check if any symbol has 3 revealed matches
-      const counts = {};
-      appState.scratchBoard.forEach((sym, i) => {
-        if (appState.scratchRevealed[i]) {
-          counts[sym] = (counts[sym] || 0) + 1;
-        }
-      });
-
-      const winningSymbol = Object.keys(counts).find((sym) => counts[sym] >= 3);
-      const statusText = document.getElementById("scratchStatusText");
-
-      if (winningSymbol) {
-        appState.scratchCompleted = true;
-        appState.scratchRevealed = [true, true, true, true, true, true];
-        renderScratchGrid();
-        awardKioskPoints(75, `Lucky Scratcher Match (${winningSymbol}${winningSymbol}${winningSymbol})`);
-        if (statusText) statusText.textContent = `Winner! Matched 3× ${winningSymbol} (+75 pts)`;
-        playChime(880, 0.2, "sine");
-        showToast(`Lucky Scratcher Winner! You matched 3× ${winningSymbol} and earned +75 VIP Points.`, "success");
-        return;
-      }
-
-      if (appState.scratchRevealed.every(Boolean)) {
-        appState.scratchCompleted = true;
-        awardKioskPoints(10, "Lucky Scratcher Consolation Play");
-        if (statusText) statusText.textContent = "No 3-match (+10 play pts)";
-      }
-    }
-
-    function handleSpinWheel() {
-      if (appState.isSpinning) return;
-      appState.isSpinning = true;
-
-      const spinBtn = document.getElementById("spinWheelBtn");
-      const drumCard = document.getElementById("spinDrumCard");
-      const resultEl = document.getElementById("spinResultDisplay");
-      const subEl = document.getElementById("spinSubDisplay");
-
-      if (spinBtn) spinBtn.disabled = true;
-      if (drumCard) drumCard.classList.add("spin-active");
-
-      const prizes = [
-        { label: "+50 VIP POINTS", sub: "Added to Kiosk Points", pts: 50, cash: 0 },
-        { label: "+100 VIP POINTS", sub: "Instant Redeemable Bundle!", pts: 100, cash: 0 },
-        { label: "+$5.00 VIP CREDIT", sub: "Credited to VIP Claim Vault", pts: 0, cash: 5 },
-        { label: "+75 VIP POINTS", sub: "Added to Kiosk Points", pts: 75, cash: 0 },
-        { label: "+$10.00 JACKPOT SPIN", sub: "Credited to VIP Claim Vault", pts: 0, cash: 10 }
+      state.mini3Active = true;
+      state.mini3Secret = [
+        Math.floor(Math.random() * 10),
+        Math.floor(Math.random() * 10),
+        Math.floor(Math.random() * 10)
       ];
+      state.mini3SlotIdx = 0;
+      state.mini3Guesses = [null, null, null];
 
-      let ticks = 0;
-      const interval = setInterval(() => {
-        const preview = prizes[ticks % prizes.length];
-        if (resultEl) resultEl.textContent = preview.label;
-        playChime(440 + (ticks % 5) * 65, 0.05, "square");
-        ticks += 1;
+      document.getElementById("mini3KeypadArea")?.classList.remove("hidden");
+      document.getElementById("mini3PromoBanner")?.classList.add("hidden");
+      const startBtn = document.getElementById("mini3StartBtn");
+      if (startBtn) startBtn.textContent = "Restart Round";
 
-        if (ticks >= 12) {
-          clearInterval(interval);
-          const won = prizes[Math.floor(Math.random() * prizes.length)];
-          if (resultEl) resultEl.textContent = won.label;
-          if (subEl) subEl.textContent = won.sub;
-          if (drumCard) drumCard.classList.remove("spin-active");
-          if (spinBtn) spinBtn.disabled = false;
-          appState.isSpinning = false;
-
-          if (won.pts > 0) {
-            awardKioskPoints(won.pts, `Quick Draw Spin (${won.label})`);
-          }
-          if (won.cash > 0) {
-            creditVipVault(won.cash, `Quick Draw Spin Prize (${won.label})`);
-          }
-          playChime(920, 0.22, "sine");
-          showToast(`Quick Draw Spin hit ${won.label}!`, "success");
-        }
-      }, 75);
+      const hint = document.getElementById("mini3HintBadge");
+      if (hint) hint.textContent = "Guess digit (0–9) for Circle 1";
+      renderMini3UI();
     }
 
-    function awardKioskPoints(pts, reason) {
-      appState.points += pts;
-      saveState();
-      syncVaultAndHeaderUI();
-      if (appState.session) {
-        addReceipt(`${reason} (+${pts} pts)`, 0);
-      }
-    }
+    function handleMini3DigitGuess(digit) {
+      if (!state.mini3Active || state.lives <= 0) return;
 
-    function creditVipVault(amount, label) {
-      appState.balance = Number((appState.balance + amount).toFixed(2));
-      addReceipt(label, amount);
-      saveState();
-      syncVaultAndHeaderUI();
-    }
+      const idx = state.mini3SlotIdx;
+      const target = state.mini3Secret[idx];
+      const hint = document.getElementById("mini3HintBadge");
 
-    // =========================================================================
-    // 8. VIP CLAIM VAULT & 6-DIGIT OTP AUTHENTICATION
-    // =========================================================================
-    function addReceipt(label, amount) {
-      appState.receipts.unshift({
-        id: `LK-${Math.floor(100000 + Math.random() * 900000)}`,
-        label,
-        amount: Number(amount),
-        date: new Date().toLocaleString()
-      });
-      if (appState.receipts.length > 25) {
-        appState.receipts.length = 25;
-      }
-      saveState();
-      renderVaultReceipts();
-    }
+      if (digit === target) {
+        state.mini3Guesses[idx] = digit;
+        state.xp += 25;
+        state.mini3SlotIdx += 1;
 
-    function setVaultFeedback(msg, tone = "success") {
-      const box = document.getElementById("vaultFeedback");
-      if (!box) return;
-      if (!msg) {
-        box.classList.add("hidden");
-        return;
-      }
-      box.textContent = msg;
-      box.className =
-        tone === "error"
-          ? "mb-4 rounded-xl border border-rose-300 bg-rose-50 px-4 py-3 text-xs font-bold text-rose-800"
-          : "mb-4 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-xs font-bold text-emerald-900";
-      box.classList.remove("hidden");
-    }
-
-    function openVaultModal() {
-      const modal = document.getElementById("vipVaultModal");
-      if (!modal) return;
-      setVaultFeedback("");
-      syncVaultAndHeaderUI();
-      modal.classList.remove("hidden");
-      playChime(640, 0.09, "sine");
-    }
-
-    function closeVaultModal() {
-      const modal = document.getElementById("vipVaultModal");
-      if (modal) modal.classList.add("hidden");
-    }
-
-    function switchVaultAuthMode(mode) {
-      appState.authMode = mode;
-      const isSignIn = mode === "signin";
-      const tabSignIn = document.getElementById("tabSignIn");
-      const tabCreate = document.getElementById("tabCreateAccount");
-      const submitBtn = document.getElementById("vaultSubmitBtn");
-      const passInput = document.getElementById("vaultPasswordInput");
-
-      if (tabSignIn) {
-        tabSignIn.className = isSignIn
-          ? "rounded-lg bg-white py-2.5 text-xs sm:text-sm font-extrabold text-navy-900 shadow-sm transition"
-          : "rounded-lg py-2.5 text-xs sm:text-sm font-extrabold text-slate-600 hover:text-navy-900 transition";
-        tabSignIn.setAttribute("aria-selected", String(isSignIn));
-      }
-      if (tabCreate) {
-        tabCreate.className = !isSignIn
-          ? "rounded-lg bg-white py-2.5 text-xs sm:text-sm font-extrabold text-navy-900 shadow-sm transition"
-          : "rounded-lg py-2.5 text-xs sm:text-sm font-extrabold text-slate-600 hover:text-navy-900 transition";
-        tabCreate.setAttribute("aria-selected", String(!isSignIn));
-      }
-      if (passInput) {
-        passInput.setAttribute("autocomplete", isSignIn ? "current-password" : "new-password");
-      }
-      if (submitBtn) {
-        submitBtn.textContent = isSignIn ? "Verify & Access VIP Vault" : "Create & Verify VIP Account";
-      }
-      setVaultFeedback("");
-    }
-
-    function handleGenerateVaultOtp() {
-      const email = (document.getElementById("vaultEmailInput")?.value || "").trim();
-      if (!email || !email.includes("@")) {
-        playChime(240, 0.14, "sawtooth");
-        setVaultFeedback("Enter a valid email address first to generate your 6-digit code.", "error");
-        return;
-      }
-
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      appState.generatedOtp = code;
-
-      const banner = document.getElementById("generatedOtpBanner");
-      const display = document.getElementById("generatedOtpDisplay");
-      const otpInput = document.getElementById("vaultOtpInput");
-
-      if (display) display.textContent = code;
-      if (banner) banner.classList.remove("hidden");
-      if (otpInput) {
-        otpInput.value = "";
-        otpInput.focus();
-      }
-
-      playChime(700, 0.11, "triangle");
-      setVaultFeedback(`6-digit verification code (${code}) generated for ${email}.`);
-    }
-
-    function handleVaultAuthSubmit(event) {
-      event.preventDefault();
-      const email = (document.getElementById("vaultEmailInput")?.value || "").trim();
-      const password = document.getElementById("vaultPasswordInput")?.value || "";
-      const otp = (document.getElementById("vaultOtpInput")?.value || "").trim();
-
-      if (!email || !email.includes("@")) {
-        playChime(240, 0.14, "sawtooth");
-        setVaultFeedback("Please enter a valid email address.", "error");
-        return;
-      }
-
-      if (!password || password.length < 4) {
-        playChime(240, 0.14, "sawtooth");
-        setVaultFeedback("Please enter a passcode (at least 4 characters).", "error");
-        return;
-      }
-
-      if (!/^\d{6}$/.test(otp)) {
-        playChime(240, 0.14, "sawtooth");
-        setVaultFeedback("Enter the 6-digit numeric verification code.", "error");
-        return;
-      }
-
-      if (appState.generatedOtp && otp !== appState.generatedOtp) {
-        playChime(240, 0.14, "sawtooth");
-        setVaultFeedback(`Code does not match (${appState.generatedOtp}). Tap "Send 6-Digit Code" to refresh.`, "error");
-        return;
-      }
-
-      appState.session = {
-        email,
-        verifiedAt: new Date().toISOString()
-      };
-      appState.generatedOtp = "";
-      saveState();
-      syncVaultAndHeaderUI();
-
-      playChime(840, 0.18, "sine");
-      setVaultFeedback(`Verified ${email}. Your VIP Claim Vault is unlocked!`);
-    }
-
-    function renderVaultReceipts() {
-      const list = document.getElementById("vaultReceiptsList");
-      if (!list) return;
-
-      if (!appState.receipts.length) {
-        list.innerHTML = '<li class="rounded-xl bg-slate-50 p-3 text-slate-500">No claim receipts recorded yet.</li>';
-        return;
-      }
-
-      list.innerHTML = appState.receipts
-        .map(
-          (r) => `
-          <li class="flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50 px-3.5 py-2.5">
-            <div class="min-w-0">
-              <p class="truncate font-bold text-navy-900">${r.label}</p>
-              <p class="text-[11px] text-slate-500">${r.id} • ${r.date}</p>
-            </div>
-            <span class="shrink-0 font-extrabold ${r.amount > 0 ? "text-emerald-600" : "text-amber-700"}">
-              ${r.amount > 0 ? `+$${r.amount.toFixed(2)}` : "POINTS"}
-            </span>
-          </li>`
-        )
-        .join("");
-    }
-
-    function syncVaultAndHeaderUI() {
-      const signedIn = Boolean(appState.session && appState.session.email);
-
-      // Header & Kiosk Points
-      const headerBadge = document.getElementById("headerBalanceBadge");
-      const navVaultLabel = document.getElementById("navVaultBtnLabel");
-      const kioskPts = document.getElementById("kioskPointsDisplay");
-      const soundIcon = document.getElementById("soundIcon");
-      const soundText = document.getElementById("soundText");
-
-      if (headerBadge) headerBadge.textContent = `$${appState.balance.toFixed(2)}`;
-      if (navVaultLabel) navVaultLabel.textContent = signedIn ? "My VIP Vault" : "VIP Claim Vault";
-      if (kioskPts) kioskPts.textContent = `${appState.points} pts`;
-      if (soundIcon) soundIcon.textContent = appState.muted ? "🔇" : "🔊";
-      if (soundText) soundText.textContent = appState.muted ? "Muted" : "Sound On";
-
-      // Modal views
-      const authView = document.getElementById("vaultAuthView");
-      const dashView = document.getElementById("vaultDashboardView");
-      const memberEmailEl = document.getElementById("vaultMemberEmail");
-      const balEl = document.getElementById("vaultBalanceValue");
-      const ptsEl = document.getElementById("vaultPointsValue");
-      const bonusBtn = document.getElementById("claimWelcomeBonusBtn");
-
-      if (authView) authView.classList.toggle("hidden", signedIn);
-      if (dashView) dashView.classList.toggle("hidden", !signedIn);
-
-      if (signedIn) {
-        if (memberEmailEl) memberEmailEl.textContent = appState.session.email;
-        if (balEl) balEl.textContent = `$${appState.balance.toFixed(2)}`;
-        if (ptsEl) ptsEl.textContent = `${appState.points} pts`;
-        if (bonusBtn) {
-          bonusBtn.disabled = appState.bonusClaimed;
-          bonusBtn.textContent = appState.bonusClaimed ? "Welcome Bonus Claimed ✓" : "Claim +$25.00 Bonus";
-        }
-        renderVaultReceipts();
-      }
-    }
-
-    // =========================================================================
-    // 9. EVENT WIRING & INITIALIZATION
-    // =========================================================================
-    function bindAllEvents() {
-      // Sound toggle
-      document.getElementById("soundToggleBtn")?.addEventListener("click", () => {
-        appState.muted = !appState.muted;
-        saveState();
-        syncVaultAndHeaderUI();
-        if (!appState.muted) playChime(600, 0.09, "sine");
-      });
-
-      // Toast close
-      document.getElementById("closeToastBtn")?.addEventListener("click", () => {
-        document.getElementById("globalToastWrap")?.classList.add("hidden");
-      });
-
-      // Jurisdiction dropdown & pills
-      document.getElementById("jurisdictionSelect")?.addEventListener("change", (e) => {
-        appState.filter = e.target.value;
-        renderResultsDirectory();
-      });
-
-      document.querySelectorAll(".filter-pill").forEach((pill) => {
-        pill.addEventListener("click", () => {
-          appState.filter = pill.getAttribute("data-filter") || "ALL";
-          renderResultsDirectory();
-        });
-      });
-
-      // Draw schedule table quick check buttons
-      document.querySelectorAll(".table-check-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const gameId = btn.getAttribute("data-check-game");
-          selectGameInChecker(gameId);
-          document.getElementById("checkerSection")?.scrollIntoView({ behavior: "smooth" });
-        });
-      });
-
-      // Number Checker form
-      document.getElementById("quickPickCheckerBtn")?.addEventListener("click", autoFillQuickPick);
-      document.getElementById("numberCheckerForm")?.addEventListener("submit", handleNumberCheck);
-      document.getElementById("clearCheckerBtn")?.addEventListener("click", () => {
-        document.querySelectorAll(".checker-num-input").forEach((inp) => (inp.value = ""));
-        const bonus = document.getElementById("checkerBonusInput");
-        if (bonus) bonus.value = "";
-        document.getElementById("checkerResultBox")?.classList.add("hidden");
-      });
-
-      // Mini-games
-      document.getElementById("newScratchCardBtn")?.addEventListener("click", () => {
-        initScratchGame();
-        playChime(540, 0.08, "sine");
-      });
-      document.getElementById("spinWheelBtn")?.addEventListener("click", handleSpinWheel);
-
-      // VIP Vault Modal triggers
-      document.getElementById("openVaultNavBtn")?.addEventListener("click", openVaultModal);
-      document.getElementById("headerQuickVaultBtn")?.addEventListener("click", openVaultModal);
-      document.getElementById("heroClaimVipBtn")?.addEventListener("click", openVaultModal);
-      document.getElementById("closeVaultModalBtn")?.addEventListener("click", closeVaultModal);
-
-      document.getElementById("vipVaultModal")?.addEventListener("click", (e) => {
-        if (e.target.id === "vipVaultModal") closeVaultModal();
-      });
-
-      // Vault Auth tabs & OTP
-      document.getElementById("tabSignIn")?.addEventListener("click", () => switchVaultAuthMode("signin"));
-      document.getElementById("tabCreateAccount")?.addEventListener("click", () => switchVaultAuthMode("create"));
-      document.getElementById("generateVaultOtpBtn")?.addEventListener("click", handleGenerateVaultOtp);
-      document.getElementById("vaultOtpInput")?.addEventListener("input", (e) => {
-        e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6);
-      });
-      document.getElementById("vaultAuthForm")?.addEventListener("submit", handleVaultAuthSubmit);
-
-      // Vault Dashboard Actions
-      document.getElementById("claimWelcomeBonusBtn")?.addEventListener("click", () => {
-        if (appState.bonusClaimed) return;
-        appState.bonusClaimed = true;
-        creditVipVault(25, "VIP Welcome Bonus (+$25.00)");
-        playChime(880, 0.18, "triangle");
-        setVaultFeedback("+$25.00 VIP Welcome Bonus added to your balance!");
-      });
-
-      document.getElementById("convertPointsBtn")?.addEventListener("click", () => {
-        if (appState.points < 100) {
-          playChime(240, 0.14, "sawtooth");
-          setVaultFeedback("You need at least 100 VIP Points from mini-games to redeem $5.00.", "error");
+        if (state.mini3SlotIdx >= 3) {
+          // Won all 3 digits!
+          state.mini3Active = false;
+          state.wins += 1;
+          state.xp += 100;
+          savePersisted();
+          renderMini3UI();
+          if (hint) hint.textContent = `🎉 Cracked all 3! (${state.mini3Secret.join(" - ")}) +100 Bonus XP!`;
+          showToast("Mini 3 Solved! +100 Bonus XP awarded!");
           return;
         }
-        appState.points -= 100;
-        creditVipVault(5, "Redeemed 100 Kiosk Points (+$5.00)");
-        playChime(820, 0.16, "sine");
-        setVaultFeedback("Redeemed 100 VIP Points for +$5.00 VIP Vault Credit!");
+
+        if (hint) hint.textContent = `✓ Spot on! Now guess digit (0–9) for Circle ${state.mini3SlotIdx + 1}`;
+      } else {
+        state.lives = Math.max(0, state.lives - 1);
+        const direction = digit < target ? "HIGHER ↑" : "LOWER ↓";
+        if (hint) {
+          hint.textContent =
+            state.lives > 0
+              ? `Not ${digit} — try ${direction} (${state.lives} lives left)`
+              : `Out of lives! The code was ${state.mini3Secret.join("-")}`;
+        }
+        if (state.lives === 0) {
+          state.mini3Active = false;
+        }
+      }
+
+      savePersisted();
+      renderMini3UI();
+    }
+
+    function switchMini3Tab(tabName) {
+      document.getElementById("mini3HomeTab")?.classList.toggle("hidden", tabName !== "home");
+      document.getElementById("mini3StatsTab")?.classList.toggle("hidden", tabName !== "stats");
+      document.getElementById("mini3MeTab")?.classList.toggle("hidden", tabName !== "me");
+
+      document.querySelectorAll(".mini3-tab-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-mini3-tab") === tabName;
+        btn.className = active
+          ? "mini3-tab-btn flex flex-col items-center gap-1 text-[#4ea855]"
+          : "mini3-tab-btn flex flex-col items-center gap-1 text-[#8b949e] hover:text-white";
+      });
+    }
+
+    function renderMini3UI() {
+      const level = Math.floor(state.xp / 150) + 1;
+      document.getElementById("mini3LevelLabel").textContent = `Level ${level}`;
+      document.getElementById("mini3XpLabel").textContent = String(state.xp);
+      document.getElementById("mini3LivesLabel").textContent = String(state.lives);
+
+      document.getElementById("mini3WinsStat").textContent = String(state.wins);
+      document.getElementById("mini3XpStat").textContent = String(state.xp);
+      document.getElementById("mini3LivesStat").textContent = String(state.lives);
+
+      document.getElementById("mini3PlayerStatus").textContent = state.userEmail || "Guest Player";
+      document.getElementById("mini3PlayerRank").textContent = `Predictor • Level ${level}`;
+
+      // Render 3 slots
+      [0, 1, 2].forEach((i) => {
+        const slot = document.getElementById(`mini3Slot${i}`);
+        if (!slot) return;
+        const solvedVal = state.mini3Guesses[i];
+        const isCurrent = state.mini3Active && state.mini3SlotIdx === i;
+        const isInitialFirst = !state.mini3Active && i === 0 && solvedVal === null;
+
+        if (solvedVal !== null) {
+          slot.textContent = String(solvedVal);
+          slot.className =
+            "flex h-16 w-16 items-center justify-center rounded-full border-2 border-emerald-400 bg-emerald-950/50 text-2xl font-black text-emerald-300";
+        } else if (isCurrent || isInitialFirst) {
+          slot.textContent = "?";
+          slot.className =
+            "flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#3b82f6] bg-[#1c2128] text-xl font-black text-white shadow-[0_0_15px_rgba(59,130,246,0.35)]";
+        } else {
+          slot.textContent = "";
+          slot.className =
+            "flex h-16 w-16 items-center justify-center rounded-full border border-[#30363d] bg-[#1c2128] text-xl font-black text-[#8b949e]";
+        }
+      });
+    }
+
+    function initMini3Keypad() {
+      const grid = document.getElementById("mini3DigitsGrid");
+      if (!grid) return;
+      grid.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        .map(
+          (d) =>
+            `<button type="button" data-m3-digit="${d}" class="m3-digit-btn rounded-xl border border-[#30363d] bg-[#1c2128] py-2.5 text-sm font-black text-white hover:border-[#3b82f6] active:scale-95 transition">${d}</button>`
+        )
+        .join("");
+
+      grid.querySelectorAll(".m3-digit-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          handleMini3DigitGuess(parseInt(btn.getAttribute("data-m3-digit"), 10));
+        });
+      });
+    }
+
+    // =========================================================================
+    // QUICK PICKS GENERATOR & CLIPBOARD COPY
+    // =========================================================================
+    function generateQuickPickLine() {
+      const whites = new Set();
+      while (whites.size < 5) {
+        whites.add(Math.floor(Math.random() * 69) + 1);
+      }
+      const sorted = Array.from(whites).sort((a, b) => a - b);
+      const bonus = Math.floor(Math.random() * 26) + 1;
+      return { sorted, bonus };
+    }
+
+    function renderQuickPicks(linesCount = state.qpLinesCount) {
+      state.qpLinesCount = linesCount;
+      const container = document.getElementById("quickPickLinesContainer");
+      if (!container) return;
+
+      document.querySelectorAll(".qp-count-btn").forEach((btn) => {
+        const count = parseInt(btn.getAttribute("data-qp-lines"), 10);
+        btn.className =
+          count === linesCount
+            ? "qp-count-btn rounded-lg border border-[#3b82f6] bg-[#1f6feb] py-2 text-xs font-extrabold text-white"
+            : "qp-count-btn rounded-lg border border-[#30363d] bg-[#0d1117] py-2 text-xs font-extrabold text-[#c9d1d9] hover:border-[#8b949e]";
       });
 
-      document.getElementById("vaultSignOutBtn")?.addEventListener("click", () => {
-        appState.session = null;
-        saveState();
-        syncVaultAndHeaderUI();
-        setVaultFeedback("Signed out of your VIP Claim Vault.");
+      const rows = [];
+      for (let i = 0; i < linesCount; i++) {
+        const { sorted, bonus } = generateQuickPickLine();
+        const textString = `${sorted.join(" - ")} | Bonus: ${bonus}`;
+        rows.push(`
+          <div class="flex flex-col items-center gap-2 border-b border-[#21262d] pb-3.5 last:border-b-0 last:pb-0">
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              ${sorted.map((n) => `<span class="ball ball-white">${n}</span>`).join("")}
+              <span class="ball ball-red">${bonus}</span>
+            </div>
+            <button type="button" data-copy-line="${textString}" class="qp-copy-btn inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-bold text-[#8b949e] hover:bg-[#0d1117] hover:text-white transition" title="Copy numbers">
+              <span>⧉</span>
+              <span>Copy line</span>
+            </button>
+          </div>
+        `);
+      }
+
+      container.innerHTML = rows.join("");
+
+      container.querySelectorAll(".qp-copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const val = btn.getAttribute("data-copy-line") || "";
+          copyTextSafe(val);
+          showToast(`Copied quick pick: ${val}`);
+        });
+      });
+    }
+
+    function copyTextSafe(text) {
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "absolute";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      } catch (_e) {
+        // Fallback ignored
+      }
+    }
+
+    // =========================================================================
+    // NEWS FEED & STATE DIRECTORY RENDERING
+    // =========================================================================
+    function renderNewsFeed() {
+      const list = document.getElementById("newsCardsList");
+      const btn = document.getElementById("toggleMoreNewsBtn");
+      if (!list) return;
+
+      const visibleArticles = state.showAllNews ? NEWS_ARTICLES : NEWS_ARTICLES.slice(0, 3);
+      list.innerHTML = visibleArticles
+        .map(
+          (art) => `
+          <article class="overflow-hidden rounded-2xl border border-[#30363d] bg-[#161b22] shadow">
+            <div class="relative flex h-36 flex-col justify-between bg-gradient-to-br ${art.gradient} p-4">
+              <div class="flex items-center justify-between">
+                <span class="rounded bg-black/40 px-2 py-0.5 text-[10px] font-black tracking-wider text-white/90">LOTTO KIOSK NEWS</span>
+                <span class="text-lg">🎟️</span>
+              </div>
+              <div class="flex items-end justify-between">
+                <span class="rounded-md bg-black/50 px-2.5 py-1 text-xs font-black text-amber-300">${art.badgeText}</span>
+                ${art.tag ? `<span class="rounded-md ${art.tagClass} px-2.5 py-1 text-[10px] font-extrabold">${art.tag}</span>` : ""}
+              </div>
+            </div>
+            <div class="p-4">
+              <h3 class="text-base font-extrabold leading-snug text-white">${art.title}</h3>
+              <div class="mt-3 flex items-center gap-2.5">
+                <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#30363d] text-xs font-black text-white">${art.author.charAt(0)}</span>
+                <div class="text-xs">
+                  <p class="font-bold text-[#c9d1d9]">${art.author}</p>
+                  <p class="text-[11px] text-[#8b949e]">${art.date}</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+
+      if (btn) {
+        btn.textContent = state.showAllNews ? "Show fewer stories" : "More news";
+      }
+    }
+
+    function renderStatesDirectory(query = "") {
+      const container = document.getElementById("statesGridContainer");
+      const drawerList = document.getElementById("drawerStatesList");
+      const clean = query.trim().toLowerCase();
+
+      const filtered = clean
+        ? US_STATES.filter((s) => s.name.toLowerCase().includes(clean) || s.code.toLowerCase().includes(clean))
+        : US_STATES;
+
+      if (container) {
+        container.innerHTML = filtered.length
+          ? filtered
+              .map(
+                (st) => `
+                <button type="button" data-state-code="${st.code}" class="state-row-btn flex items-center gap-2.5 py-3 text-left text-xs hover:text-[#58a6ff] transition">
+                  <span class="w-5 font-extrabold text-[#8b949e]">${st.code}</span>
+                  <span class="truncate font-bold text-[#f0f6fc]">${st.name}</span>
+                </button>
+              `
+              )
+              .join("")
+          : `<p class="col-span-2 py-4 text-center text-xs text-[#8b949e]">No states matching "${query}"</p>`;
+
+        container.querySelectorAll(".state-row-btn").forEach((btn) => {
+          btn.addEventListener("click", () => openStateModal(btn.getAttribute("data-state-code")));
+        });
+      }
+
+      if (drawerList && drawerList.children.length === 0) {
+        drawerList.innerHTML = US_STATES.map(
+          (st) => `
+            <button type="button" data-state-code="${st.code}" class="drawer-state-btn flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-xs hover:bg-[#1c2128]">
+              <span class="w-5 font-extrabold text-[#8b949e]">${st.code}</span>
+              <span class="font-semibold text-white">${st.name}</span>
+            </button>
+          `
+        ).join("");
+
+        drawerList.querySelectorAll(".drawer-state-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            closeMenuDrawer();
+            openStateModal(btn.getAttribute("data-state-code"));
+          });
+        });
+      }
+    }
+
+    function openStateModal(code) {
+      const st = US_STATES.find((s) => s.code === code) || US_STATES[0];
+      document.getElementById("stateModalCode").textContent = st.code;
+      document.getElementById("stateModalTitle").textContent = `${st.name} Lottery`;
+      document.getElementById("stateModalGameName").textContent = st.game;
+      document.getElementById("stateModalJackpot").textContent = st.jackpot;
+      document.getElementById("stateModalBalls").innerHTML =
+        st.nums.map((n) => `<span class="ball ball-white !w-8 !h-8 !text-xs">${n}</span>`).join("") +
+        `<span class="ball ball-red !w-8 !h-8 !text-xs">${st.bonus}</span>`;
+
+      document.getElementById("stateDetailModal")?.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // GAME HUB & 30-YEAR ANNUITY PAYMENT SCHEDULE CALCULATOR
+    // =========================================================================
+    function openGameHub(gameKey = "megamillions", initialTab = "hub") {
+      const normalized = GAME_HUB_CONFIG[gameKey] ? gameKey : "megamillions";
+      state.activeHubGame = normalized;
+      const cfg = GAME_HUB_CONFIG[normalized];
+
+      const switcher = document.getElementById("hubGameSwitcher");
+      if (switcher) switcher.value = normalized;
+
+      document.getElementById("hubGameTitle").textContent = cfg.title;
+      document.getElementById("hubNextDrawLabel").textContent = cfg.nextDrawLabel;
+      document.getElementById("hubNextDrawDate").textContent = cfg.nextDrawDate;
+      document.getElementById("hubNextJackpot").textContent = cfg.jackpotFormatted;
+      document.getElementById("hubCashValue").textContent = cfg.cashValue;
+      document.getElementById("hubLatestDate").textContent = cfg.latestDate;
+
+      document.getElementById("hubLatestBalls").innerHTML =
+        cfg.numbers.map((n) => `<span class="ball ball-white">${n}</span>`).join("") +
+        `<span class="ball ${cfg.bonusClass}">${cfg.bonus}<span class="ball-tag">${cfg.bonusLabel}</span></span>`;
+
+      // Update favorite button state
+      const isFav = state.favorites.includes(normalized);
+      const favBtn = document.getElementById("hubFavoriteBtn");
+      if (favBtn) {
+        favBtn.textContent = isFav ? "♥ Favorited" : "♡ Add to favorites";
+      }
+
+      // Update Annuity Calculator values
+      document.getElementById("annuityJackpotCardTitle").textContent = `Current ${cfg.title} jackpot`;
+      document.getElementById("annuityJackpotCardDate").textContent = cfg.nextDrawDate;
+      document.getElementById("annuityGrossTotal").textContent = `$${cfg.jackpotNumeric.toLocaleString()}`;
+
+      recalculateAnnuitySchedule();
+      switchMainView("hub");
+      switchHubTab(initialTab);
+    }
+
+    function switchHubTab(tabName) {
+      document.getElementById("hubTabContentHub")?.classList.toggle("hidden", tabName !== "hub");
+      document.getElementById("hubTabContentArchive")?.classList.toggle("hidden", tabName !== "archive");
+      document.getElementById("hubTabContentAnnuity")?.classList.toggle("hidden", tabName !== "annuity");
+
+      document.querySelectorAll(".hub-tab-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-hub-tab") === tabName;
+        btn.className = active
+          ? "hub-tab-btn whitespace-nowrap border-b-2 border-[#58a6ff] pb-3 text-white"
+          : "hub-tab-btn whitespace-nowrap border-b-2 border-transparent pb-3 text-[#8b949e] hover:text-white";
+      });
+    }
+
+    function recalculateAnnuitySchedule() {
+      const cfg = GAME_HUB_CONFIG[state.activeHubGame] || GAME_HUB_CONFIG.megamillions;
+      const grossTotal = cfg.jackpotNumeric;
+
+      const fedSelect = document.getElementById("federalTaxSelect");
+      const stateSelect = document.getElementById("stateTaxSelect");
+      const fedRate = parseFloat(fedSelect?.value || "0.24");
+      const stateRate = parseFloat(stateSelect?.value || "0.048");
+      const stateCode = stateSelect?.options[stateSelect.selectedIndex]?.getAttribute("data-code") || "AZ";
+
+      const fedDeduction = Math.round(grossTotal * fedRate);
+      const stateDeduction = Math.round(grossTotal * stateRate);
+      const netTotal = grossTotal - fedDeduction - stateDeduction;
+
+      document.getElementById("federalTaxDeductionText").textContent = `-$${fedDeduction.toLocaleString()}`;
+      document.getElementById("stateTaxDeductionText").textContent = `-$${stateDeduction.toLocaleString()}`;
+      document.getElementById("netJackpotAfterTax").textContent = `$${netTotal.toLocaleString()}`;
+      document.getElementById("tableStateTaxColHeader").textContent = `State Tax for ${stateCode}`;
+
+      // 30-year graduated 5% annual increase factor: sum_{k=0..29} (1.05^k) = 66.4388475
+      const growthFactor = 1.05;
+      const sumSeries = (Math.pow(growthFactor, 30) - 1) / (growthFactor - 1);
+      const firstYearGross = grossTotal / sumSeries;
+
+      const tbody = document.getElementById("annuityScheduleBody");
+      if (!tbody) return;
+
+      const rows = [];
+      for (let yr = 1; yr <= 30; yr++) {
+        const yearGross = Math.round(firstYearGross * Math.pow(growthFactor, yr - 1));
+        const yearStateTax = Math.round(yearGross * stateRate);
+        const yearFedTax = Math.round(yearGross * fedRate);
+        const yearNet = yearGross - yearStateTax - yearFedTax;
+
+        rows.push(`
+          <tr class="hover:bg-[#1c2128]">
+            <td class="px-3.5 py-2.5 text-[#8b949e]">${yr}</td>
+            <td class="px-3.5 py-2.5 text-white">$${yearGross.toLocaleString()}</td>
+            <td class="px-3.5 py-2.5 text-[#c9d1d9]">$${yearStateTax.toLocaleString()}</td>
+            <td class="px-3.5 py-2.5 text-emerald-400">$${yearNet.toLocaleString()}</td>
+          </tr>
+        `);
+      }
+      tbody.innerHTML = rows.join("");
+    }
+
+    // =========================================================================
+    // PLAY — FREE WEEKLY FANTASY PICK TOURNEY
+    // =========================================================================
+    function renderPlayView() {
+      document.getElementById("playGoldCoinsBadge").textContent = `${state.goldCoins} Gold Coins`;
+
+      const grid = document.getElementById("playNumberGrid");
+      if (grid && grid.children.length === 0) {
+        const btns = [];
+        for (let n = 1; n <= 30; n++) {
+          btns.push(
+            `<button type="button" data-play-num="${n}" class="play-num-btn rounded-xl border border-[#30363d] bg-[#0d1117] py-2.5 text-xs font-extrabold text-white hover:border-[#eab308] transition">${n}</button>`
+          );
+        }
+        grid.innerHTML = btns.join("");
+
+        grid.querySelectorAll(".play-num-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const num = parseInt(btn.getAttribute("data-play-num"), 10);
+            togglePlayNumber(num);
+          });
+        });
+      }
+
+      // Highlight selected numbers
+      document.querySelectorAll(".play-num-btn").forEach((btn) => {
+        const num = parseInt(btn.getAttribute("data-play-num"), 10);
+        const active = state.playSelectedNums.includes(num);
+        btn.className = active
+          ? "play-num-btn rounded-xl border border-[#eab308] bg-[#eab308] py-2.5 text-xs font-black text-[#0d1117]"
+          : "play-num-btn rounded-xl border border-[#30363d] bg-[#0d1117] py-2.5 text-xs font-extrabold text-white hover:border-[#eab308]";
+      });
+
+      const preview = document.getElementById("playSlipPreview");
+      if (preview) {
+        preview.innerHTML = state.playSelectedNums.length
+          ? state.playSelectedNums
+              .slice()
+              .sort((a, b) => a - b)
+              .map((n) => `<span class="ball ball-gold !w-9 !h-9 !text-xs">${n}</span>`)
+              .join("")
+          : `<span class="text-xs text-[#8b949e]">Tap Quick Pick or select 5 numbers below</span>`;
+      }
+
+      const slipsList = document.getElementById("playSubmittedSlipsList");
+      if (slipsList) {
+        slipsList.innerHTML = state.playSlips.length
+          ? state.playSlips
+              .map(
+                (slip) => `
+                <li class="flex items-center justify-between rounded-xl border border-[#30363d] bg-[#0d1117] px-3.5 py-2.5">
+                  <span class="font-bold text-white">${slip.numbers.join(" - ")}</span>
+                  <span class="text-[11px] text-amber-400 font-bold">${slip.date}</span>
+                </li>
+              `
+              )
+              .join("")
+          : `<li class="rounded-lg bg-[#0d1117] p-3 text-[#8b949e]">No fantasy slips submitted yet this week.</li>`;
+      }
+    }
+
+    function togglePlayNumber(num) {
+      const idx = state.playSelectedNums.indexOf(num);
+      if (idx >= 0) {
+        state.playSelectedNums.splice(idx, 1);
+      } else {
+        if (state.playSelectedNums.length >= 5) {
+          showToast("Maximum 5 numbers per slip. Tap Submit Free Entry!");
+          return;
+        }
+        state.playSelectedNums.push(num);
+      }
+      renderPlayView();
+    }
+
+    // =========================================================================
+    // DRAWER & PASSWORDLESS AUTH MODAL
+    // =========================================================================
+    function openMenuDrawer() {
+      document.getElementById("navDrawerBackdrop")?.classList.remove("hidden");
+    }
+
+    function closeMenuDrawer() {
+      document.getElementById("navDrawerBackdrop")?.classList.add("hidden");
+    }
+
+    function openAuthModal() {
+      closeMenuDrawer();
+      document.getElementById("instantMagicLinkBox")?.classList.add("hidden");
+      document.getElementById("authModal")?.classList.remove("hidden");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal")?.classList.add("hidden");
+    }
+
+    function syncAuthStateUI() {
+      const isSignedIn = Boolean(state.userEmail);
+      const headerBtn = document.getElementById("headerAuthBtn");
+      const drawerHeaderBtn = document.getElementById("drawerHeaderLoginBtn");
+      const headline = document.getElementById("drawerAccountHeadline");
+      const sub = document.getElementById("drawerAccountSub");
+      const loggedOutBtns = document.getElementById("drawerLoggedOutBtns");
+      const loggedInBtns = document.getElementById("drawerLoggedInBtns");
+
+      if (headerBtn) {
+        headerBtn.textContent = isSignedIn ? `${state.userEmail.split("@")[0]} • ${state.xp} XP` : "Log in";
+      }
+      if (drawerHeaderBtn) {
+        drawerHeaderBtn.textContent = isSignedIn ? "Account" : "Log in";
+      }
+      if (headline) {
+        headline.textContent = isSignedIn ? state.userEmail : "Got your Lotto Kiosk free account?";
+      }
+      if (sub) {
+        sub.textContent = isSignedIn
+          ? `${state.xp} XP • ${state.goldCoins} Gold Coins synced locally`
+          : "Save favorite games, track Mini 3 XP & enter weekly PLAY tourneys.";
+      }
+      if (loggedOutBtns) loggedOutBtns.classList.toggle("hidden", isSignedIn);
+      if (loggedInBtns) loggedInBtns.classList.toggle("hidden", !isSignedIn);
+
+      renderMini3UI();
+    }
+
+    // =========================================================================
+    // BIND ALL INTERACTIVE EVENTS
+    // =========================================================================
+    function bindEvents() {
+      // Navigation & Drawer
+      document.getElementById("openMenuBtn")?.addEventListener("click", openMenuDrawer);
+      document.getElementById("closeMenuBtn")?.addEventListener("click", closeMenuDrawer);
+      document.getElementById("navDrawerBackdrop")?.addEventListener("click", (e) => {
+        if (e.target.id === "navDrawerBackdrop") closeMenuDrawer();
+      });
+
+      document.getElementById("brandHomeBtn")?.addEventListener("click", () => switchMainView("home"));
+      document.getElementById("openInfoBtn")?.addEventListener("click", () => {
+        showToast("Lotto Kiosk (claim.maildesk.website) — Live Results, Mini 3, PLAY & Annuity Tools.");
+      });
+
+      document.getElementById("drawerStatesToggleBtn")?.addEventListener("click", () => {
+        const sub = document.getElementById("drawerStatesSubmenu");
+        const chev = document.getElementById("drawerStatesChevron");
+        const expanded = !sub?.classList.contains("hidden");
+        sub?.classList.toggle("hidden", expanded);
+        if (chev) chev.style.transform = expanded ? "rotate(0deg)" : "rotate(90deg)";
+      });
+
+      document.querySelectorAll(".drawer-nav-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          closeMenuDrawer();
+          switchMainView(btn.getAttribute("data-nav-view"));
+        });
+      });
+
+      document.querySelectorAll(".drawer-game-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          closeMenuDrawer();
+          openGameHub(btn.getAttribute("data-nav-game"), "hub");
+        });
+      });
+
+      document.querySelectorAll(".drawer-scroll-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          closeMenuDrawer();
+          switchMainView("home");
+          setTimeout(() => {
+            document.getElementById(btn.getAttribute("data-nav-scroll"))?.scrollIntoView({ behavior: "smooth" });
+          }, 60);
+        });
+      });
+
+      // Open Hub Buttons from Home Feed & Multi-state Grid
+      document.querySelectorAll(".open-hub-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openGameHub(btn.getAttribute("data-open-hub"), "hub");
+        });
+      });
+
+      // Hub Controls
+      document.getElementById("hubBackHomeBtn")?.addEventListener("click", () => switchMainView("home"));
+      document.getElementById("hubGameSwitcher")?.addEventListener("change", (e) => {
+        openGameHub(e.target.value, "hub");
+      });
+      document.querySelectorAll(".hub-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchHubTab(btn.getAttribute("data-hub-tab")));
+      });
+      document.getElementById("hubJumpAnnuityBtn")?.addEventListener("click", () => switchHubTab("annuity"));
+      document.getElementById("hubFavoriteBtn")?.addEventListener("click", () => {
+        const g = state.activeHubGame;
+        const idx = state.favorites.indexOf(g);
+        if (idx >= 0) {
+          state.favorites.splice(idx, 1);
+          showToast("Removed from favorites.");
+        } else {
+          state.favorites.push(g);
+          showToast("Added to your favorite games!");
+        }
+        savePersisted();
+        openGameHub(g, "hub");
+      });
+
+      // Annuity Calculator Inputs
+      document.getElementById("federalTaxSelect")?.addEventListener("change", recalculateAnnuitySchedule);
+      document.getElementById("stateTaxSelect")?.addEventListener("change", recalculateAnnuitySchedule);
+
+      // Mini 3 Controls
+      document.getElementById("mini3StartBtn")?.addEventListener("click", startMini3Round);
+      document.querySelectorAll(".mini3-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchMini3Tab(btn.getAttribute("data-mini3-tab")));
+      });
+      document.getElementById("mini3RefillLivesBtn")?.addEventListener("click", () => {
+        state.lives = 7;
+        savePersisted();
+        renderMini3UI();
+        showToast("Daily lives refilled to 7!");
+      });
+      document.getElementById("mini3MeLoginBtn")?.addEventListener("click", openAuthModal);
+
+      // Quick Picks
+      document.querySelectorAll(".qp-count-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderQuickPicks(parseInt(btn.getAttribute("data-qp-lines"), 10));
+        });
+      });
+
+      // News More Toggle
+      document.getElementById("toggleMoreNewsBtn")?.addEventListener("click", () => {
+        state.showAllNews = !state.showAllNews;
+        renderNewsFeed();
+      });
+
+      // State Search & Modal
+      document.getElementById("stateSearchInput")?.addEventListener("input", (e) => {
+        renderStatesDirectory(e.target.value);
+      });
+      document.getElementById("closeStateModalBtn")?.addEventListener("click", () => {
+        document.getElementById("stateDetailModal")?.classList.add("hidden");
+      });
+      document.getElementById("stateModalAnnuityBtn")?.addEventListener("click", () => {
+        document.getElementById("stateDetailModal")?.classList.add("hidden");
+        openGameHub("megamillions", "annuity");
+      });
+
+      // PLAY Tourney View
+      document.getElementById("playBackHomeBtn")?.addEventListener("click", () => switchMainView("home"));
+      document.getElementById("playQuickPickBtn")?.addEventListener("click", () => {
+        const picked = new Set();
+        while (picked.size < 5) {
+          picked.add(Math.floor(Math.random() * 30) + 1);
+        }
+        state.playSelectedNums = Array.from(picked);
+        renderPlayView();
+      });
+      document.getElementById("submitPlaySlipBtn")?.addEventListener("click", () => {
+        if (state.playSelectedNums.length < 5) {
+          showToast("Select 5 numbers (or tap Quick Pick) first.");
+          return;
+        }
+        const sorted = state.playSelectedNums.slice().sort((a, b) => a - b);
+        state.playSlips.unshift({
+          numbers: sorted,
+          date: new Date().toLocaleDateString()
+        });
+        state.goldCoins += 100;
+        state.playSelectedNums = [];
+        savePersisted();
+        syncAuthStateUI();
+        renderPlayView();
+        showToast("Free fantasy slip submitted! +100 Gold Coins added.");
+      });
+
+      // Passwordless Auth Modal
+      document.getElementById("headerAuthBtn")?.addEventListener("click", openAuthModal);
+      document.getElementById("drawerHeaderLoginBtn")?.addEventListener("click", openAuthModal);
+      document.getElementById("drawerJoinBtn")?.addEventListener("click", openAuthModal);
+      document.getElementById("drawerLogInBtn")?.addEventListener("click", openAuthModal);
+      document.getElementById("closeAuthModalBtn")?.addEventListener("click", closeAuthModal);
+
+      document.getElementById("passwordlessAuthForm")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = (document.getElementById("authEmailInput")?.value || "").trim();
+        const robotChecked = document.getElementById("robotCheckInput")?.checked;
+
+        if (!email || !email.includes("@")) {
+          showToast("Please enter a valid email address.");
+          return;
+        }
+        if (!robotChecked) {
+          showToast("Please check 'I'm not a robot' to continue.");
+          return;
+        }
+
+        document.getElementById("magicLinkEmailTarget").textContent = email;
+        document.getElementById("instantMagicLinkBox")?.classList.remove("hidden");
+        showToast(`Instant login link prepared for ${email}!`);
+      });
+
+      document.getElementById("confirmMagicLinkBtn")?.addEventListener("click", () => {
+        const email = (document.getElementById("authEmailInput")?.value || "").trim();
+        if (!email) return;
+        state.userEmail = email;
+        savePersisted();
+        syncAuthStateUI();
+        closeAuthModal();
+        showToast(`Signed in as ${email}`);
+      });
+
+      document.getElementById("drawerSignOutBtn")?.addEventListener("click", () => {
+        state.userEmail = "";
+        savePersisted();
+        syncAuthStateUI();
+        closeMenuDrawer();
+        showToast("Signed out of your Lotto Kiosk account.");
+      });
+
+      // Toast & Back to Top
+      document.getElementById("toastDismissBtn")?.addEventListener("click", () => {
+        document.getElementById("toastContainer")?.classList.add("hidden");
+      });
+
+      const backTopBtn = document.getElementById("backToTopBtn");
+      window.addEventListener("scroll", () => {
+        if (!backTopBtn) return;
+        if (window.scrollY > 360) {
+          backTopBtn.classList.remove("hidden");
+          backTopBtn.classList.add("inline-flex");
+        } else {
+          backTopBtn.classList.add("hidden");
+          backTopBtn.classList.remove("inline-flex");
+        }
+      });
+
+      backTopBtn?.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      loadState();
-      renderFeaturedJackpots();
-      renderResultsDirectory();
-      initScratchGame();
-      bindAllEvents();
-      syncVaultAndHeaderUI();
+      loadPersisted();
+      initMini3Keypad();
+      renderQuickPicks(5);
+      renderNewsFeed();
+      renderStatesDirectory("");
+      bindEvents();
+      syncAuthStateUI();
     });
   </script>
 </body>
