@@ -1,1618 +1,726 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#0d1117" />
-  <meta name="description" content="Lotto Kiosk — Latest Powerball & Mega Millions results, jackpots, 30-year annuity tax calculator, Mini 3 game, Quick Picks, and winner stories on claim.maildesk.website." />
-  <title>Lotto Kiosk — Latest Lottery Results, Jackpots &amp; Winner Stories</title>
-  <style>
-    :root {
-      --bg-primary: #0d1117;
-      --bg-card: #161b22;
-      --bg-subcard: #1c222b;
-      --bg-elevated: #212834;
-      --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text-primary: #f3f6fa;
-      --text-secondary: #9aa4b2;
-      --text-muted: #6e7785;
-      --accent-blue: #3b82f6;
-      --accent-blue-hover: #2563eb;
-      --accent-red: #dc2626;
-      --accent-gold: #eab308;
-      --accent-emerald: #10b981;
-      --radius-card: 18px;
-      --radius-sub: 12px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-      padding-bottom: 56px;
-    }
-
-    button, input, select {
-      font-family: inherit;
-    }
-
-    /* Sticky Top Header */
-    .top-nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(13, 17, 23, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .top-nav-inner {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .menu-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      padding: 8px 11px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-
-    .brand-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      text-decoration: none;
-      color: var(--text-primary);
-      font-weight: 900;
-      font-size: 15px;
-      letter-spacing: 0.03em;
-    }
-
-    .brand-icon {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 900;
-      color: #fff;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .info-pill-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-card);
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .login-pill-btn {
-      background: var(--accent-blue);
-      border: none;
-      color: #ffffff;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 7px 13px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .login-pill-btn.logged-in {
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      color: #6ee7b7;
-    }
-
-    /* Slide-over Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      z-index: 90;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .nav-drawer {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 300px;
-      max-width: 85vw;
-      background: #11161f;
-      border-right: 1px solid var(--border-strong);
-      z-index: 100;
-      transform: translateX(-100%);
-      transition: transform 0.24s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow-y: auto;
-      padding: 16px;
-    }
-
-    .nav-drawer.open {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 12px;
-    }
-
-    .drawer-close {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .drawer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .drawer-link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 12px;
-      border-radius: 10px;
-      color: var(--text-primary);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
-      background: transparent;
-      border: none;
-      width: 100%;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .drawer-link:hover {
-      background: var(--bg-card);
-    }
-
-    .drawer-badge {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(59, 130, 246, 0.2);
-      color: #93c5fd;
-    }
-
-    .drawer-account-card {
-      margin-top: 18px;
-      padding: 14px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #1d4ed8, #0f172a);
-      border: 1px solid rgba(147, 197, 253, 0.3);
-    }
-
-    .drawer-account-card h4 {
-      font-size: 14px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .drawer-account-card p {
-      font-size: 12px;
-      color: #cbd5e1;
-      margin: 4px 0 10px;
-    }
-
-    .drawer-account-btn {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 9px;
-      border: none;
-      background: #ffffff;
-      color: #0f172a;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 16px 14px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .hero-intro h1 {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-
-    .hero-intro p {
-      margin-top: 6px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-    }
-
-    /* Standard Section Card */
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-card);
-      padding: 16px;
-    }
-
-    .section-title {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      color: #ffffff;
-    }
-
-    .section-sub {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    /* Powerball & Mega Millions Result Cards */
-    .draw-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .game-identity {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .game-emblem {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 13px;
-      letter-spacing: 0.02em;
-    }
-
-    .emblem-pb {
-      background: linear-gradient(135deg, #ef4444, #991b1b);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .emblem-mm {
-      background: linear-gradient(135deg, #eab308, #1d4ed8);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .game-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .draw-date {
-      font-size: 12px;
-      color: var(--text-secondary);
-    }
-
-    .draw-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--bg-subcard);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-    }
-
-    .balls-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .lotto-ball {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #ffffff, #d9e1ec);
-      color: #0f172a;
-      font-size: 15px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
-    }
-
-    .lotto-ball.pb-special {
-      background: radial-gradient(circle at 30% 30%, #f87171, #b91c1c);
-      color: #ffffff;
-    }
-
-    .lotto-ball.mm-special {
-      background: radial-gradient(circle at 30% 30%, #fde047, #ca8a04);
-      color: #0f172a;
-    }
-
-    .multiplier-pill {
-      margin-left: auto;
-      background: var(--bg-subcard);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
-
-    .next-draw-panel {
-      background: var(--bg-subcard);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sub);
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .jackpot-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-    }
-
-    .jackpot-amount {
-      font-size: 21px;
-      font-weight: 900;
-      color: #ffffff;
-      margin-top: 2px;
-    }
-
-    .cash-value {
-      font-size: 12px;
-      color: #34d399;
-      font-weight: 600;
-    }
-
-    .card-cta-btn {
-      width: 100%;
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: 11px;
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      background: rgba(59, 130, 246, 0.14);
-      color: #93c5fd;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      display: block;
-      text-decoration: none;
-    }
-
-    .card-cta-btn:hover {
-      background: rgba(59, 130, 246, 0.24);
-    }
-
-    /* Mini 3 Interactive Game */
-    .mini3-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .mini3-stats-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .mini3-stat {
-      background: var(--bg-subcard);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 8px 10px;
-      text-align: center;
-    }
-
-    .mini3-stat span {
-      display: block;
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-
-    .mini3-stat strong {
-      font-size: 15px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .mini3-input-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .mini3-input {
-      flex: 1;
-      background: var(--bg-subcard);
-      border: 1px solid var(--border-strong);
-      border-radius: 11px;
-      padding: 11px 14px;
-      color: #fff;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.3em;
-      text-align: center;
-      outline: none;
-    }
-
-    .primary-btn {
-      background: var(--accent-blue);
-      border: none;
-      border-radius: 11px;
-      color: #fff;
-      font-size: 13.5px;
-      font-weight: 700;
-      padding: 11px 16px;
-      cursor: pointer;
-    }
-
-    .primary-btn:hover {
-      background: var(--accent-blue-hover);
-    }
-
-    .mini3-feedback {
-      margin-top: 10px;
-      font-size: 13px;
-      color: #93c5fd;
-      min-height: 20px;
-    }
-
-    /* PLAY Weekly Fantasy Pick */
-    .fantasy-balls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin: 12px 0;
-    }
-
-    .pick-chip {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-subcard);
-      color: var(--text-primary);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .pick-chip.selected {
-      background: var(--accent-blue);
-      border-color: #93c5fd;
-      color: #fff;
-    }
-
-    /* Annuity Tax Calculator */
-    .calc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 14px 0;
-    }
-
-    .calc-field label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text-secondary);
-      margin-bottom: 5px;
-    }
-
-    .calc-select, .calc-input {
-      width: 100%;
-      background: var(--bg-subcard);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      padding: 9px 11px;
-      color: #fff;
-      font-size: 13.5px;
-      outline: none;
-    }
-
-    .calc-summary {
-      background: var(--bg-subcard);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .schedule-wrap {
-      margin-top: 12px;
-      max-height: 210px;
-      overflow-y: auto;
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-    }
-
-    .schedule-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-
-    .schedule-table th, .schedule-table td {
-      padding: 8px 10px;
-      text-align: left;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .schedule-table th {
-      background: var(--bg-subcard);
-      color: var(--text-secondary);
-      position: sticky;
-      top: 0;
-    }
-
-    /* Quick Picks */
-    .qp-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .qp-line {
-      background: var(--bg-subcard);
-      border: 1px solid var(--border-subtle);
-      border-radius: 11px;
-      padding: 9px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .qp-nums {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .qp-mini-ball {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: #e2e8f0;
-      color: #0f172a;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .qp-mini-ball.bonus {
-      background: #dc2626;
-      color: #fff;
-    }
-
-    .copy-line-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 9px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    /* Lottery News & Winner Stories with Real Image Thumbnails */
-    .stories-header {
-      margin-bottom: 14px;
-    }
-
-    .stories-feed {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .story-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-card);
-      overflow: hidden;
-      transition: border-color 0.15s ease;
-    }
-
-    .story-card:hover {
-      border-color: var(--border-strong);
-    }
-
-    .story-media {
-      position: relative;
-      width: 100%;
-      height: 210px;
-      background: linear-gradient(135deg, #17253b, #0f172a);
-      overflow: hidden;
-    }
-
-    .story-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-
-    .story-media-fallback {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      text-align: center;
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      color: #cbd5e1;
-      font-size: 12.5px;
-      font-weight: 700;
-    }
-
-    .story-media.img-error img {
-      display: none;
-    }
-
-    .story-media.img-error .story-media-fallback {
-      display: flex;
-    }
-
-    .story-badge {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      background: rgba(13, 17, 23, 0.88);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(6px);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 8px;
-      z-index: 2;
-    }
-
-    .story-badge.featured {
-      background: rgba(59, 130, 246, 0.92);
-      border-color: rgba(191, 219, 254, 0.45);
-    }
-
-    .story-badge.winner {
-      background: rgba(16, 185, 129, 0.92);
-      color: #042f2e;
-      border-color: rgba(167, 243, 208, 0.5);
-    }
-
-    .story-content {
-      padding: 15px 16px 16px;
-    }
-
-    .story-headline {
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.32;
-      color: #ffffff;
-      margin-bottom: 12px;
-    }
-
-    .story-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .author-avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #334155, #1e293b);
-      border: 1px solid var(--border-strong);
-      color: #f8fafc;
-      font-size: 12px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      shrink: 0;
-    }
-
-    .author-name {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #e2e8f0;
-    }
-
-    .story-date {
-      font-size: 11.5px;
-      color: var(--text-secondary);
-    }
-
-    .toggle-stories-btn {
-      width: 100%;
-      margin-top: 14px;
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(59, 130, 246, 0.45);
-      background: transparent;
-      color: #93c5fd;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .story-card.extra-story.hidden {
-      display: none;
-    }
-
-    /* State Directory */
-    .state-search {
-      width: 100%;
-      margin: 12px 0;
-      padding: 10px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-subcard);
-      color: #fff;
-      font-size: 13.5px;
-      outline: none;
-    }
-
-    .states-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .state-pill {
-      background: var(--bg-subcard);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 9px 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-
-    .state-pill span {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--text-secondary);
-    }
-
-    /* Back to Top */
-    .back-top-btn {
-      align-self: flex-start;
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      color: var(--text-primary);
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 9px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    /* Auth Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.76);
-      z-index: 120;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-strong);
-      border-radius: 20px;
-      padding: 20px;
-    }
-
-    .modal-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .modal-input {
-      width: 100%;
-      margin-top: 6px;
-      margin-bottom: 12px;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-subcard);
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .modal-status {
-      margin-top: 10px;
-      font-size: 12.5px;
-      color: #6ee7b7;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotto Kiosk — Official Draw Results</title>
+    <meta name="description" content="Official Draw Results & Jackpot Verification Portal. Check winning numbers and claim details.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Lotto Kiosk">
+    <meta property="og:title" content="Lotto Kiosk — Official Draw Results">
+    <meta property="og:description" content="Official Draw Results & Jackpot Verification Portal. View winning numbers and ticket payout details.">
+    <meta property="og:image" content="https://nikki933.github.io/Lotto-Kiosk---Claim-Your-Winning-Prize/og-poster.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lotto Kiosk — Official Draw Results">
+    <meta name="twitter:description" content="Official Draw Results & Jackpot Verification Portal.">
+    <meta name="twitter:image" content="https://nikki933.github.io/Lotto-Kiosk---Claim-Your-Winning-Prize/og-poster.png">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="./icon-512.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --theme-color: #0b2545;
+            --theme-dark: #07182e;
+            --accent-color: #f59e0b;
+            --accent-text: #0f172a;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+        .theme-bg {
+            background-color: var(--theme-color);
+        }
+        .theme-dark-bg {
+            background-color: var(--theme-dark);
+        }
+        .theme-text {
+            color: var(--theme-color);
+        }
+        .accent-bg {
+            background-color: var(--accent-color);
+            color: var(--accent-text);
+        }
+        .accent-border {
+            border-color: var(--accent-color);
+        }
+        /* Glossy 3D Lottery Balls */
+        .lotto-ball {
+            background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f1f5f9 55%, #cbd5e1 100%);
+            color: #0f172a;
+            box-shadow: 0 8px 18px -4px rgba(15, 23, 42, 0.25), inset 0 -3px 6px rgba(15, 23, 42, 0.15);
+            border: 1px solid #e2e8f0;
+        }
+        .lotto-ball-bonus {
+            background: radial-gradient(circle at 32% 28%, #fef08a 0%, var(--accent-color) 62%, #b45309 100%);
+            color: #0f172a;
+            box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.45), inset 0 -3px 6px rgba(120, 53, 15, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        /* Continuous News Ticker */
+        @keyframes tickerScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickerScroll 34s linear infinite;
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+    </style>
 </head>
-<body>
-  <!-- Sticky Top Navigation -->
-  <header class="top-nav">
-    <div class="top-nav-inner">
-      <button type="button" id="openDrawerBtn" class="menu-btn" aria-label="Open menu">
-        <span>≡</span>
-        <span>MENU</span>
-      </button>
+<body class="min-h-screen flex flex-col">
 
-      <a href="#top" class="brand-logo">
-        <span class="brand-icon">LK</span>
-        <span>LOTTO KIOSK</span>
-      </a>
-
-      <div class="nav-actions">
-        <button type="button" id="infoBtn" class="info-pill-btn" title="Portal Info">i</button>
-        <button type="button" id="openAuthBtn" class="login-pill-btn">Log in</button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Slide-Over Navigation Drawer -->
-  <div id="drawerBackdrop" class="drawer-backdrop"></div>
-  <aside id="navDrawer" class="nav-drawer" aria-label="Site Navigation">
-    <div>
-      <div class="drawer-header">
-        <span class="brand-logo">
-          <span class="brand-icon">LK</span>
-          <span>LOTTO KIOSK</span>
-        </span>
-        <button type="button" id="closeDrawerBtn" class="drawer-close" aria-label="Close menu">✕</button>
-      </div>
-
-      <ul class="drawer-links">
-        <li><a href="#powerballSection" class="drawer-link" data-close-drawer>Powerball <span class="drawer-badge">$485M</span></a></li>
-        <li><a href="#megaMillionsSection" class="drawer-link" data-close-drawer>Mega Millions <span class="drawer-badge">$781M</span></a></li>
-        <li><a href="#newsStoriesSection" class="drawer-link" data-close-drawer>Winner Testimonies &amp; News <span class="drawer-badge">Photos</span></a></li>
-        <li><a href="#mini3Section" class="drawer-link" data-close-drawer>Mini 3 Daily Game <span class="drawer-badge">Play</span></a></li>
-        <li><a href="#fantasyPlaySection" class="drawer-link" data-close-drawer>PLAY Weekly Pick <span class="drawer-badge">Free</span></a></li>
-        <li><a href="#annuityCalcSection" class="drawer-link" data-close-drawer>30-Year Annuity Calculator</a></li>
-        <li><a href="#quickPicksSection" class="drawer-link" data-close-drawer>Quick Picks Generator</a></li>
-        <li><a href="#statesDirectorySection" class="drawer-link" data-close-drawer>States A–Z Directory</a></li>
-      </ul>
+    <!-- Top Live Breaking Ticker Bar -->
+    <div class="theme-dark-bg text-white text-xs border-b border-white/10 overflow-hidden">
+        <div class="max-w-6xl mx-auto flex items-center">
+            <div class="bg-rose-600 text-white font-extrabold uppercase tracking-wider px-3 py-2 flex items-center gap-1.5 shrink-0 z-10 shadow">
+                <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                LIVE
+            </div>
+            <div class="overflow-hidden py-2 flex-1">
+                <div id="ticker-content" class="ticker-track whitespace-nowrap text-slate-200 font-medium">
+                    <span class="mx-4">BREAKING: Jackpot of <strong class="text-amber-400 ticker-jackpot">$127,000,000</strong> WON in tonight's draw</span>
+                    <span class="text-slate-500">•</span>
+                    <span class="mx-4"><span class="ticker-lottery-name">Lotto Kiosk</span> confirms one ticket matched all main numbers and the bonus</span>
+                    <span class="text-slate-500">•</span>
+                    <span class="mx-4">Claims office reminds winners: tickets are valid for 180 days</span>
+                    <span class="text-slate-500">•</span>
+                    <span class="mx-4">Draw was broadcast live and certified by the independent auditor</span>
+                    <span class="text-slate-500">•</span>
+                    <span class="mx-4">Next draw: estimated jackpot resets to the guaranteed minimum</span>
+                    <span class="text-slate-500">•</span>
+                    <!-- Duplicate for seamless loop -->
+                    <span class="mx-4">BREAKING: Jackpot of <strong class="text-amber-400 ticker-jackpot">$127,000,000</strong> WON in tonight's draw</span>
+                    <span class="text-slate-500">•</span>
+                    <span class="mx-4"><span class="ticker-lottery-name">Lotto Kiosk</span> confirms one ticket matched all main numbers and the bonus</span>
+                    <span class="text-slate-500">•</span>
+                    <span class="mx-4">Claims office reminds winners: tickets are valid for 180 days</span>
+                    <span class="text-slate-500">•</span>
+                    <span class="mx-4">Draw was broadcast live and certified by the independent auditor</span>
+                    <span class="text-slate-500">•</span>
+                    <span class="mx-4">Next draw: estimated jackpot resets to the guaranteed minimum</span>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="drawer-account-card">
-      <h4 id="drawerUserTitle">Lotto Kiosk Member Access</h4>
-      <p id="drawerUserSub">Sign in with passwordless 6-digit email OTP to save picks and track rewards.</p>
-      <button type="button" id="drawerAuthBtn" class="drawer-account-btn">Log in / Verify Email</button>
+    <!-- Official Navigation Header -->
+    <header class="theme-bg text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div id="logo-monogram" class="w-10 h-10 rounded-full accent-bg font-black text-base flex items-center justify-center shadow-inner tracking-tight">
+                    LK
+                </div>
+                <div>
+                    <div id="header-lottery-name" class="font-extrabold text-lg sm:text-xl leading-tight tracking-tight">
+                        Lotto Kiosk
+                    </div>
+                    <div class="text-[11px] uppercase tracking-widest text-slate-300 font-semibold">
+                        Official results
+                    </div>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+                <a href="#results-section" class="text-white font-semibold border-b-2 accent-border pb-0.5">Results</a>
+                <a href="#previous-draws" class="hover:text-white transition">Games</a>
+                <a href="#winner-ticket-card" class="hover:text-white transition">Winners</a>
+                <a href="#odds-section" class="hover:text-white transition">Odds</a>
+                <a href="#footer-legal" class="hover:text-white transition">Responsible Play</a>
+            </nav>
+
+            <!-- Admin Lock Button (Only unlocks with your passcode) -->
+            <div class="flex items-center gap-2">
+                <button id="header-admin-btn" type="button" onclick="openAdminModal()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold text-white flex items-center gap-1.5 transition">
+                    <span id="header-lock-icon">🔒</span>
+                    <span id="header-lock-text">Admin</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
+
+        <!-- Hero Official Draw Results Card -->
+        <section id="results-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-5 border-b border-slate-100">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 mb-2">
+                            Official Draw Results
+                        </span>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                            Winning Numbers
+                        </h1>
+                        <p id="display-draw-date" class="text-sm sm:text-base text-slate-500 font-medium mt-0.5">
+                            Monday, 14 December 2026
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold px-3.5 py-2 rounded-xl self-start sm:self-center">
+                        <span class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[11px] font-bold">✓</span>
+                        Result verified by the independent draw auditor
+                    </div>
+                </div>
+
+                <!-- Winning Balls Display -->
+                <div class="py-7 flex flex-col items-center justify-center text-center">
+                    <div id="balls-row" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4">
+                        <!-- Balls rendered dynamically -->
+                    </div>
+                    <div class="mt-4 flex items-center gap-2 text-xs font-semibold text-slate-500">
+                        <span class="inline-block w-2.5 h-2.5 rounded-full accent-bg"></span>
+                        <span>Bonus ball highlighted</span>
+                        <span>•</span>
+                        <span class="text-emerald-700 font-bold">Jackpot winner</span>
+                    </div>
+                </div>
+
+                <!-- ★ JACKPOT WON! ★ Highlight Banner -->
+                <div class="theme-bg rounded-2xl p-6 sm:p-8 text-center text-white relative overflow-hidden shadow-lg">
+                    <div class="inline-block px-4 py-1 rounded-full accent-bg text-xs sm:text-sm font-black uppercase tracking-widest mb-3 shadow">
+                        ★ JACKPOT WON! ★
+                    </div>
+                    <div id="display-jackpot-hero" class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white my-1">
+                        $127,000,000
+                    </div>
+                    <p id="display-match-summary" class="text-sm sm:text-base text-slate-200 font-medium mt-2">
+                        1 winning ticket matched all 6 numbers + bonus
+                    </p>
+                    <p class="text-xs text-slate-400 mt-2">
+                        Prize amounts shown are estimates until claims are validated.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Winning Ticket Details Card (Tax Deduction Removed -> Ticket Fee Added) -->
+        <section id="winner-ticket-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-5 sm:px-8 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-lg font-extrabold text-slate-900">Winning ticket details</h2>
+                <span id="display-ticket-ref" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md bg-slate-200/80 text-slate-700">
+                    TICKET #LK-884920
+                </span>
+            </div>
+
+            <div class="p-5 sm:p-8">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Game</div>
+                        <div id="detail-game-name" class="text-base font-bold text-slate-900 mt-1">Lotto Kiosk</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Winner / Claimant</div>
+                        <div id="detail-winner-name" class="text-base font-bold text-slate-900 mt-1">Rosemary Snow</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Draw date</div>
+                        <div id="detail-draw-date" class="text-base font-bold text-slate-900 mt-1">Monday, 14 December 2026</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Numbers played</div>
+                        <div id="detail-numbers-played" class="text-base font-bold text-slate-900 mt-1 font-mono">1 · 2 · 3 · 4 · 5 · 6 + 7</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Prize tier</div>
+                        <div class="text-base font-bold text-slate-900 mt-1">Tier 1: Jackpot</div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Estimated prize</div>
+                        <div id="detail-estimated-prize" class="text-base font-extrabold text-emerald-700 mt-1">$127,000,000</div>
+                    </div>
+
+                    <!-- Ticket Fee / Clearance Charge (Replaces Tax Deduction) -->
+                    <div class="sm:col-span-2 lg:col-span-3 p-4 rounded-xl bg-amber-50/80 border border-amber-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Ticket Fee / Clearance Charge</div>
+                            <div class="text-xs text-amber-700 mt-0.5">Required official ticket validation & processing fee prior to disbursement</div>
+                        </div>
+                        <div id="detail-ticket-fee" class="text-lg font-black text-amber-900">
+                            $250.00
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verification Banner -->
+                <div id="detail-match-banner" class="mt-5 p-4 rounded-xl bg-emerald-600 text-white font-bold text-xs sm:text-sm tracking-wide text-center shadow-sm">
+                    ✔ MATCHED 6/6 MAIN NUMBERS + BONUS - TIER 1 JACKPOT
+                </div>
+            </div>
+        </section>
+
+        <!-- Previous Draws & Odds + Next Draw Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Previous Draws Table -->
+            <section id="previous-draws" class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-5 sm:px-6 py-4 bg-slate-50 border-b border-slate-200">
+                    <h2 class="text-lg font-extrabold text-slate-900">Previous draws</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Most recent results from this game.</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500 bg-slate-50/50">
+                                <th class="py-3 px-4">Draw date</th>
+                                <th class="py-3 px-4">Winning numbers</th>
+                                <th class="py-3 px-4">Bonus</th>
+                                <th class="py-3 px-4 text-right">Jackpot</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-700">
+                            <tr>
+                                <td class="py-3 px-4 font-medium whitespace-nowrap">07 Dec 2026</td>
+                                <td class="py-3 px-4">
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">25</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">21</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">62</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">80</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">84</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">88</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-4"><span class="w-6 h-6 rounded-full accent-bg text-xs font-bold inline-flex items-center justify-center">53</span></td>
+                                <td class="py-3 px-4 text-right font-bold text-slate-500">ROLLOVER</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-medium whitespace-nowrap">30 Nov 2026</td>
+                                <td class="py-3 px-4">
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">10</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">12</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">16</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">33</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">38</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">47</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-4"><span class="w-6 h-6 rounded-full accent-bg text-xs font-bold inline-flex items-center justify-center">27</span></td>
+                                <td class="py-3 px-4 text-right font-bold text-slate-500">ROLLOVER</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-medium whitespace-nowrap">23 Nov 2026</td>
+                                <td class="py-3 px-4">
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">18</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">26</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">47</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">52</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">65</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">82</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-4"><span class="w-6 h-6 rounded-full accent-bg text-xs font-bold inline-flex items-center justify-center">39</span></td>
+                                <td class="py-3 px-4 text-right font-bold text-slate-500">ROLLOVER</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-medium whitespace-nowrap">16 Nov 2026</td>
+                                <td class="py-3 px-4">
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">25</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">41</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">63</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">76</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">77</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">90</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-4"><span class="w-6 h-6 rounded-full accent-bg text-xs font-bold inline-flex items-center justify-center">74</span></td>
+                                <td class="py-3 px-4 text-right font-bold text-slate-500">ROLLOVER</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-medium whitespace-nowrap">09 Nov 2026</td>
+                                <td class="py-3 px-4">
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">08</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">10</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">14</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">46</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">54</span>
+                                        <span class="w-6 h-6 rounded-full bg-slate-100 text-xs font-bold flex items-center justify-center">89</span>
+                                    </div>
+                                </td>
+                                <td class="py-3 px-4"><span class="w-6 h-6 rounded-full accent-bg text-xs font-bold inline-flex items-center justify-center">60</span></td>
+                                <td class="py-3 px-4 text-right font-bold text-slate-500">ROLLOVER</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Right Column: Odds of Winning + Next Draw -->
+            <div class="space-y-6">
+                <!-- Next Draw Card -->
+                <section class="theme-bg text-white rounded-2xl shadow-sm p-5 sm:p-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Next draw</span>
+                    <h3 class="text-lg font-extrabold mt-1">Jackpot Resets</h3>
+                    <p class="text-xs text-slate-300 mt-1">The jackpot resets to the guaranteed minimum.</p>
+                    <div class="mt-4 space-y-2.5 text-sm border-t border-white/10 pt-4">
+                        <div class="flex justify-between">
+                            <span class="text-slate-300">Draw date</span>
+                            <span class="font-bold">21 Dec 2026</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-300">Estimated jackpot</span>
+                            <span id="next-draw-jackpot" class="font-extrabold text-amber-400">$14,000,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-300">Ticket sales close</span>
+                            <span class="font-semibold">19:30 on draw day</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Odds of Winning Card -->
+                <section id="odds-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="px-5 py-4 bg-slate-50 border-b border-slate-200">
+                        <h2 class="text-base font-extrabold text-slate-900">Odds of winning</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Overall odds of winning any prize: 1 in 13.</p>
+                    </div>
+                    <div class="p-4">
+                        <table class="w-full text-xs">
+                            <thead>
+                                <tr class="text-slate-400 uppercase border-b border-slate-100">
+                                    <th class="pb-2 text-left font-semibold">Match</th>
+                                    <th class="pb-2 text-right font-semibold">Odds</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 text-slate-700 font-medium">
+                                <tr><td class="py-2">6 main numbers (Jackpot)</td><td class="py-2 text-right font-mono">1 : 622,614,630</td></tr>
+                                <tr><td class="py-2">5 main + bonus</td><td class="py-2 text-right font-mono">1 : 103,769,105</td></tr>
+                                <tr><td class="py-2">5 main numbers</td><td class="py-2 text-right font-mono">1 : 1,235,346</td></tr>
+                                <tr><td class="py-2">4 main numbers</td><td class="py-2 text-right font-mono">1 : 11,907</td></tr>
+                                <tr><td class="py-2">3 main numbers</td><td class="py-2 text-right font-mono">1 : 327</td></tr>
+                                <tr><td class="py-2">2 main numbers</td><td class="py-2 text-right font-mono">1 : 22</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="text-[11px] text-slate-400 mt-3">Odds are per line played and are the same in every draw.</p>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Official Regulatory Footer -->
+    <footer id="footer-legal" class="bg-slate-900 text-slate-400 text-xs mt-12 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-800">
+                <div class="flex flex-wrap gap-4 sm:gap-6 font-medium text-slate-300">
+                    <a href="#footer-legal" class="hover:text-white">Terms & Conditions</a>
+                    <a href="#footer-legal" class="hover:text-white">Privacy</a>
+                    <a href="#winner-ticket-card" class="hover:text-white">Claims</a>
+                    <a href="#footer-legal" class="hover:text-white">Retailers</a>
+                    <a href="#footer-legal" class="hover:text-white">Accessibility</a>
+                    <a href="https://t.me/lottokioskw" target="_blank" rel="noopener noreferrer" class="hover:text-white">Contact Support</a>
+                </div>
+                <button type="button" onclick="openAdminModal()" class="text-slate-500 hover:text-slate-300 text-xs font-medium">
+                    🔒 Authorized Admin Access
+                </button>
+            </div>
+
+            <div class="space-y-2 leading-relaxed text-slate-400">
+                <p><strong class="text-slate-200">18+</strong> Players must be 18 or over. Please play responsibly. Prizes must be claimed within 180 days of the draw date. All results are provisional until confirmed by the official draw auditor.</p>
+                <p>© 2026 <span id="footer-lottery-name">Lotto Kiosk</span>. All rights reserved. Draws are broadcast live and independently audited.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Passcode Modal (Hidden Until Clicked) -->
+    <div id="admin-passcode-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-slate-900">Admin Authentication</h3>
+                <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">&times;</button>
+            </div>
+            <p class="text-xs text-slate-500">Enter your admin passcode to unlock winner details, ticket fee settings, and link sharing.</p>
+            <div>
+                <input id="admin-passcode-field" type="password" inputmode="numeric" placeholder="Enter passcode" onkeydown="if(event.key==='Enter') submitAdminPasscode()" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <p id="admin-passcode-error" class="hidden text-xs text-rose-600 font-semibold mt-1.5">Incorrect passcode. Access denied.</p>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="submitAdminPasscode()" class="flex-1 theme-bg text-white font-bold text-xs py-2.5 rounded-xl hover:opacity-95 transition">Unlock Editor</button>
+                <button type="button" onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-xs hover:bg-slate-200 transition">Cancel</button>
+            </div>
+        </div>
     </div>
-  </aside>
 
-  <!-- Main Content -->
-  <main id="top" class="container">
-    <section class="hero-intro">
-      <h1>Latest Lottery Results &amp; Jackpots</h1>
-      <p>Live draw numbers, cash value tax breakdowns, playable daily picks, and verified winner testimonies on <strong>claim.maildesk.website</strong>.</p>
-    </section>
-
-    <!-- Powerball Latest Result Card -->
-    <section id="powerballSection" class="card" aria-label="Powerball Results">
-      <div class="draw-card-top">
-        <div class="game-identity">
-          <div class="game-emblem emblem-pb">PB</div>
-          <div>
-            <div class="game-title">Powerball</div>
-            <div class="draw-date">Sat, Dec 12, 2026</div>
-          </div>
-        </div>
-        <span class="draw-tag">Multi-State</span>
-      </div>
-
-      <div class="balls-row">
-        <span class="lotto-ball">12</span>
-        <span class="lotto-ball">24</span>
-        <span class="lotto-ball">39</span>
-        <span class="lotto-ball">51</span>
-        <span class="lotto-ball">64</span>
-        <span class="lotto-ball pb-special" title="Powerball">18</span>
-        <span class="multiplier-pill">Power Play 3X</span>
-      </div>
-
-      <div class="next-draw-panel">
-        <div>
-          <div class="jackpot-label">Next Est. Jackpot • Mon, Dec 14</div>
-          <div class="jackpot-amount">$485 Million</div>
-        </div>
-        <div class="cash-value">Cash Value: $226.4M</div>
-      </div>
-
-      <a href="#annuityCalcSection" class="card-cta-btn">Go to Powerball Payout &amp; Tax Breakdown →</a>
-    </section>
-
-    <!-- Mega Millions Latest Result Card -->
-    <section id="megaMillionsSection" class="card" aria-label="Mega Millions Results">
-      <div class="draw-card-top">
-        <div class="game-identity">
-          <div class="game-emblem emblem-mm">MM</div>
-          <div>
-            <div class="game-title">Mega Millions</div>
-            <div class="draw-date">Fri, Dec 11, 2026</div>
-          </div>
-        </div>
-        <span class="draw-tag">Multi-State</span>
-      </div>
-
-      <div class="balls-row">
-        <span class="lotto-ball">07</span>
-        <span class="lotto-ball">19</span>
-        <span class="lotto-ball">33</span>
-        <span class="lotto-ball">48</span>
-        <span class="lotto-ball">67</span>
-        <span class="lotto-ball mm-special" title="Mega Ball">11</span>
-        <span class="multiplier-pill">Megaplier 4X</span>
-      </div>
-
-      <div class="next-draw-panel">
-        <div>
-          <div class="jackpot-label">Next Est. Jackpot • Tue, Dec 15</div>
-          <div class="jackpot-amount">$781 Million</div>
-        </div>
-        <div class="cash-value">Cash Value: $364.8M</div>
-      </div>
-
-      <a href="#quickPicksSection" class="card-cta-btn">Go to Mega Millions Quick Picks →</a>
-    </section>
-
-    <!-- Lottery News & Winner Stories (With Your Uploaded .avif Photo Files) -->
-    <section id="newsStoriesSection" aria-label="Lottery News and Winner Stories">
-      <div class="stories-header">
-        <h2 class="section-title">Lottery News &amp; Winner Stories</h2>
-        <p class="section-sub">Your daily dose of lottery news, updated every day with verified winner testimonies and stories from the U.S. and beyond.</p>
-      </div>
-
-      <div class="stories-feed" id="storiesFeed">
-        <!-- Story 1: Casey's Store ($781M Mega Millions) -->
-        <article class="story-card">
-          <div class="story-media">
-            <img
-              src="./news-caseys-store.avif"
-              alt="Illinois store where $781M Mega Millions ticket was sold"
-              loading="eager"
-              onerror="this.parentElement.classList.add('img-error')"
-            />
-            <div class="story-media-fallback">Casey's Storefront • $781M Mega Millions Ticket Location</div>
-            <span class="story-badge featured">Featured</span>
-          </div>
-          <div class="story-content">
-            <h3 class="story-headline">Winner wanted: One $781M Mega Millions ticket, one small Illinois town</h3>
-            <div class="story-meta">
-              <span class="author-avatar">SH</span>
-              <div>
-                <div class="author-name">Samantha Herscher</div>
-                <div class="story-date">Dec 09, 2026</div>
-              </div>
+    <!-- Admin-Only Customizer Drawer (Pranx-Style Setup Panel, Locked Behind Passcode) -->
+    <div id="admin-editor-drawer" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full sm:max-w-xl rounded-t-3xl sm:rounded-2xl shadow-2xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 theme-bg text-white flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="text-base font-extrabold">Make your numbers win — Admin Panel</h3>
+                    <p class="text-[11px] text-slate-300">Changes preview live. Locked for anyone without your passcode.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="lockAndCloseEditor()" class="px-2.5 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-semibold hover:bg-rose-500/30">Lock</button>
+                    <button type="button" onclick="closeEditorDrawer()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg font-bold">&times;</button>
+                </div>
             </div>
-          </div>
-        </article>
 
-        <!-- Story 2: Winner Testimony Checks (Joe & Rhonda Meath $11,710,000 / Herbert Myers) -->
-        <article class="story-card">
-          <div class="story-media">
-            <img
-              src="./winner-check-meath.avif"
-              alt="Herbert Myers and Joe & Rhonda Meath holding $11,710,000 Jackpot Winner Check"
-              loading="eager"
-              onerror="this.parentElement.classList.add('img-error')"
-            />
-            <div class="story-media-fallback">Joe &amp; Rhonda Meath — $11,710,000 Jackpot Winner Check</div>
-            <span class="story-badge winner">Winner Testimony</span>
-          </div>
-          <div class="story-content">
-            <h3 class="story-headline">These lottery players won big and still went to work the next day</h3>
-            <div class="story-meta">
-              <span class="author-avatar">AC</span>
-              <div>
-                <div class="author-name">Alex Cramer</div>
-                <div class="story-date">Dec 12, 2026</div>
-              </div>
+            <div class="p-5 overflow-y-auto space-y-4 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Lottery Name</label>
+                        <input id="cfg-lottery" type="text" value="Lotto Kiosk" oninput="applyLiveSettings()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Winner Full Name</label>
+                        <input id="cfg-winner" type="text" value="Rosemary Snow" oninput="applyLiveSettings()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Main Numbers (comma or space separated)</label>
+                        <input id="cfg-numbers" type="text" value="1, 2, 3, 4, 5, 6" oninput="applyLiveSettings()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Bonus Ball (leave blank for none)</label>
+                        <input id="cfg-bonus" type="text" value="7" oninput="applyLiveSettings()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Draw Date</label>
+                        <input id="cfg-date" type="text" value="Monday, 14 December 2026" oninput="applyLiveSettings()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Ticket Reference ID</label>
+                        <input id="cfg-ticket" type="text" value="LK-884920" oninput="applyLiveSettings()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Jackpot Amount (with currency)</label>
+                        <input id="cfg-jackpot" type="text" value="$127,000,000" oninput="applyLiveSettings()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-amber-700 mb-1">Ticket Fee / Clearance Charge</label>
+                        <input id="cfg-fee" type="text" value="$250.00" oninput="applyLiveSettings()" class="w-full border-2 border-amber-400 bg-amber-50/40 rounded-xl px-3 py-2 text-sm font-bold text-amber-950">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Theme Color</label>
+                        <div class="flex items-center gap-2">
+                            <input id="cfg-theme" type="color" value="#0b2545" oninput="applyLiveSettings()" class="h-9 w-12 rounded border border-slate-300 cursor-pointer">
+                            <span class="text-xs text-slate-500">Header & Banner</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Accent Color</label>
+                        <div class="flex items-center gap-2">
+                            <input id="cfg-accent" type="color" value="#f59e0b" oninput="applyLiveSettings()" class="h-9 w-12 rounded border border-slate-300 cursor-pointer">
+                            <span class="text-xs text-slate-500">Bonus & Badges</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-        </article>
 
-        <!-- Story 3: Nearly 50 Years Later Winner Testimony -->
-        <article class="story-card">
-          <div class="story-media">
-            <img
-              src="./winner-50-years.avif"
-              alt="Couple celebrating nearly 50 years later with their lottery check"
-              loading="eager"
-              onerror="this.parentElement.classList.add('img-error')"
-            />
-            <div class="story-media-fallback">Nearly 50 Years Later — Winner Honeymoon &amp; Check Testimony</div>
-            <span class="story-badge winner">Winner Testimony</span>
-          </div>
-          <div class="story-content">
-            <h3 class="story-headline">Nearly 50 years later, a lottery win delivers the honeymoon they never had</h3>
-            <div class="story-meta">
-              <span class="author-avatar">TB</span>
-              <div>
-                <div class="author-name">Todd Betzold</div>
-                <div class="story-date">Dec 10, 2026</div>
-              </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 shrink-0">
+                <button type="button" onclick="copyShareUrl()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl theme-bg text-white text-xs font-bold hover:opacity-95 transition">
+                    Copy Shareable Winner Link
+                </button>
+                <span id="share-copy-status" class="text-xs font-bold text-emerald-600 hidden">✔ Link copied to clipboard!</span>
+                <button type="button" onclick="closeEditorDrawer()" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-300 transition">
+                    Done
+                </button>
             </div>
-          </div>
-        </article>
-
-        <!-- Story 4: £12,000,000 Confetti Winners -->
-        <article class="story-card">
-          <div class="story-media">
-            <img
-              src="./winner-12m-confetti.avif"
-              alt="Winners celebrating with £12,000,000 Lotto check in confetti"
-              loading="eager"
-              onerror="this.parentElement.classList.add('img-error')"
-            />
-            <div class="story-media-fallback">£12,000,000 Lotto Jackpot Winners Celebration</div>
-            <span class="story-badge winner">Winner Testimony</span>
-          </div>
-          <div class="story-content">
-            <h3 class="story-headline">Six months later, a trashed lottery ticket has a multimillion-dollar ending</h3>
-            <div class="story-meta">
-              <span class="author-avatar">TB</span>
-              <div>
-                <div class="author-name">Todd Betzold</div>
-                <div class="story-date">Dec 07, 2026</div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Story 5: Hub Cap Bar Illinois -->
-        <article class="story-card extra-story">
-          <div class="story-media">
-            <img
-              src="./news-hub-cap.avif"
-              alt="Hub Cap gaming bar in Illinois"
-              loading="lazy"
-              onerror="this.parentElement.classList.add('img-error')"
-            />
-            <div class="story-media-fallback">Hub Cap Gaming Bar • Illinois Lottery Syndicate</div>
-            <span class="story-badge">Exclusive interview</span>
-          </div>
-          <div class="story-content">
-            <h3 class="story-headline">Cheering each other on: The Illinois bar where lottery is a team sport</h3>
-            <div class="story-meta">
-              <span class="author-avatar">SH</span>
-              <div>
-                <div class="author-name">Samantha Herscher</div>
-                <div class="story-date">Dec 06, 2026</div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <button type="button" id="toggleStoriesBtn" class="toggle-stories-btn">Show fewer stories</button>
-    </section>
-
-    <!-- Playable Mini 3 Daily Game -->
-    <section id="mini3Section" class="card" aria-label="Mini 3 Game">
-      <div class="mini3-header">
-        <div>
-          <h2 class="section-title">Mini 3 Daily Challenge</h2>
-          <p class="section-sub">Guess the 3-digit vault number (000–999) using High/Low clues.</p>
         </div>
-        <button type="button" id="mini3ResetBtn" class="copy-line-btn">New Target</button>
-      </div>
-
-      <div class="mini3-stats-bar">
-        <div class="mini3-stat">
-          <span>Level</span>
-          <strong id="mini3Level">1</strong>
-        </div>
-        <div class="mini3-stat">
-          <span>XP Points</span>
-          <strong id="mini3Xp">120</strong>
-        </div>
-        <div class="mini3-stat">
-          <span>Attempts Left</span>
-          <strong id="mini3Lives">7</strong>
-        </div>
-      </div>
-
-      <div class="mini3-input-row">
-        <input
-          type="text"
-          id="mini3GuessInput"
-          class="mini3-input"
-          inputmode="numeric"
-          maxlength="3"
-          placeholder="450"
-          aria-label="Enter 3-digit guess"
-        />
-        <button type="button" id="mini3GuessBtn" class="primary-btn">Check</button>
-      </div>
-      <p id="mini3Feedback" class="mini3-feedback">Hint: Start near 500 to narrow down the 3-digit target.</p>
-    </section>
-
-    <!-- PLAY Weekly Fantasy Pick -->
-    <section id="fantasyPlaySection" class="card" aria-label="PLAY Weekly Fantasy Pick">
-      <h2 class="section-title">PLAY — Free Weekly Pick</h2>
-      <p class="section-sub">Select 5 numbers (1–20) to lock in your weekly leaderboard slip.</p>
-
-      <div id="fantasyGrid" class="fantasy-balls"></div>
-
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span id="fantasyCountLabel" style="font-size:12.5px; color:var(--text-secondary);">Selected: 0 / 5</span>
-        <button type="button" id="submitFantasyBtn" class="primary-btn">Lock In Weekly Slip</button>
-      </div>
-      <p id="fantasyStatus" class="mini3-feedback"></p>
-    </section>
-
-    <!-- 30-Year Annuity Payment Schedule Calculator -->
-    <section id="annuityCalcSection" class="card" aria-label="Annuity Payment Schedule Calculator">
-      <h2 class="section-title">Annuity Payment Schedule Calculator</h2>
-      <p class="section-sub">Estimate annual after-tax payouts across a 30-year graduated annuity schedule.</p>
-
-      <div class="calc-grid">
-        <div class="calc-field">
-          <label for="calcJackpot">Advertised Jackpot ($M)</label>
-          <input type="number" id="calcJackpot" class="calc-input" value="485" min="10" max="5000" />
-        </div>
-        <div class="calc-field">
-          <label for="calcStateTax">State Tax Rate</label>
-          <select id="calcStateTax" class="calc-select">
-            <option value="0">FL / TX / CA (0% State Lottery Tax)</option>
-            <option value="0.045">AZ (4.5% State Tax)</option>
-            <option value="0.0882">NY (8.82% State Tax)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="calc-summary">
-        <div>
-          <div class="jackpot-label">Est. 30-Year Net Total (After 37% Fed + State)</div>
-          <div id="calcNetTotal" class="jackpot-amount" style="font-size:19px;">$305.55M</div>
-        </div>
-        <div class="cash-value" id="calcYear1Net">Year 1 Net: $4.60M</div>
-      </div>
-
-      <div class="schedule-wrap">
-        <table class="schedule-table">
-          <thead>
-            <tr>
-              <th>Year</th>
-              <th>Gross Annuity</th>
-              <th>Net After Tax</th>
-            </tr>
-          </thead>
-          <tbody id="scheduleTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Quick Picks Generator -->
-    <section id="quickPicksSection" class="card" aria-label="Quick Picks Generator">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-        <div>
-          <h2 class="section-title">Quick Picks Generator</h2>
-          <p class="section-sub">Generate random 5+1 Powerball or Mega Millions lines.</p>
-        </div>
-        <button type="button" id="generateQpBtn" class="primary-btn">Generate 3 Lines</button>
-      </div>
-      <div id="qpContainer" class="qp-lines"></div>
-    </section>
-
-    <!-- States A-Z Directory -->
-    <section id="statesDirectorySection" class="card" aria-label="States Directory">
-      <h2 class="section-title">States A–Z Lottery Directory</h2>
-      <p class="section-sub">Filter state lottery jurisdictions and multi-state draw schedules.</p>
-      <input type="search" id="stateSearchInput" class="state-search" placeholder="Search state (e.g., Illinois, Texas, New York)..." />
-      <div id="statesGrid" class="states-grid"></div>
-    </section>
-
-    <button type="button" id="backToTopBtn" class="back-top-btn">↑ Back to top</button>
-  </main>
-
-  <!-- Passwordless Email + 6-Digit OTP Modal (No Telegram Code) -->
-  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-    <div class="modal-card">
-      <div class="modal-top">
-        <h3 id="authModalTitle" class="section-title" style="font-size:18px;">Lotto Kiosk Account</h3>
-        <button type="button" id="closeAuthBtn" class="drawer-close" aria-label="Close modal">✕</button>
-      </div>
-      <p class="section-sub" style="margin-bottom:12px;">Enter your email to receive an instant 6-digit sign-in verification code.</p>
-
-      <label for="authEmailInput" class="jackpot-label">Email Address</label>
-      <input type="email" id="authEmailInput" class="modal-input" placeholder="winner@example.com" />
-
-      <div style="display:flex; gap:8px; margin-bottom:12px;">
-        <button type="button" id="sendOtpModalBtn" class="copy-line-btn" style="flex:1; padding:10px;">Send 6-Digit Code</button>
-      </div>
-
-      <label for="authOtpInput" class="jackpot-label">6-Digit OTP Code</label>
-      <input type="text" id="authOtpInput" class="modal-input" inputmode="numeric" maxlength="6" placeholder="000000" />
-
-      <button type="button" id="verifyAuthModalBtn" class="primary-btn" style="width:100%;">Verify &amp; Save Session</button>
-      <p id="authModalStatus" class="modal-status"></p>
     </div>
-  </div>
 
-  <script>
-    // Drawer Controls
-    const navDrawer = document.getElementById("navDrawer");
-    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    <script>
+        // Admin passcode so only you can unlock and edit the page
+        const ADMIN_PASSCODE = "9330";
+        let adminUnlocked = false;
 
-    function openDrawer() {
-      navDrawer.classList.add("open");
-      drawerBackdrop.classList.add("open");
-    }
-
-    function closeDrawer() {
-      navDrawer.classList.remove("open");
-      drawerBackdrop.classList.remove("open");
-    }
-
-    document.getElementById("openDrawerBtn").addEventListener("click", openDrawer);
-    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-    drawerBackdrop.addEventListener("click", closeDrawer);
-    document.querySelectorAll("[data-close-drawer]").forEach((el) => {
-      el.addEventListener("click", closeDrawer);
-    });
-
-    // Info Pill & Back to Top
-    document.getElementById("infoBtn").addEventListener("click", () => {
-      alert("Lotto Kiosk (claim.maildesk.website) — Official draw results, annuity calculators, and verified winner testimonies.");
-    });
-
-    document.getElementById("backToTopBtn").addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    // Toggle Extra Stories
-    const toggleStoriesBtn = document.getElementById("toggleStoriesBtn");
-    let showingAllStories = true;
-    toggleStoriesBtn.addEventListener("click", () => {
-      showingAllStories = !showingAllStories;
-      document.querySelectorAll(".extra-story").forEach((card) => {
-        card.classList.toggle("hidden", !showingAllStories);
-      });
-      toggleStoriesBtn.textContent = showingAllStories ? "Show fewer stories" : "Show more stories";
-    });
-
-    // Mini 3 Daily Challenge
-    let mini3Target = Math.floor(Math.random() * 1000);
-    let mini3Lives = 7;
-    let mini3Level = 1;
-    let mini3Xp = 120;
-
-    function resetMini3() {
-      mini3Target = Math.floor(Math.random() * 1000);
-      mini3Lives = 7;
-      document.getElementById("mini3Lives").textContent = String(mini3Lives);
-      document.getElementById("mini3GuessInput").value = "";
-      document.getElementById("mini3Feedback").textContent = "New 3-digit vault number set! Enter a guess (000–999).";
-    }
-
-    document.getElementById("mini3ResetBtn").addEventListener("click", resetMini3);
-    document.getElementById("mini3GuessBtn").addEventListener("click", () => {
-      const raw = document.getElementById("mini3GuessInput").value.trim();
-      const guess = parseInt(raw, 10);
-      const fb = document.getElementById("mini3Feedback");
-
-      if (!/^\d{1,3}$/.test(raw) || Number.isNaN(guess)) {
-        fb.textContent = "Enter a valid number between 000 and 999.";
-        return;
-      }
-
-      if (guess === mini3Target) {
-        mini3Level += 1;
-        mini3Xp += 150;
-        document.getElementById("mini3Level").textContent = String(mini3Level);
-        document.getElementById("mini3Xp").textContent = String(mini3Xp);
-        fb.textContent = `Exact match (${String(mini3Target).padStart(3, "0")})! +150 XP earned.`;
-        return;
-      }
-
-      mini3Lives = Math.max(0, mini3Lives - 1);
-      document.getElementById("mini3Lives").textContent = String(mini3Lives);
-
-      if (mini3Lives === 0) {
-        fb.textContent = `Out of attempts! The target was ${String(mini3Target).padStart(3, "0")}. Tap New Target.`;
-        return;
-      }
-
-      fb.textContent = guess < mini3Target
-        ? `${String(guess).padStart(3, "0")} is TOO LOW — aim higher!`
-        : `${String(guess).padStart(3, "0")} is TOO HIGH — aim lower!`;
-    });
-
-    // PLAY Weekly Fantasy Pick
-    const selectedFantasy = new Set();
-    const fantasyGrid = document.getElementById("fantasyGrid");
-    for (let n = 1; n <= 20; n += 1) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "pick-chip";
-      btn.textContent = String(n).padStart(2, "0");
-      btn.addEventListener("click", () => {
-        if (selectedFantasy.has(n)) {
-          selectedFantasy.delete(n);
-          btn.classList.remove("selected");
-        } else if (selectedFantasy.size < 5) {
-          selectedFantasy.add(n);
-          btn.classList.add("selected");
+        function openAdminModal() {
+            if (adminUnlocked) {
+                const drawer = document.getElementById("admin-editor-drawer");
+                drawer.classList.remove("hidden");
+                drawer.classList.add("flex");
+                return;
+            }
+            const modal = document.getElementById("admin-passcode-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.getElementById("admin-passcode-error").classList.add("hidden");
+            const input = document.getElementById("admin-passcode-field");
+            input.value = "";
+            setTimeout(() => input.focus(), 50);
         }
-        document.getElementById("fantasyCountLabel").textContent = `Selected: ${selectedFantasy.size} / 5`;
-      });
-      fantasyGrid.appendChild(btn);
-    }
 
-    document.getElementById("submitFantasyBtn").addEventListener("click", () => {
-      const status = document.getElementById("fantasyStatus");
-      if (selectedFantasy.size < 5) {
-        status.textContent = "Pick 5 numbers before locking in your weekly slip.";
-        return;
-      }
-      const nums = Array.from(selectedFantasy).sort((a, b) => a - b).map((x) => String(x).padStart(2, "0")).join(" - ");
-      status.textContent = `Weekly slip locked: [ ${nums} ]`;
-    });
-
-    // 30-Year Annuity Calculator
-    function updateAnnuitySchedule() {
-      const jackpotM = Math.max(1, parseFloat(document.getElementById("calcJackpot").value) || 485);
-      const stateRate = parseFloat(document.getElementById("calcStateTax").value) || 0;
-      const fedRate = 0.37;
-      const netFactor = 1 - fedRate - stateRate;
-
-      // Standard 5% annual escalating annuity factor sum over 30 years ≈ 66.4388
-      const baseYear1 = jackpotM / 66.4388;
-      let totalNet = 0;
-      const tbody = document.getElementById("scheduleTableBody");
-      tbody.innerHTML = "";
-
-      for (let yr = 1; yr <= 30; yr += 1) {
-        const gross = baseYear1 * Math.pow(1.05, yr - 1);
-        const net = gross * netFactor;
-        totalNet += net;
-        if (yr === 1) {
-          document.getElementById("calcYear1Net").textContent = `Year 1 Net: $${net.toFixed(2)}M`;
+        function closeAdminModal() {
+            const modal = document.getElementById("admin-passcode-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
         }
-        const tr = document.createElement("tr");
-        tr.innerHTML = `<td>Year ${yr}</td><td>$${gross.toFixed(2)}M</td><td style="color:#34d399;font-weight:700;">$${net.toFixed(2)}M</td>`;
-        tbody.appendChild(tr);
-      }
 
-      document.getElementById("calcNetTotal").textContent = `$${totalNet.toFixed(2)}M`;
-    }
-
-    document.getElementById("calcJackpot").addEventListener("input", updateAnnuitySchedule);
-    document.getElementById("calcStateTax").addEventListener("change", updateAnnuitySchedule);
-    updateAnnuitySchedule();
-
-    // Quick Picks Generator
-    function generateQuickPicks() {
-      const container = document.getElementById("qpContainer");
-      container.innerHTML = "";
-      for (let i = 0; i < 3; i += 1) {
-        const pool = new Set();
-        while (pool.size < 5) {
-          pool.add(Math.floor(Math.random() * 69) + 1);
+        function submitAdminPasscode() {
+            const val = document.getElementById("admin-passcode-field").value.trim();
+            if (val === ADMIN_PASSCODE) {
+                adminUnlocked = true;
+                closeAdminModal();
+                document.getElementById("header-lock-icon").textContent = "🔓";
+                document.getElementById("header-lock-text").textContent = "Edit";
+                const drawer = document.getElementById("admin-editor-drawer");
+                drawer.classList.remove("hidden");
+                drawer.classList.add("flex");
+            } else {
+                document.getElementById("admin-passcode-error").classList.remove("hidden");
+            }
         }
-        const mainNums = Array.from(pool).sort((a, b) => a - b);
-        const bonus = Math.floor(Math.random() * 26) + 1;
-        const textLine = `${mainNums.map((n) => String(n).padStart(2, "0")).join(" ")} + ${String(bonus).padStart(2, "0")}`;
 
-        const row = document.createElement("div");
-        row.className = "qp-line";
-        row.innerHTML = `
-          <div class="qp-nums">
-            ${mainNums.map((n) => `<span class="qp-mini-ball">${String(n).padStart(2, "0")}</span>`).join("")}
-            <span class="qp-mini-ball bonus">${String(bonus).padStart(2, "0")}</span>
-          </div>
-          <button type="button" class="copy-line-btn">Copy</button>
-        `;
-        row.querySelector("button").addEventListener("click", (e) => {
-          navigator.clipboard?.writeText(textLine);
-          e.target.textContent = "Copied";
-          setTimeout(() => { e.target.textContent = "Copy"; }, 1200);
+        function closeEditorDrawer() {
+            const drawer = document.getElementById("admin-editor-drawer");
+            drawer.classList.add("hidden");
+            drawer.classList.remove("flex");
+        }
+
+        function lockAndCloseEditor() {
+            adminUnlocked = false;
+            document.getElementById("header-lock-icon").textContent = "🔒";
+            document.getElementById("header-lock-text").textContent = "Admin";
+            closeEditorDrawer();
+        }
+
+        function darkenHex(hex, amount) {
+            try {
+                let col = hex.replace("#", "");
+                if (col.length === 3) col = col.split("").map(c => c + c).join("");
+                const num = parseInt(col, 16);
+                let r = Math.max(0, (num >> 16) - amount);
+                let g = Math.max(0, ((num >> 8) & 0x00FF) - amount);
+                let b = Math.max(0, (num & 0x0000FF) - amount);
+                return "#" + (b | (g << 8) | (r << 16)).toString(16).padStart(6, "0");
+            } catch (e) {
+                return "#07182e";
+            }
+        }
+
+        function applyLiveSettings() {
+            const lottery = document.getElementById("cfg-lottery").value.trim() || "Lotto Kiosk";
+            const winner = document.getElementById("cfg-winner").value.trim() || "Rosemary Snow";
+            const numbersRaw = document.getElementById("cfg-numbers").value.trim() || "1, 2, 3, 4, 5, 6";
+            const bonus = document.getElementById("cfg-bonus").value.trim();
+            const drawDate = document.getElementById("cfg-date").value.trim() || "Monday, 14 December 2026";
+            const ticket = document.getElementById("cfg-ticket").value.trim() || "LK-884920";
+            const jackpot = document.getElementById("cfg-jackpot").value.trim() || "$127,000,000";
+            const fee = document.getElementById("cfg-fee").value.trim() || "$250.00";
+            const themeColor = document.getElementById("cfg-theme").value || "#0b2545";
+            const accentColor = document.getElementById("cfg-accent").value || "#f59e0b";
+
+            // Apply theme variables
+            document.documentElement.style.setProperty("--theme-color", themeColor);
+            document.documentElement.style.setProperty("--theme-dark", darkenHex(themeColor, 18));
+            document.documentElement.style.setProperty("--accent-color", accentColor);
+
+            // Monogram from lottery name
+            const words = lottery.split(/\s+/).filter(Boolean);
+            const monogram = words.length > 1
+                ? (words[0][0] + words[1][0]).toUpperCase()
+                : lottery.slice(0, 2).toUpperCase();
+            document.getElementById("logo-monogram").textContent = monogram;
+
+            // Update text elements
+            document.getElementById("header-lottery-name").textContent = lottery;
+            document.getElementById("detail-game-name").textContent = lottery;
+            document.getElementById("footer-lottery-name").textContent = lottery;
+            document.title = `${lottery} — Official Draw Results`;
+
+            document.querySelectorAll(".ticker-lottery-name").forEach(el => el.textContent = lottery);
+            document.querySelectorAll(".ticker-jackpot").forEach(el => el.textContent = jackpot);
+
+            document.getElementById("display-draw-date").textContent = drawDate;
+            document.getElementById("detail-draw-date").textContent = drawDate;
+            document.getElementById("detail-winner-name").textContent = winner;
+            document.getElementById("display-ticket-ref").textContent = `TICKET #${ticket}`;
+            document.getElementById("display-jackpot-hero").textContent = jackpot;
+            document.getElementById("detail-estimated-prize").textContent = jackpot;
+            document.getElementById("detail-ticket-fee").textContent = fee;
+
+            // Parse and render winning balls
+            const mainNums = numbersRaw.split(/[\s,.-]+/).filter(Boolean).slice(0, 10);
+            const ballsRow = document.getElementById("balls-row");
+            let ballsHtml = mainNums.map(n => `
+                <div class="lotto-ball w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-lg sm:text-xl font-black select-none">
+                    ${n}
+                </div>
+            `).join("");
+
+            if (bonus) {
+                ballsHtml += `
+                    <span class="text-slate-400 font-black text-xl px-1">+</span>
+                    <div class="lotto-ball-bonus w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center text-lg sm:text-xl font-black select-none" title="Bonus Ball">
+                        ${bonus}
+                    </div>
+                `;
+            }
+            ballsRow.innerHTML = ballsHtml;
+
+            // Update ticket details numbers line & match summary
+            const formattedLine = mainNums.join(" · ") + (bonus ? ` + ${bonus}` : "");
+            document.getElementById("detail-numbers-played").textContent = formattedLine;
+
+            const count = mainNums.length;
+            const summaryText = bonus
+                ? `1 winning ticket matched all ${count} numbers + bonus`
+                : `1 winning ticket matched all ${count} numbers`;
+            document.getElementById("display-match-summary").textContent = summaryText;
+
+            const bannerText = bonus
+                ? `✔ MATCHED ${count}/${count} MAIN NUMBERS + BONUS - TIER 1 JACKPOT`
+                : `✔ MATCHED ${count}/${count} MAIN NUMBERS - TIER 1 JACKPOT`;
+            document.getElementById("detail-match-banner").textContent = bannerText;
+        }
+
+        function copyShareUrl() {
+            const url = new URL(window.location.origin + window.location.pathname);
+            url.searchParams.set("game", document.getElementById("cfg-lottery").value.trim());
+            url.searchParams.set("winner", document.getElementById("cfg-winner").value.trim());
+            url.searchParams.set("numbers", document.getElementById("cfg-numbers").value.trim());
+            url.searchParams.set("bonus", document.getElementById("cfg-bonus").value.trim());
+            url.searchParams.set("date", document.getElementById("cfg-date").value.trim());
+            url.searchParams.set("ticket", document.getElementById("cfg-ticket").value.trim());
+            url.searchParams.set("jackpot", document.getElementById("cfg-jackpot").value.trim());
+            url.searchParams.set("fee", document.getElementById("cfg-fee").value.trim());
+            url.searchParams.set("theme", document.getElementById("cfg-theme").value);
+            url.searchParams.set("accent", document.getElementById("cfg-accent").value);
+
+            const tempInput = document.createElement("input");
+            tempInput.value = url.toString();
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            const status = document.getElementById("share-copy-status");
+            status.classList.remove("hidden");
+            setTimeout(() => status.classList.add("hidden"), 2800);
+        }
+
+        // Hydrate from URL query parameters on load (editor stays locked for visitors)
+        window.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has("game")) document.getElementById("cfg-lottery").value = params.get("game");
+            if (params.has("winner")) document.getElementById("cfg-winner").value = params.get("winner");
+            if (params.has("numbers")) document.getElementById("cfg-numbers").value = params.get("numbers");
+            if (params.has("bonus")) document.getElementById("cfg-bonus").value = params.get("bonus");
+            if (params.has("date")) document.getElementById("cfg-date").value = params.get("date");
+            if (params.has("ticket")) document.getElementById("cfg-ticket").value = params.get("ticket");
+            if (params.has("jackpot")) document.getElementById("cfg-jackpot").value = params.get("jackpot");
+            if (params.has("fee")) document.getElementById("cfg-fee").value = params.get("fee");
+            if (params.has("theme")) document.getElementById("cfg-theme").value = params.get("theme");
+            if (params.has("accent")) document.getElementById("cfg-accent").value = params.get("accent");
+
+            applyLiveSettings();
         });
-        container.appendChild(row);
-      }
-    }
-
-    document.getElementById("generateQpBtn").addEventListener("click", generateQuickPicks);
-    generateQuickPicks();
-
-    // States A-Z Directory
-    const STATES = [
-      ["Arizona", "AZ"], ["California", "CA"], ["Colorado", "CO"], ["Florida", "FL"],
-      ["Georgia", "GA"], ["Illinois", "IL"], ["Indiana", "IN"], ["Michigan", "MI"],
-      ["Minnesota", "MN"], ["New Jersey", "NJ"], ["New York", "NY"], ["North Carolina", "NC"],
-      ["Ohio", "OH"], ["Pennsylvania", "PA"], ["Texas", "TX"], ["Virginia", "VA"]
-    ];
-
-    function renderStates(filter = "") {
-      const grid = document.getElementById("statesGrid");
-      const q = filter.trim().toLowerCase();
-      grid.innerHTML = STATES
-        .filter(([name, code]) => !q || name.toLowerCase().includes(q) || code.toLowerCase().includes(q))
-        .map(([name, code]) => `<div class="state-pill"><strong>${name}</strong><span>${code}</span></div>`)
-        .join("");
-    }
-
-    document.getElementById("stateSearchInput").addEventListener("input", (e) => renderStates(e.target.value));
-    renderStates();
-
-    // Passwordless Email + 6-Digit OTP Modal (No Telegram)
-    const authModal = document.getElementById("authModal");
-    let currentOtp = "";
-
-    function openAuthModal() {
-      closeDrawer();
-      authModal.classList.add("open");
-    }
-
-    function closeAuthModal() {
-      authModal.classList.remove("open");
-    }
-
-    document.getElementById("openAuthBtn").addEventListener("click", openAuthModal);
-    document.getElementById("drawerAuthBtn").addEventListener("click", openAuthModal);
-    document.getElementById("closeAuthBtn").addEventListener("click", closeAuthModal);
-
-    document.getElementById("sendOtpModalBtn").addEventListener("click", () => {
-      const email = document.getElementById("authEmailInput").value.trim();
-      const status = document.getElementById("authModalStatus");
-      if (!email || !email.includes("@")) {
-        status.textContent = "Please enter a valid email address first.";
-        return;
-      }
-      currentOtp = String(Math.floor(100000 + Math.random() * 900000));
-      status.textContent = `Verification code generated for ${email}: ${currentOtp}`;
-    });
-
-    document.getElementById("verifyAuthModalBtn").addEventListener("click", () => {
-      const email = document.getElementById("authEmailInput").value.trim();
-      const entered = document.getElementById("authOtpInput").value.trim();
-      const status = document.getElementById("authModalStatus");
-
-      if (!email || !/^\d{6}$/.test(entered) || (currentOtp && entered !== currentOtp)) {
-        status.textContent = "Enter your email and matching 6-digit verification code.";
-        return;
-      }
-
-      localStorage.setItem("lk_member_email", email);
-      const loginBtn = document.getElementById("openAuthBtn");
-      loginBtn.textContent = email.split("@")[0];
-      loginBtn.classList.add("logged-in");
-      document.getElementById("drawerUserTitle").textContent = email;
-      document.getElementById("drawerUserSub").textContent = "Verified Lotto Kiosk member session active.";
-      closeAuthModal();
-    });
-
-    const savedEmail = localStorage.getItem("lk_member_email");
-    if (savedEmail) {
-      const loginBtn = document.getElementById("openAuthBtn");
-      loginBtn.textContent = savedEmail.split("@")[0];
-      loginBtn.classList.add("logged-in");
-      document.getElementById("drawerUserTitle").textContent = savedEmail;
-      document.getElementById("drawerUserSub").textContent = "Verified Lotto Kiosk member session active.";
-    }
-  </script>
+    </script>
 </body>
 </html>
